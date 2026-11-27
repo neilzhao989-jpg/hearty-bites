@@ -2371,31 +2371,44 @@
 
     /* A change of page is choreographed rather than slowed down. Every
        single motion keeps a house response; the length comes from the
-       sequence — the old page leaves, the new one fades up behind it, and
+       sequence — the new page is laid over the old one, and
        its sections arrive one after another (.vt-rise, below). Each step is
        short, so it still feels quick; the whole reads as one movement.
 
        The direction carries meaning, so it is the same every time:
        · forward, into a recipe — the old page recedes into the card that
          was pressed (its transform-origin is set from that card), and the
-         new page rises in front of it;
-       · back — the reverse: the recipe drops away and the list comes
-         forward to meet the reader. Back is quicker, with no stagger;
-       · across, between top-level pages — a short lift and fade. */
+         recipe pops up out of the swoosh (below);
+       · back — the list comes forward over the recipe. Back is quicker,
+         with no stagger;
+       · across, between top-level pages, or home from the logo — the new
+         page drops in from just above. */
+    /* The arriving page is laid over the one being left, and goes opaque
+       early in its move, so the two are never seen dissolved into each
+       other — a recipe showing through the home page reads as a glitch,
+       not a transition. The old page holds still underneath and only
+       settles back a touch; it is covered rather than faded out. */
     ::view-transition-old(root) {
-      animation: vt-out var(--resp) var(--spring) both;
+      animation: vt-settle var(--resp-slow) var(--spring) both;
       transform-origin: var(--vt-x, 50%) var(--vt-y, 30%);
     }
-    ::view-transition-new(root) { animation: vt-fade var(--resp-slow) var(--spring) 60ms both; }
+    ::view-transition-new(root) { animation: vt-drop-in var(--resp-slow) var(--spring) both; }
 
-    html.vt-forward::view-transition-old(root) { animation-name: vt-recede; animation-duration: var(--resp-slow); }
-    html.vt-back::view-transition-old(root) { animation-name: vt-drop; }
-    html.vt-back::view-transition-new(root) { animation-name: vt-come-forward; animation-delay: 0s; }
+    html.vt-forward::view-transition-old(root) { animation-name: vt-recede; }
+    html.vt-back::view-transition-new(root) { animation-name: vt-come-forward; }
 
-    @keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+    @keyframes vt-settle { to { transform: scale(0.985); } }
     @keyframes vt-recede { to { opacity: 0; transform: scale(0.94); } }
-    @keyframes vt-drop { to { opacity: 0; transform: translateY(28px); } }
-    @keyframes vt-come-forward { from { opacity: 0; transform: scale(0.97); } }
+    @keyframes vt-drop-in {
+      from { opacity: 0; transform: translateY(-20px); }
+      20% { opacity: 1; }
+      to { transform: none; }
+    }
+    @keyframes vt-come-forward {
+      from { opacity: 0; transform: scale(0.97); }
+      20% { opacity: 1; }
+      to { transform: none; }
+    }
     @keyframes vt-fade { from { opacity: 0; } }
     @keyframes vt-fade-out { to { opacity: 0; } }
 
@@ -6586,7 +6599,7 @@
 
         /* After the photo is named, so its section can be left out. */
         const page = mainContent.querySelector('.page');
-        if (page && canTransition && pair && kind !== 'vt-back' && document.visibilityState === 'visible') stagger(page, kind === 'vt-forward' ? 330 : 120);
+        if (page && canTransition && pair && kind !== 'vt-back' && document.visibilityState === 'visible') stagger(page, kind === 'vt-forward' ? 330 : 30);
       };
 
       transition(render, () => {

@@ -51,10 +51,12 @@ photo crossing it. Animate only `transform` and `opacity`; never
 **Page changes.** `.claude/skills/view-transitions/SKILL.md` (downloaded from
 agents-inc/skills) covers the View Transitions API; read it with apple-design
 before touching navigation. A page change is made longer by choreography,
-never by slowing one motion: the old page leaves, the new one fades up, and
-its first five sections rise in turn (`.vt-rise`, `--stagger`). Direction is
-fixed — `html.vt-forward` into a recipe (old page recedes towards the card
-pressed), `html.vt-back` the reverse with no stagger, plain lift between
+never by slowing one motion: the new page is laid over the old one and goes
+opaque early (the two must never be seen dissolved together), and its first
+five sections rise in turn (`.vt-rise`, `--stagger`). Direction is
+fixed — `html.vt-forward` into a recipe (a level-tinted swoosh grows from the
+card pressed and the recipe pops up out of it), `html.vt-back` the list
+coming forward over the recipe with no stagger, and a short drop-in between
 top-level pages. Filtering stays a quick cross-fade (`vt-quiet`): it is not a
 change of page.
 
