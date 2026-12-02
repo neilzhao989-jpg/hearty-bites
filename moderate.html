@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Review Queue — Amazing Recipes</title>
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <style>
+    /* The moderator's page. Not linked from anywhere on the site and kept
+       out of search, but not secret: what protects the queue is the
+       password the API checks, not this page being hard to find. */
+    :root {
+      --bg: #FFF8F0;
+      --card: #FFFFFF;
+      --text: #2A2A2A;
+      --muted: #6E6A71;
+      --border: #E8DED2;
+      --coral: #CC442B;
+      --coral-dark: #B23A22;
+      --ok: #2F6B3A;
+      --warn-bg: #FCE8E3;
+      --warn: #8B2E2E;
+      --flag-bg: #FFF1C9;
+      --flag: #6B4E00;
+      --radius: 12px;
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --resp-press: 0.16s;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+    h1 { font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; }
+    h2 { font-size: 1.2rem; margin: 40px 0 12px; }
+    h3 { font-size: 1rem; margin: 24px 0 8px; }
+    p.lede { color: var(--muted); margin: 0 0 24px; }
+    a { color: var(--coral-dark); }
+
+    form.login { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    label { display: grid; gap: 4px; font-weight: 600; font-size: 0.92rem; flex: 1 1 260px; }
+    input[type="password"] {
+      font: inherit; padding: 0.7rem 0.9rem; border: 1px solid var(--border);
+      border-radius: var(--radius); background: var(--card); min-height: 2.9rem;
+    }
+    button {
+      font: inherit; font-weight: 600; min-height: 2.9rem; padding: 0 1.1rem;
+      border-radius: var(--radius); border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer;
+      transition: transform var(--resp-press) var(--spring);
+    }
+    button:active { transform: scale(0.96); }
+    button.primary { background: var(--coral); border-color: var(--coral); color: #fff; }
+    button.approve { background: var(--ok); border-color: var(--ok); color: #fff; }
+    button.danger { color: var(--warn); }
+    button.danger.armed { background: var(--warn); border-color: var(--warn); color: #fff; }
+    button:disabled { opacity: 0.5; cursor: default; }
+
+    .status { min-height: 1.6em; margin: 12px 0 0; color: var(--muted); }
+    .status.error { color: var(--warn); }
+
+    ul.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 8px;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 0.9rem; }
+    .meta .who { font-weight: 700; font-size: 1rem; }
+    .meta .when { color: var(--muted); }
+    .stars { color: var(--coral-dark); letter-spacing: 0.05em; }
+    .text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .flags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .flag {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 8px; border-radius: 999px; background: var(--flag-bg); color: var(--flag);
+    }
+    .flag.safety, .flag.reported, .flag.abuse { background: var(--warn-bg); color: var(--warn); }
+    .hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .empty { color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      button { transition: none; }
+      button:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Review queue</h1>
+  <p class="lede">Nothing a visitor writes appears on the site until it is approved here.
+    Readers can also report a published review; three reports send it back to this queue.</p>
+
+  <form class="login" id="login">
+    <label>Moderator password
+      <input type="password" id="token" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="primary">Open queue</button>
+  </form>
+  <p class="status" id="status" role="status"></p>
+
+  <section id="queue" hidden>
+    <h2>Waiting for a decision <span id="pending-count"></span></h2>
+    <p class="hint">Read flagged reviews closely. <b>Safety</b> means it mentions choking, coughing,
+      hospital or similar — it may be important, or it may be advice nobody should follow.
+      <b>Advice</b> means it tells others what is safe. Approve only what you would be
+      comfortable with a carer acting on.</p>
+    <ul class="items" id="pending"></ul>
+
+    <h2>Published</h2>
+    <div id="published"></div>
+  </section>
+</main>
+
+<script>
+  const FLAG_NOTES = {
+    safety: 'Safety',
+    advice: 'Advice',
+    abuse: 'Abusive language',
+    shouting: 'All capitals',
+    reported: 'Reported by readers'
+  };
+  let token = '';
+  try { token = sessionStorage.getItem('ar-mod') || ''; } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const status = (msg, isError) => {
+    $('status').textContent = msg || '';
+    $('status').classList.toggle('error', !!isError);
+  };
+  const titleOf = slug => slug.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+  const when = iso => {
+    const d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  };
+
+  async function api(method, body) {
+    const res = await fetch('/api/reviews' + (method === 'GET' ? '?queue=1' : ''), {
+      method,
+      headers: Object.assign({ Authorization: 'Bearer ' + token },
+        body ? { 'Content-Type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store'
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+    return data;
+  }
+
+  /* Text from visitors is only ever set with textContent, never as HTML. */
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* An irreversible button asks twice: the first press arms it, the second
+     acts. It disarms itself after a few seconds. */
+  function twoStep(button, label, run) {
+    let timer = null;
+    button.addEventListener('click', () => {
+      if (!button.classList.contains('armed')) {
+        button.classList.add('armed');
+        button.textContent = 'Press again to ' + label.toLowerCase();
+        timer = setTimeout(() => { button.classList.remove('armed'); button.textContent = label; }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      run();
+    });
+  }
+
+  function card(review, slug, actions) {
+    const li = el('li', 'item');
+    const meta = el('div', 'meta');
+    meta.append(el('span', 'who', review.name));
+    meta.append(el('span', 'stars', '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating)));
+    const link = el('a', null, titleOf(slug));
+    link.href = '/recipe/' + slug;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    meta.append(link);
+    meta.append(el('span', 'when', when(review.date)));
+    li.append(meta);
+    if (review.flags && review.flags.length) {
+      const flags = el('div', 'flags');
+      review.flags.forEach(f => flags.append(el('span', 'flag ' + f, FLAG_NOTES[f] || f)));
+      li.append(flags);
+    }
+    li.append(el('p', 'text', review.text));
+    const row = el('div', 'actions');
+    actions.forEach(a => row.append(a));
+    li.append(row);
+    return li;
+  }
+
+  async function act(body, button, doneMsg) {
+    button.disabled = true;
+    try {
+      await api('POST', body);
+      status(doneMsg);
+      await load();
+    } catch (err) {
+      button.disabled = false;
+      status(err.message, true);
+    }
+  }
+
+  function render(data) {
+    const pending = $('pending');
+    pending.replaceChildren();
+    $('pending-count').textContent = '(' + data.pending.length + ')';
+    if (!data.pending.length) pending.append(el('li', 'empty', 'Nothing waiting.'));
+    data.pending.forEach(r => {
+      const approve = el('button', 'approve', 'Approve');
+      approve.type = 'button';
+      approve.addEventListener('click', () => act({ action: 'approve', id: r.id }, approve, 'Approved and published.'));
+      const reject = el('button', 'danger', 'Reject');
+      reject.type = 'button';
+      twoStep(reject, 'Reject', () => act({ action: 'reject', id: r.id }, reject, 'Rejected and deleted.'));
+      pending.append(card(r, r.slug, [approve, reject]));
+    });
+
+    const pub = $('published');
+    pub.replaceChildren();
+    const slugs = Object.keys(data.published).sort();
+    if (!slugs.length) pub.append(el('p', 'empty', 'No published reviews.'));
+    slugs.forEach(slug => {
+      pub.append(el('h3', null, titleOf(slug) + ' (' + data.published[slug].length + ')'));
+      const list = el('ul', 'items');
+      data.published[slug].forEach(r => {
+        const remove = el('button', 'danger', 'Remove');
+        remove.type = 'button';
+        twoStep(remove, 'Remove', () => act({ action: 'remove', slug, id: r.id }, remove, 'Removed from the site.'));
+        list.append(card(r, slug, [remove]));
+      });
+      pub.append(list);
+    });
+    $('queue').hidden = false;
+  }
+
+  async function load() {
+    try {
+      render(await api('GET'));
+    } catch (err) {
+      $('queue').hidden = true;
+      status(err.message, true);
+      if (/password/i.test(err.message)) {
+        token = '';
+        try { sessionStorage.removeItem('ar-mod'); } catch (e) {}
+      }
+    }
+  }
+
+  $('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    token = $('token').value.trim();
+    $('token').value = '';
+    // Kept for this tab only: closing it forgets the password.
+    try { sessionStorage.setItem('ar-mod', token); } catch (e) {}
+    status('Loading…');
+    await load();
+    if (!$('queue').hidden) status('');
+  });
+
+  if (token) load();
+</script>
+</body>
+</html>

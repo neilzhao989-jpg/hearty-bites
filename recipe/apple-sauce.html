@@ -471,6 +471,29 @@
     .review-card p { margin: 0; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
     .review-card .on-recipe { font-size: 0.85rem; }
 
+    /* Quiet on purpose: it is there for the reader who needs it, and should
+       not invite anyone else. Still a full-size target — the people most
+       likely to need it are the ones least able to hit a small one. */
+    .review-report {
+      margin-left: auto;
+      min-height: 2.75rem;
+      padding: 0 0.75rem;
+      font: inherit;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: transform var(--resp-press) var(--spring);
+    }
+    .review-report:hover { border-color: var(--border); }
+    .review-report[data-pressed] { transform: scale(0.95); }
+    .review-report:disabled { cursor: default; border-color: transparent; }
+
+    .review-guide { font-size: 0.92rem; line-height: 1.6; color: var(--text-muted); margin: 0 0 4px; }
+    .review-thanks { font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+
     .review-empty {
       padding: 20px;
       color: var(--text-light);
@@ -2531,7 +2554,7 @@
       .lang-btn[data-pressed], .nav-toggle[data-pressed],
       .ingredient-item[data-pressed], .back-link[data-pressed],
       .level-key button[data-pressed], .print-inline[data-pressed], a.bento-photo[data-pressed],
-      .pyr-row[data-pressed], .slide-pause[data-pressed],
+      .pyr-row[data-pressed], .slide-pause[data-pressed], .review-report[data-pressed],
       .instruction-step:hover,
       .nav-menu, .nav-menu[hidden] {
         transform: none !important;
@@ -4848,6 +4871,7 @@
       'review.public': 'Reviews are public: everyone visiting this site sees them.',
       'review.count': 'reviews',
       'review.count.n': '{n} reviews',
+      'review.count.one': '{n} review',
       'review.none': 'No reviews for this recipe yet. If you have cooked it, your notes would help whoever tries it next.',
       'review.placeholder': 'How did it turn out? Anything worth knowing about the texture?',
       'review.local': 'Shared reviews are unavailable right now, so this one was saved in this browser only.',
@@ -4942,6 +4966,12 @@
       'print': 'Print recipe',
       'print.short': 'Print',
       'review.stars.one': '{n} star',
+      'review.moderated': 'Reviews are read before they appear on the site; after that, everyone visiting can see them.',
+      'review.guide': 'Tell others how the recipe turned out. Reviews are not medical advice — for advice about swallowing, talk to a speech-language pathologist.',
+      'review.pending': 'Thank you. Your review will appear once it has been read.',
+      'review.report': 'Report',
+      'review.reported': 'Reported — thank you',
+      'review.reportLabel': 'Report the review by {name}',
       'nf.recipe.h1': 'Recipe not found',
       'nf.recipe.p': 'That recipe is not here. It may have been renamed.',
       'nf.page.h1': 'Page not found',
@@ -6141,7 +6171,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ slug, name: review.name, rating: review.rating, text: review.text, website: review.website || '' })
           });
-          if (res.ok) { this.shared = true; return { ok: true }; }
+          if (res.ok) { this.shared = true; return { ok: true, pending: res.status === 202 }; }
 
           // The server rejected it on purpose: show its reason, do not fall back.
           if (res.status >= 400 && res.status < 500) {
@@ -6162,8 +6192,20 @@
         }
       },
 
+      /* Reports always look the same to the reader, whatever the server
+         did with them; a failure is not worth alarming anyone over. */
+      async report(slug, id) {
+        try {
+          await fetch('/api/reviews', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'report', slug, id })
+          });
+        } catch (err) { /* nothing to tell the reader */ }
+      },
+
       get scopeNote() {
-        if (this.shared === true) return t('review.public');
+        if (this.shared === true) return t('review.moderated');
         if (this.shared === false) return t('review.local');
         return t('review.loading');
       }
@@ -6186,14 +6228,20 @@
       return d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
     }
 
-    function reviewCard(review, recipeSlug) {
+    function reviewCard(review, recipeSlug, reportSlug) {
       const recipe = recipeSlug ? recipes.find(r => r.slug === recipeSlug) : null;
+      reportSlug = reportSlug || recipeSlug;
+      const canReport = ReviewStore.shared === true && review.id && reportSlug;
       return `
         <li class="review-card">
           <header>
             ${stars(review.rating)}
             <span class="who">${escapeHtml(review.name)}</span>
             <time datetime="${escapeHtml(review.date)}">${formatReviewDate(review.date)}</time>
+            ${canReport ? `<button type="button" class="review-report"
+              data-slug="${escapeHtml(reportSlug)}" data-id="${escapeHtml(review.id)}"
+              aria-label="${escapeHtml(t('review.reportLabel', { name: review.name }))}"
+              onclick="reportReview(this)">${t('review.report')}</button>` : ''}
           </header>
           ${recipe ? `<p class="on-recipe"><a href="/recipe/${recipe.slug}">${escapeHtml(recipe.title)}</a></p>` : ''}
           <p>${escapeHtml(review.text)}</p>
@@ -6210,6 +6258,7 @@
         </label>
       `).join('');
       return `
+        <p class="review-guide">${t('review.guide')}</p>
         <form class="review-form" onsubmit="submitReview(event, '${slug}')">
           <label>
             ${t('review.name')}
@@ -6248,9 +6297,9 @@
           <div class="review-summary">
             <span class="score">${avg.toFixed(1)}</span>
             ${stars(avg)}
-            <span>${t('review.count.n', { n: list.length })}</span>
+            <span>${t(list.length === 1 ? 'review.count.one' : 'review.count.n', { n: list.length })}</span>
           </div>
-          <ul class="review-list">${list.map(r => reviewCard(r)).join('')}</ul>
+          <ul class="review-list">${list.map(r => reviewCard(r, null, slug)).join('')}</ul>
         ` : `
           <p class="review-empty">${t('review.none')}</p>
         `}
@@ -6292,12 +6341,33 @@
         return;
       }
 
+      /* Held for reading, so it is not on the page yet. Say so in place of
+         the form, rather than leave someone looking for a review that is
+         not there. */
+      if (result.pending) {
+        const thanks = document.createElement('p');
+        thanks.className = 'review-thanks';
+        thanks.setAttribute('role', 'status');
+        thanks.setAttribute('tabindex', '-1');
+        thanks.textContent = t('review.pending');
+        form.replaceWith(thanks);
+        thanks.focus();
+        return;
+      }
+
       await hydrateRecipeReviews(slug);
       const heading = document.querySelector('#reviews-section #reviews-heading');
       if (heading) {
         heading.setAttribute('tabindex', '-1');
         heading.focus();   // send the screen reader to the updated list
       }
+    }
+
+    async function reportReview(button) {
+      button.disabled = true;
+      button.textContent = t('review.reported');
+      button.removeAttribute('aria-label');
+      await ReviewStore.report(button.dataset.slug, button.dataset.id);
     }
 
     /* What dysphagia is and what the levels are, for someone meeting both
@@ -6990,7 +7060,7 @@
        start a tap, think better of it, and back out. */
     const PRESSABLE = '.btn, .recipe-card, .lvl-btn, .batch-btn, .lang-btn, ' +
       '.nav-toggle, .print-fab, .print-inline, .ingredient-item, .back-link, ' +
-      '.level-key button, a.bento-photo, .pyr-row, .slide-pause';
+      '.level-key button, a.bento-photo, .pyr-row, .slide-pause, .review-report';
     let pressedEl = null, pressX = 0, pressY = 0;
 
     function releasePress() {

@@ -14,6 +14,11 @@ people with oral dysphagia and the people cooking for them. No build step.
   It does not rewrite clean URLs, so recipe pages need `.html` locally.
 - `prerender.py` also writes `404.html`, `sitemap.xml` and `api/_slugs.js`
   (the list of recipes the review API will accept). None are hand-edited.
+- Reviews are **moderated**: `api/reviews.js` holds every new review in a
+  queue until it is approved on `/moderate` (password = the
+  `REVIEWS_ADMIN_TOKEN` env var in Vercel, 24+ characters). Readers can report
+  a published review; three separate reporters send it back to the queue.
+  Never add a path that publishes a visitor's text without that approval.
 - `vercel.json` carries the security headers, including a Content-Security-
   Policy. Anything loaded from a new origin has to be added there or it is
   silently blocked on the live site and nowhere else.
