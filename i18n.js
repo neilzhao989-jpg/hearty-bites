@@ -167,6 +167,8 @@ window.AR_I18N = {
       'guide.official': 'Les résumés ci-dessus sont rédigés par ce site, en langage courant. Les descripteurs officiels et les méthodes de test sont publiés par l’IDDSI :',
       'foot.independent': 'Ce site est indépendant. Il n’est ni affilié à l’IDDSI ni approuvé par elle.',
       'photo.differs': 'La photo ne montre pas exactement la version classée ici. Lisez les conseils de service avant de cuisiner.',
+      'src.adapted': 'Recette adaptée de {source}.',
+      'src.photo': 'Photo : {author} sur {site}.',
       'print': 'Imprimer la recette',
       'print.short': 'Imprimer',
       'review.stars.one': '{n} étoile',
@@ -207,7 +209,10 @@ window.AR_I18N = {
       'lamb-stew-tomatoes': 'Réduisez ou épaississez la sauce jusqu’à ce qu’elle adhère à la viande et aux légumes au lieu de former une flaque autour.',
       'ground-beef-curry': 'Épaississez la sauce jusqu’à ce qu’elle enrobe la viande hachée et la pomme de terre au lieu de se séparer.',
       'kimchi-ramen': 'Des nouilles dans un bouillon fluide. En dessous du niveau 7, mixez la soupe jusqu’à ce qu’elle soit lisse, ou écartez cette recette.',
-      'watermelon-sorbet': 'Le sorbet fond en un liquide fluide dans la bouche. Toute personne sous boissons épaissies ne doit pas en consommer, quel que soit le niveau attribué au solide glacé.'
+      'watermelon-sorbet': 'Le sorbet fond en un liquide fluide dans la bouche. Toute personne sous boissons épaissies ne doit pas en consommer, quel que soit le niveau attribué au solide glacé.',
+      'ratatouille': 'Un jus de légumes fluide se forme autour de la ratatouille. Faites-la réduire jusqu’à ce que la sauce enrobe les morceaux au lieu de couler.',
+      'pot-roast': 'Le jus de braisage est fluide. Mixez-le et épaississez-le en une sauce qui enrobe le bœuf avant de servir.',
+      'poached-salmon': 'Égouttez bien le poisson après le pochage. Servez-le uniquement avec la sauce épaisse, jamais dans son court-bouillon.'
     },
     /* RECIPES:fr */
     recipes: {
@@ -249,6 +254,56 @@ window.AR_I18N = {
               "dietaryNotes": "Naturellement sans gluten, sans produits laitiers et végétalienne. Les valeurs ci-dessus sont estimées à partir des ingrédients, la recette source n’en fournissant pas.",
               "nutrition": {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 2 portions (une pomme moyenne au total). Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "avgolemono": {
+              "title": "Avgolemono",
+              "description": "La soupe grecque au poulet et au riz, liée à l’œuf et au citron, mixée pour que le riz et le poulet fassent partie de la soupe au lieu d’y baigner.",
+              "ingredients": [
+                      {
+                              "amount": "1,5 litre",
+                              "item": "Bouillon de volaille pauvre en sel"
+                      },
+                      {
+                              "amount": "300 g",
+                              "item": "Blanc ou hauts de cuisse de poulet, sans os ni peau"
+                      },
+                      {
+                              "amount": "70 g",
+                              "item": "Riz blanc à grain moyen ou long"
+                      },
+                      {
+                              "amount": "2 gros",
+                              "item": "Œufs, à température ambiante"
+                      },
+                      {
+                              "amount": "60 ml",
+                              "item": "Jus de citron frais",
+                              "note": "Environ 2 citrons"
+                      },
+                      {
+                              "amount": "Selon le goût",
+                              "item": "Sel et poivre blanc"
+                      }
+              ],
+              "instructions": [
+                      "Portez le bouillon à frémissement. Ajoutez le poulet et pochez-le doucement 15 minutes, jusqu’à ce qu’il soit cuit à cœur. Retirez-le.",
+                      "Ajoutez le riz au bouillon et laissez frémir 20 minutes, jusqu’à ce qu’il soit très tendre et commence à se défaire.",
+                      "Pendant ce temps, effilochez finement le poulet.",
+                      "Retirez la casserole du feu. Fouettez les œufs et le jus de citron dans un bol jusqu’à ce qu’ils moussent. Sans cesser de fouetter, ajoutez très lentement une louche de bouillon chaud, puis une deuxième. Cela réchauffe les œufs sans les brouiller.",
+                      "Reversez le mélange aux œufs dans la casserole en remuant. Remettez le poulet effiloché.",
+                      "Mixez toute la soupe jusqu’à ce qu’elle soit parfaitement lisse. Remettez-la à feu doux et remuez 2 à 3 minutes, jusqu’à ce qu’elle épaississe légèrement. Ne la laissez pas bouillir, sinon l’œuf tranche.",
+                      "Assaisonnez et vérifiez la consistance : elle doit s’écouler d’une cuillère inclinée en un filet lent et lisse. Passez-la au tamis s’il reste des grains de riz ou des fibres de poulet."
+              ],
+              "servingTips": [
+                      "Dans la version traditionnelle, des grains de riz et des morceaux de poulet baignent dans un bouillon citronné fluide. C’est une consistance mixte, parmi les plus difficiles à avaler en sécurité. Tout mixer ensemble est le changement qui en fait une soupe de niveau 3.",
+                      "Le poulet mixé peut laisser de fines fibres faciles à manquer. Si la soupe n’est pas parfaitement soyeuse sur la langue, tamisez-la.",
+                      "C’est l’œuf qui épaissit la soupe. Si elle est trop fluide après le mixage, réchauffez-la doucement un peu plus longtemps avant de penser à un épaississant.",
+                      "Le pain et le romarin de la photo n’ont leur place qu’avec une soupe de niveau 7. Supprimez-les."
+              ],
+              "dietaryNotes": "Naturellement sans gluten et sans produits laitiers. Contient de l’œuf. Le citron est acide ; un peu moins de jus convient à qui tousse facilement à cause de l’acidité.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "baked-cinnamon-apples": {
@@ -382,6 +437,76 @@ window.AR_I18N = {
                       "basis": "Par portion ; la recette en donne 2."
               }
       },
+      "beef-stroganoff": {
+              "title": "Bœuf Stroganoff",
+              "description": "Un stroganoff au bœuf haché avec des champignons finement hachés dans une sauce à la crème aigre, sur des nouilles aux œufs coupées court pour que chaque bouchée soit tendre et de la bonne taille.",
+              "ingredients": [
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Huile"
+                      },
+                      {
+                              "amount": "500 g",
+                              "item": "Bœuf haché"
+                      },
+                      {
+                              "amount": "250 g",
+                              "item": "Champignons, très finement hachés",
+                              "note": "De Paris blonds ou blancs"
+                      },
+                      {
+                              "amount": "1 petit",
+                              "item": "Oignon, très finement haché"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Farine"
+                      },
+                      {
+                              "amount": "400 ml",
+                              "item": "Bouillon de bœuf pauvre en sel"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Sauce Worcestershire"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Moutarde de Dijon"
+                      },
+                      {
+                              "amount": "150 g",
+                              "item": "Crème aigre",
+                              "note": "À température ambiante"
+                      },
+                      {
+                              "amount": "250 g",
+                              "item": "Larges nouilles aux œufs"
+                      },
+                      {
+                              "amount": "Selon le goût",
+                              "item": "Sel et poivre"
+                      }
+              ],
+              "instructions": [
+                      "Faites chauffer l’huile dans une grande poêle et saisissez le bœuf en l’émiettant en petits morceaux. Retirez-le à l’écumoire.",
+                      "Mettez les champignons et l’oignon dans la poêle et faites-les cuire 10 minutes, jusqu’à ce que les champignons aient rendu leur eau, qu’elle se soit évaporée et que le tout soit très tendre.",
+                      "Ajoutez la farine et faites cuire 1 minute, puis versez le bouillon, la sauce Worcestershire et la moutarde. Remettez le bœuf et laissez frémir 10 minutes, jusqu’à épaississement.",
+                      "Pendant ce temps, faites cuire les nouilles 2 minutes de plus que l’indique le paquet, jusqu’à ce qu’elles soient très tendres. Égouttez-les, puis coupez-les dans la passoire aux ciseaux de cuisine en tronçons de 1,5 cm.",
+                      "Mettez la crème aigre dans un bol, incorporez-y une louche de sauce chaude, puis reversez le tout dans la poêle hors du feu. Ne faites plus bouillir.",
+                      "Incorporez les nouilles. Vérifiez à la fourchette : tout doit s’écraser facilement, et la sauce doit enrober les nouilles plutôt que couler."
+              ],
+              "servingTips": [
+                      "Le stroganoff classique utilise des lanières de steak saisies rapidement. Même les morceaux tendres restent trop fermes et fibreux pour le niveau 6 ; cette version, comme celle d’America’s Test Kitchen pour les soirs de semaine, utilise donc du bœuf haché, qui cuit tendre.",
+                      "Les champignons sont naturellement caoutchouteux. Hachés fin et cuits jusqu’à ce que toute leur eau soit partie, ils ramollissent complètement. Émincés, ils restent caoutchouteux.",
+                      "Les nouilles longues ne se coupent pas avec les dents : elles s’avalent entières. Coupez-les après cuisson pour que chaque morceau respecte la limite de 1,5 cm.",
+                      "Tempérer la crème aigre l’empêche de trancher. Une sauce tranchée se sépare en liquide fluide et en grumeaux."
+              ],
+              "dietaryNotes": "Contient du gluten, de l’œuf et des produits laitiers. Utilisez des pâtes sans gluten et de la fécule de maïs pour une version sans gluten.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
       "black-sesame-tong-sui": {
               "title": "Tong sui au sésame noir",
               "description": "Une soupe sucrée cantonaise de sésame noir torréfié et de riz, mixée puis filtrée jusqu’à tenir davantage de la soie tiède que du pudding.",
@@ -480,6 +605,98 @@ window.AR_I18N = {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 2 portions, sucre facultatif compris. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
+      "butter-chicken": {
+              "title": "Butter chicken",
+              "description": "Du poulet mariné au yaourt et aux épices, mijoté jusqu’à être tendre dans une sauce lisse à la tomate, au beurre et à la crème, puis haché pour que chaque cuillerée ait la même texture.",
+              "ingredients": [
+                      {
+                              "amount": "600 g",
+                              "item": "Hauts de cuisse de poulet désossés",
+                              "note": "Peau et gras visible retirés"
+                      },
+                      {
+                              "amount": "150 g",
+                              "item": "Yaourt nature",
+                              "note": "Pour la marinade"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Jus de citron",
+                              "note": "Pour la marinade"
+                      },
+                      {
+                              "amount": "2 c. à café",
+                              "item": "Garam masala",
+                              "note": "1 pour la marinade, 1 pour la sauce"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Piment doux en poudre",
+                              "note": "Du Cachemire, pour la couleur plus que pour le piquant"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Cumin moulu"
+                      },
+                      {
+                              "amount": "40 g",
+                              "item": "Beurre"
+                      },
+                      {
+                              "amount": "1 moyen",
+                              "item": "Oignon, haché"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Ail et gingembre, râpés"
+                      },
+                      {
+                              "amount": "400 g",
+                              "item": "Passata"
+                      },
+                      {
+                              "amount": "40 g",
+                              "item": "Noix de cajou",
+                              "note": "Trempées 15 minutes dans de l’eau chaude"
+                      },
+                      {
+                              "amount": "120 ml",
+                              "item": "Crème épaisse"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Feuilles de fenugrec séchées (kasuri methi)",
+                              "note": "Réduites en poudre"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Sucre"
+                      },
+                      {
+                              "amount": "3/4 c. à café",
+                              "item": "Sel"
+                      }
+              ],
+              "instructions": [
+                      "Mélangez le yaourt, le jus de citron, 1 c. à café de garam masala, le piment et le cumin. Enrobez-en le poulet et laissez mariner au moins 1 heure, ou une nuit au réfrigérateur.",
+                      "Faites fondre le beurre dans une casserole. Faites cuire l’oignon 8 minutes jusqu’à ce qu’il soit tendre, puis l’ail et le gingembre 1 minute.",
+                      "Ajoutez la passata, les noix de cajou égouttées et un peu d’eau et laissez frémir 10 minutes. Mixez jusqu’à ce que ce soit parfaitement lisse, puis remettez dans la casserole à travers un tamis.",
+                      "Ajoutez le poulet avec sa marinade. Couvrez et laissez mijoter doucement 20 minutes, jusqu’à ce que le poulet soit cuit à cœur et très tendre.",
+                      "Retirez le poulet et passez-le au robot par brèves impulsions jusqu’à ce qu’aucun morceau ne dépasse 4 mm.",
+                      "Remettez-le dans la sauce avec la crème, le reste du garam masala, le fenugrec moulu, le sucre et le sel. Laissez frémir 5 minutes, jusqu’à ce que la sauce enrobe généreusement le poulet.",
+                      "Vérifiez à la fourchette : le poulet doit tenir dans la sauce, et aucune sauce fluide ne doit passer entre les dents de la fourchette."
+              ],
+              "servingTips": [
+                      "Au restaurant, le butter chicken est fait de morceaux de poulet grillé en sauce. Le poulet est fibreux et peut être difficile à mâcher même bien cuit ; au niveau 5, il mijote donc dans la sauce jusqu’à être tendre, puis il est haché.",
+                      "Ce sont les noix de cajou qui rendent la sauce épaisse et lisse ; elles sont mixées et tamisées, il ne reste donc rien de dur. Supprimez-les en cas d’allergie aux fruits à coque et ajoutez une cuillerée de crème en plus.",
+                      "Les feuilles de fenugrec sont sèches comme du papier. Réduisez-les en poudre avant de les ajouter.",
+                      "Le riz nature n’est pas de niveau 5 : il se sépare en grains. Servez avec une purée lisse ou un congee de niveau 5 plutôt qu’avec le naan de la photo, et supprimez les feuilles de menthe."
+              ],
+              "dietaryNotes": "Contient des produits laitiers et des noix de cajou. Naturellement sans gluten. Le piment du Cachemire est doux, mais supprimez-le pour qui tousse au moindre piquant.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
       "butternut-squash-bisque": {
               "title": "Velouté de courge butternut",
               "description": "Un velouté de courge butternut d’une douceur naturelle, parfaitement lisse, enrichi de crème et d’épices chaudes — un bol de pur réconfort.",
@@ -547,6 +764,69 @@ window.AR_I18N = {
               "dietaryNotes": "Sans gluten, avec une option naturellement sans produits laitiers. Pauvre en sodium avec un bouillon maison. Texture parfaitement lisse, adaptée aux régimes dysphagie.",
               "nutrition": {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 6 portions, sirop d’érable facultatif compris. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "carrot-ginger-soup": {
+              "title": "Soupe carotte-gingembre",
+              "description": "Des carottes et du gingembre frais mijotés dans un bouillon jusqu’à être tendres, puis mixés et passés au tamis pour une soupe vive et lisse qui s’écoule de la cuillère.",
+              "ingredients": [
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Huile d’olive ou beurre"
+                      },
+                      {
+                              "amount": "1 moyen",
+                              "item": "Oignon, haché"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Gingembre frais, pelé et râpé",
+                              "note": "Pas en poudre : voir les conseils de service"
+                      },
+                      {
+                              "amount": "2 gousses",
+                              "item": "Ail, haché"
+                      },
+                      {
+                              "amount": "700 g",
+                              "item": "Carottes, pelées et coupées en fines rondelles"
+                      },
+                      {
+                              "amount": "1 litre",
+                              "item": "Bouillon de légumes ou de volaille pauvre en sel"
+                      },
+                      {
+                              "amount": "120 ml",
+                              "item": "Lait de coco ou crème liquide"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Vinaigre de cidre",
+                              "note": "Ajouté à la fin"
+                      },
+                      {
+                              "amount": "Selon le goût",
+                              "item": "Sel et poivre blanc"
+                      }
+              ],
+              "instructions": [
+                      "Faites chauffer l’huile dans une grande casserole à feu moyen. Ajoutez l’oignon et faites-le cuire 8 minutes, jusqu’à ce qu’il soit tendre et translucide.",
+                      "Ajoutez le gingembre et l’ail et laissez cuire 1 minute, jusqu’à ce qu’ils embaument.",
+                      "Ajoutez les carottes et le bouillon. Portez à ébullition, puis couvrez et laissez frémir 25 à 30 minutes, jusqu’à ce qu’une rondelle de carotte s’écrase à plat sous la fourchette sans aucune résistance.",
+                      "Mixez jusqu’à obtenir une texture parfaitement lisse, en plusieurs fois si vous utilisez un blender. Mixez plus longtemps que nécessaire en apparence : la carotte et le gingembre laissent tous deux des fibres.",
+                      "Passez la soupe au tamis fin en la poussant avec le dos d’une louche. Jetez ce qui reste dans le tamis.",
+                      "Remettez dans la casserole, incorporez le lait de coco et le vinaigre, et assaisonnez. Réchauffez sans faire bouillir.",
+                      "Vérifiez la consistance : au niveau 3, la soupe s’écoule d’une cuillère inclinée en un filet lent et lisse et laisse une pellicule. Allongez avec du bouillon si elle se tient ; laissez frémir quelques minutes de plus si elle coule comme de l’eau."
+              ],
+              "servingTips": [
+                      "La recette d’origine est déjà une soupe mixée. Ce qui en fait une soupe de niveau 3, et non presque de niveau 3, c’est l’étape 5 : le gingembre râpé contient des fibres filandreuses que le blender raccourcit sans les éliminer, et ce sont justement elles que le niveau 3 doit exclure.",
+                      "Coupez les carottes finement pour qu’elles cuisent uniformément. Un morceau épais encore ferme au centre laisse une texture granuleuse après le mixage.",
+                      "Supprimez la garniture de la photo. Herbes, flocons de piment, graines et croûtons transforment une soupe lisse en consistance mixte.",
+                      "La soupe épaissit en reposant, et plus encore au réfrigérateur. Revérifiez-la à chaque réchauffage."
+              ],
+              "dietaryNotes": "Végétalienne, sans produits laitiers et sans gluten avec de l’huile d’olive, un bouillon de légumes et du lait de coco. Vérifiez l’étiquette du bouillon pour le gluten.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "cherry-tomato-pasta": {
@@ -1187,6 +1467,56 @@ window.AR_I18N = {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 3 portions, vin blanc facultatif compris. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
+      "creamy-polenta": {
+              "title": "Polenta crémeuse",
+              "description": "De la semoule de maïs cuite lentement dans du lait et de l’eau jusqu’à ce que chaque grain soit tendre, finie au beurre et au parmesan et gardée assez souple pour glisser de la cuillère.",
+              "ingredients": [
+                      {
+                              "amount": "150 g",
+                              "item": "Semoule de maïs fine ou polenta",
+                              "note": "Pas instantanée ; voir les conseils de service"
+                      },
+                      {
+                              "amount": "750 ml",
+                              "item": "Eau"
+                      },
+                      {
+                              "amount": "500 ml",
+                              "item": "Lait",
+                              "note": "Et un peu plus pour assouplir"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "30 g",
+                              "item": "Beurre"
+                      },
+                      {
+                              "amount": "40 g",
+                              "item": "Parmesan, très finement râpé"
+                      }
+              ],
+              "instructions": [
+                      "Portez l’eau, le lait et le sel à frémissement dans une casserole à fond épais.",
+                      "Versez la semoule en pluie fine en fouettant sans cesse pour éviter les grumeaux.",
+                      "Baissez le feu au minimum. Faites cuire 35 à 40 minutes en remuant toutes les quelques minutes avec une cuillère en bois et en raclant le fond, jusqu’à ce qu’un peu de polenta frottée entre les doigts soit parfaitement lisse, sans grain.",
+                      "Incorporez le beurre et le parmesan jusqu’à ce qu’ils fondent.",
+                      "Mixez 30 secondes au mixeur plongeant pour éliminer le dernier grain.",
+                      "Assouplissez avec du lait chaud jusqu’à ce qu’elle garde sa forme sur la cuillère mais glisse facilement quand on l’incline. Servez aussitôt."
+              ],
+              "servingTips": [
+                      "La polenta molle est déjà proche du niveau 4. Deux choses l’en empêchent : le grain et le fait qu’elle durcit. La longue cuisson et le bref mixage règlent le premier ; la servir chaude et souple règle le second.",
+                      "La polenta fige en refroidissant et, en dix minutes, peut passer de souple à un bloc ferme. Une polenta ferme n’est pas de niveau 4. Gardez-la au chaud et ajoutez du lait chaud si elle se resserre.",
+                      "La polenta instantanée cuit vite mais reste plus granuleuse. Une semoule fine traditionnelle donne un résultat plus lisse.",
+                      "La photo montre une polenta molle sous un jarret de veau braisé et sa gremolata. Au niveau 4, toute sauce servie avec doit être mixée à la même texture que la polenta, jamais versée dessus en morceaux."
+              ],
+              "dietaryNotes": "Végétarienne si le parmesan est fabriqué sans présure animale. Naturellement sans gluten. Contient des produits laitiers.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
       "creamy-scrambled-eggs": {
               "title": "Œufs brouillés crémeux",
               "description": "Des œufs brouillés remués lentement et délicatement, en tout petits grains souples — l’une des protéines les plus simples et les plus douces à servir.",
@@ -1452,6 +1782,68 @@ window.AR_I18N = {
                       "basis": "Par portion."
               }
       },
+      "hummus": {
+              "title": "Houmous bien lisse",
+              "description": "Des pois chiches mijotés jusqu’à être tendres et débarrassés de leur peau, puis fouettés avec tahini, citron et eau glacée en une purée qui se tient sur la cuillère.",
+              "ingredients": [
+                      {
+                              "amount": "2 boîtes de 400 g",
+                              "item": "Pois chiches, égouttés et rincés"
+                      },
+                      {
+                              "amount": "1/2 c. à café",
+                              "item": "Bicarbonate de soude"
+                      },
+                      {
+                              "amount": "120 g",
+                              "item": "Tahini clair",
+                              "note": "Bien mélangé dans le pot au préalable"
+                      },
+                      {
+                              "amount": "60 ml",
+                              "item": "Jus de citron frais"
+                      },
+                      {
+                              "amount": "1 petite gousse",
+                              "item": "Ail"
+                      },
+                      {
+                              "amount": "80 à 120 ml",
+                              "item": "Eau glacée",
+                              "note": "Voir les conseils de service"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Huile d’olive"
+                      },
+                      {
+                              "amount": "3/4 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "1/4 c. à café",
+                              "item": "Cumin moulu"
+                      }
+              ],
+              "instructions": [
+                      "Mettez les pois chiches dans une casserole avec le bicarbonate et couvrez d’eau sur 5 cm. Laissez frémir 20 minutes, jusqu’à ce qu’ils soient très tendres et que les peaux se détachent.",
+                      "Égouttez-les dans un grand saladier d’eau froide et frottez-les entre vos mains. Retirez les peaux à mesure qu’elles remontent, jusqu’à ce que presque toutes soient parties.",
+                      "Au robot, mixez le jus de citron, l’ail et le sel 30 secondes, puis ajoutez le tahini et mixez jusqu’à obtenir un mélange épais et pâle.",
+                      "Ajoutez les pois chiches et le cumin et mixez 3 à 4 minutes, en raclant les parois.",
+                      "Moteur en marche, versez l’eau glacée petit à petit, puis l’huile d’olive, jusqu’à ce que le houmous soit léger et très lisse.",
+                      "Vérifiez à la cuillère : au niveau 4, il garde sa forme sur la cuillère, glisse facilement quand on l’incline et ne laisse presque rien. S’il colle ou est pâteux, ajoutez de l’eau glacée cuillère par cuillère."
+              ],
+              "servingTips": [
+                      "La plupart des houmous sont plus épais et plus collants que ne le permet le niveau 4. Le tahini est une pâte de graines moulues, et un houmous ferme tapisse la bouche et se dégage mal. L’eau glacée supplémentaire est le principal changement ici, pas une question de goût.",
+                      "Ce sont les peaux des pois chiches qui rendent le houmous granuleux. La cuisson au bicarbonate et le frottage sont l’étape qui le rend assez lisse pour le niveau 4.",
+                      "Servez-le nature. Le filet d’huile, les pois chiches entiers, le paprika et le persil de la photo sont tous supprimés en dessous du niveau 7. L’huile, en particulier, est fluide et ne se déplace pas à la même vitesse que la purée.",
+                      "Pour tremper, proposez autre chose de niveau 4, comme une purée de légumes rôtis. Pain pita, crackers et crudités ne conviennent pas."
+              ],
+              "dietaryNotes": "Végétalien, sans produits laitiers et sans gluten. Contient du sésame, allergène à déclaration obligatoire dans de nombreux pays.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 6 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
       "joel-robuchon-mashed-potatoes": {
               "title": "Purée de pommes de terre de Joël Robuchon",
               "description": "La légendaire purée ultra-soyeuse, passée au tamis fin jusqu’à devenir du pur velours — plus riche et plus lisse qu’une purée ordinaire.",
@@ -1712,6 +2104,48 @@ window.AR_I18N = {
                       "flag": "les 3 cuillères à soupe de sel du mélange d’épices représentent environ 5 300 mg par portion — plus du double de la limite quotidienne d’un adulte. Réduisez le sel à environ 1 cuillère à café au total et assaisonnez plutôt en fin de cuisson ; la recette fonctionne toujours, et c’est le changement le plus important à faire avant de la servir à une personne suivant un régime pauvre en sel."
               }
       },
+      "lemon-posset": {
+              "title": "Posset au citron",
+              "description": "De la crème et du sucre portés brièvement à ébullition, puis pris par le jus de citron en un dessert lisse à la cuillère. Trois ingrédients, ni œufs ni gélatine.",
+              "ingredients": [
+                      {
+                              "amount": "450 ml",
+                              "item": "Crème épaisse"
+                      },
+                      {
+                              "amount": "110 g",
+                              "item": "Sucre en poudre fin"
+                      },
+                      {
+                              "amount": "75 ml",
+                              "item": "Jus de citron frais",
+                              "note": "Environ 2 citrons, filtré"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Zeste de citron finement râpé",
+                              "note": "Facultatif ; retiré ensuite au tamis"
+                      }
+              ],
+              "instructions": [
+                      "Mettez la crème, le sucre et le zeste dans une casserole et portez doucement à ébullition en remuant jusqu’à dissolution du sucre.",
+                      "Laissez bouillonner régulièrement 3 minutes. Surveillez : la crème peut monter très vite.",
+                      "Retirez du feu et incorporez le jus de citron. Le mélange épaissit légèrement aussitôt.",
+                      "Versez-le à travers un tamis fin dans un pichet, pour qu’aucun zeste ne passe dans le dessert.",
+                      "Répartissez dans de petits verres ou ramequins et réfrigérez au moins 3 heures, jusqu’à ce qu’il soit pris.",
+                      "Vérifiez à la cuillère : il doit garder sa forme, glisser facilement quand on incline la cuillère et laisser peu de traces. Un posset trop ferme s’assouplit avec une cuillerée de crème."
+              ],
+              "servingTips": [
+                      "Un posset prend grâce à l’acidité du citron qui épaissit la crème, pas grâce à la gélatine. Les desserts à la gélatine fondent en bouche en un liquide fluide, ce qui est risqué pour qui boit des liquides épaissis ; le posset, non.",
+                      "Filtrer le zeste est le seul vrai changement par rapport au classique. Les lanières de zeste sont des morceaux fermes et fibreux dans un dessert lisse.",
+                      "Servez-le nature, comme sur la photo. Les sablés, fruits rouges et fruits secs grillés qui accompagnent habituellement le posset ne conviennent pas au niveau 4.",
+                      "Il est très riche. De petites portions, une tasse à expresso par exemple, conviennent mieux à beaucoup de personnes."
+              ],
+              "dietaryNotes": "Végétarien et sans gluten. Contient des produits laitiers. Riche en matières grasses, ce qui est utile pour qui a besoin de plus de calories en petite quantité.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
       "lobster-bisque": {
               "title": "Bisque de homard",
               "description": "Une bisque de crustacés classique et crémeuse, montée sur un fumet de homard maison et mixée jusqu’à ce qu’il ne reste plus rien à mâcher.",
@@ -1920,6 +2354,57 @@ window.AR_I18N = {
                       "basis": "Par portion de confiture de mangue seule (le yaourt qui l’accompagne n’est pas compté)."
               }
       },
+      "mango-lassi": {
+              "title": "Lassi à la mangue",
+              "description": "De la mangue bien mûre mixée avec du yaourt et une pointe de cardamome, puis filtrée pour ne garder que la boisson. Assez épais pour ralentir, assez fluide pour se boire.",
+              "ingredients": [
+                      {
+                              "amount": "250 g",
+                              "item": "Chair de mangue mûre",
+                              "note": "Environ 1 grosse mangue, ou de la pulpe d’Alphonso en conserve"
+                      },
+                      {
+                              "amount": "250 g",
+                              "item": "Yaourt nature au lait entier",
+                              "note": "Pas de yaourt grec ; voir les conseils de service"
+                      },
+                      {
+                              "amount": "80 ml",
+                              "item": "Lait froid",
+                              "note": "Et un peu plus pour ajuster"
+                      },
+                      {
+                              "amount": "1 à 2 c. à café",
+                              "item": "Sucre ou miel",
+                              "note": "Selon le goût ; une mangue mûre peut s’en passer"
+                      },
+                      {
+                              "amount": "1 pincée",
+                              "item": "Cardamome moulue"
+                      },
+                      {
+                              "amount": "1 pincée",
+                              "item": "Sel"
+                      }
+              ],
+              "instructions": [
+                      "Mettez la mangue, le yaourt, le lait, le sucre, la cardamome et le sel dans un blender. Mixez à pleine vitesse pendant une bonne minute, jusqu’à ce qu’il ne reste ni fibre ni morceau de mangue visible.",
+                      "Versez à travers une passoire fine en pressant avec une cuillère. Les fibres de mangue s’enroulent autour de la lame au lieu d’être coupées, et c’est la passoire qui les retient.",
+                      "Réfrigérez 20 minutes. Le lassi épaissit légèrement en refroidissant.",
+                      "Remuez, puis vérifiez avec le test d’écoulement IDDSI à la température de service : au bout de 10 secondes, il doit rester entre 4 et 8 ml dans une seringue de 10 ml. Ajoutez du lait cuillère par cuillère s’il est trop épais ; s’il est trop fluide, suivez le mode d’emploi de l’épaississant prescrit.",
+                      "Servez dans un verre, sans glaçons, sans fruits secs ni safran."
+              ],
+              "servingTips": [
+                      "Préparé ainsi, un lassi arrive souvent tout seul près du niveau 2, car le yaourt et la mangue mûre sont naturellement épais. Près n’est pas la même chose que testé : faites le test d’écoulement à chaque fois, car mangues et yaourts varient beaucoup.",
+                      "Le yaourt grec et le caillé égoutté rendent la boisson bien plus épaisse et un peu granuleuse. Ils peuvent la faire passer du niveau 2 vers le niveau 3, ce qui ne convient que si c’est le niveau 3 qui a été prescrit.",
+                      "La photo le montre avec une paille. Servez-le dans un verre, sauf si une paille a été recommandée pour la personne qui boit : la paille change la vitesse et la quantité de chaque gorgée. Supprimez aussi toute garniture.",
+                      "Les glaçons diluent la boisson en fondant et la rendent plus fluide dans le verre qu’au moment du test. Réfrigérez-la plutôt."
+              ],
+              "dietaryNotes": "Végétarien et naturellement sans gluten. Contient des produits laitiers ; un yaourt végétal épais et du lait d’avoine conviennent, mais testez le résultat, car les yaourts végétaux s’écoulent différemment.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 2 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
       "mapo-tofu": {
               "title": "Mapo tofu",
               "description": "Des cubes de tofu soyeux mijotés dans une sauce relevée avec du porc finement haché — un classique de semaine, naturellement doux en bouche.",
@@ -1963,6 +2448,88 @@ window.AR_I18N = {
               "nutrition": {
                       "basis": "Estimé pour 4 portions, en supposant une barquette de 300 g de tofu mou et un sachet de sauce mapo tofu d’environ 60 g. Le riz d’accompagnement n’est pas compté. Le sachet de sauce est la principale inconnue : lisez son étiquette, les marques varient beaucoup.",
                       "flag": "environ 600 mg par portion, presque entièrement dus au sachet de sauce du commerce. Les marques varient beaucoup — lisez l’étiquette et n’utilisez pas tout le sachet si le sodium est une préoccupation."
+              }
+      },
+      "pasta-bolognese": {
+              "title": "Bolognaise aux pâtes à potage",
+              "description": "Un ragù mijoté à la façon de Bologne, avec lait, vin et tomate, servi sur de minuscules pâtes étoiles plutôt que des tagliatelles, pour que tout le plat soit haché et moelleux.",
+              "ingredients": [
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Huile d’olive"
+                      },
+                      {
+                              "amount": "30 g",
+                              "item": "Beurre"
+                      },
+                      {
+                              "amount": "1 petit",
+                              "item": "Oignon, très finement haché"
+                      },
+                      {
+                              "amount": "1 branche",
+                              "item": "Céleri, épluché et très finement haché"
+                      },
+                      {
+                              "amount": "1 petite",
+                              "item": "Carotte, finement râpée"
+                      },
+                      {
+                              "amount": "500 g",
+                              "item": "Bœuf haché",
+                              "note": "Pas trop maigre"
+                      },
+                      {
+                              "amount": "250 ml",
+                              "item": "Lait entier"
+                      },
+                      {
+                              "amount": "1 pincée",
+                              "item": "Noix de muscade fraîchement râpée"
+                      },
+                      {
+                              "amount": "250 ml",
+                              "item": "Vin blanc sec",
+                              "note": "Ou davantage de bouillon"
+                      },
+                      {
+                              "amount": "400 g",
+                              "item": "Passata",
+                              "note": "Coulis de tomates tamisé"
+                      },
+                      {
+                              "amount": "3/4 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "300 g",
+                              "item": "Pastina ou stelline",
+                              "note": "Pâtes de 4 mm au plus"
+                      },
+                      {
+                              "amount": "Pour servir",
+                              "item": "Parmesan finement râpé"
+                      }
+              ],
+              "instructions": [
+                      "Faites chauffer l’huile et le beurre dans une cocotte. Faites cuire doucement l’oignon, le céleri et la carotte 10 minutes, jusqu’à ce qu’ils soient complètement tendres.",
+                      "Ajoutez le bœuf et une pincée de sel et faites cuire en l’émiettant à la cuillère, jusqu’à ce qu’il ait perdu sa couleur crue.",
+                      "Ajoutez le lait et la muscade et laissez frémir en remuant de temps en temps, jusqu’à ce que le lait se soit entièrement évaporé.",
+                      "Ajoutez le vin et laissez frémir jusqu’à évaporation, puis incorporez la passata.",
+                      "Laissez mijoter à feu très doux, à découvert, 2 h 30 à 3 heures, en remuant de temps en temps et en ajoutant un peu d’eau si ça attache. La sauce doit finir épaisse, sans liquide qui se sépare.",
+                      "Passez la sauce au robot par brèves impulsions, jusqu’à ce qu’aucun morceau de viande ne dépasse 4 mm.",
+                      "Faites cuire la pastina dans de l’eau salée 2 minutes de plus que l’indique le paquet, jusqu’à ce qu’elle soit très tendre. Égouttez en gardant une tasse d’eau de cuisson.",
+                      "Mélangez les pâtes à la sauce avec assez d’eau de cuisson pour que ce soit moelleux. Terminez avec un peu de parmesan très finement râpé."
+              ],
+              "servingTips": [
+                      "La photo montre la sauce sur des spaghettis. Les pâtes longues, spaghettis ou tagliatelles classiques, sont classées niveau 7. La pastina mesure déjà moins de 4 mm : elle répond au niveau 5 sans rien couper.",
+                      "Le lait figure dans la recette originale de Marcella Hazan comme ici. Il attendrit la viande avant l’ajout de la tomate, et c’est cette longue cuisson douce qui la rend assez tendre pour être hachée.",
+                      "La sauce sortie de la cocotte contient encore des amas de plus de 4 mm. L’étape 6 s’en charge.",
+                      "Les pâtes boivent la sauce en reposant. Ajoutez de l’eau de cuisson juste avant de servir pour que le plat reste moelleux."
+              ],
+              "dietaryNotes": "Contient du gluten et des produits laitiers. La pastina sans gluten se trouve facilement. L’alcool du vin s’évapore pendant la longue cuisson.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 6 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "peach-smoothie": {
@@ -2009,6 +2576,233 @@ window.AR_I18N = {
               "dietaryNotes": "Contient des produits laitiers. Naturellement sans gluten. Des pêches au sirop augmenteront nettement la teneur en sucre.",
               "nutrition": {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 2 portions, avec des pêches au jus plutôt qu’au sirop. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "poached-salmon": {
+              "title": "Saumon poché, sauce à l’aneth",
+              "description": "Du saumon poché doucement dans un court-bouillon parfumé pour qu’il reste moelleux et s’effeuille au moindre contact, avec une sauce épaisse et lisse au yaourt et à l’aneth.",
+              "ingredients": [
+                      {
+                              "amount": "4 x 150 g",
+                              "item": "Pavés de saumon sans peau",
+                              "note": "Pris au centre, arêtes retirées"
+                      },
+                      {
+                              "amount": "500 ml",
+                              "item": "Eau"
+                      },
+                      {
+                              "amount": "125 ml",
+                              "item": "Vin blanc sec",
+                              "note": "Ou davantage d’eau et un peu de citron"
+                      },
+                      {
+                              "amount": "1/2",
+                              "item": "Citron, en rondelles"
+                      },
+                      {
+                              "amount": "1 petite",
+                              "item": "Échalote, émincée"
+                      },
+                      {
+                              "amount": "Quelques brins",
+                              "item": "Aneth",
+                              "note": "Pour le court-bouillon"
+                      },
+                      {
+                              "amount": "1/2 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "200 g",
+                              "item": "Yaourt grec",
+                              "note": "Pour la sauce"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Mayonnaise",
+                              "note": "Pour la sauce"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Aneth très finement haché",
+                              "note": "Pour la sauce"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Jus de citron",
+                              "note": "Pour la sauce"
+                      }
+              ],
+              "instructions": [
+                      "Mettez l’eau, le vin, les rondelles de citron, l’échalote, les brins d’aneth et le sel dans une sauteuse large et peu profonde. Laissez frémir 5 minutes.",
+                      "Baissez le feu jusqu’à ce que le liquide bouge à peine. Plongez-y le saumon ; ajoutez un peu d’eau chaude s’il n’est pas couvert.",
+                      "Pochez 8 à 10 minutes sans laisser bouillonner, jusqu’à ce que le saumon soit opaque et s’effeuille sous la fourchette.",
+                      "Pendant ce temps, mélangez le yaourt, la mayonnaise, l’aneth haché et le jus de citron.",
+                      "Retirez le saumon et égouttez-le bien. Passez les doigts sur chaque morceau pour repérer les arêtes.",
+                      "Séparez le poisson en morceaux de 1,5 cm au plus et nappez de sauce pour que chacun soit enrobé."
+              ],
+              "servingTips": [
+                      "Le pochage est la cuisson la plus douce pour le poisson, et c’est tout l’intérêt : un saumon cuit fort devient sec et ferme et échoue au test de la fourchette. Si le liquide bouillonne, il est trop chaud.",
+                      "La peau du saumon est caoutchouteuse et est supprimée. Les arêtes sont le plus grand danger : même les pavés vendus sans arêtes en ont souvent une ou deux.",
+                      "La sauce a deux rôles. Elle apporte de l’humidité et tient les morceaux ensemble pour qu’ils ne s’éparpillent pas en bouche. Gardez-la épaisse : une sauce fluide forme une consistance mixte.",
+                      "La pointe d’asperge de la photo est filandreuse et ne convient pas au niveau 6, et la sauce y est plus fluide que celle-ci. Servez avec une purée ou des carottes bien cuites coupées à la bonne taille."
+              ],
+              "dietaryNotes": "Contient du poisson, des produits laitiers et de l’œuf (mayonnaise). Naturellement sans gluten. Le saumon est une bonne source d’oméga-3 et de vitamine D.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "pot-roast": {
+              "title": "Pot roast (bœuf braisé)",
+              "description": "Du paleron de bœuf braisé lentement avec carottes et oignon jusqu’à se défaire, puis effiloché, coupé petit et servi dans sa propre sauce épaissie.",
+              "ingredients": [
+                      {
+                              "amount": "1,5 kg",
+                              "item": "Paleron de bœuf désossé"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "1/2 c. à café",
+                              "item": "Poivre noir"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Huile"
+                      },
+                      {
+                              "amount": "2 moyens",
+                              "item": "Oignons, émincés"
+                      },
+                      {
+                              "amount": "3 gousses",
+                              "item": "Ail, écrasées"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Concentré de tomate"
+                      },
+                      {
+                              "amount": "250 ml",
+                              "item": "Vin rouge",
+                              "note": "Ou davantage de bouillon"
+                      },
+                      {
+                              "amount": "500 ml",
+                              "item": "Bouillon de bœuf pauvre en sel"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Sauce Worcestershire"
+                      },
+                      {
+                              "amount": "2 brins",
+                              "item": "Thym"
+                      },
+                      {
+                              "amount": "2",
+                              "item": "Feuilles de laurier"
+                      },
+                      {
+                              "amount": "4 moyennes",
+                              "item": "Carottes, pelées et coupées en rondelles de 1,5 cm"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Fécule de maïs",
+                              "note": "Délayée dans 3 c. à soupe d’eau froide"
+                      }
+              ],
+              "instructions": [
+                      "Préchauffez le four à 150 °C. Assaisonnez le bœuf de tous côtés avec le sel et le poivre.",
+                      "Faites chauffer l’huile dans une cocotte et dorez bien le bœuf sur toutes ses faces, environ 10 minutes. Retirez-le.",
+                      "Faites cuire les oignons dans la même cocotte 8 minutes jusqu’à ce qu’ils soient tendres. Ajoutez l’ail et le concentré de tomate 1 minute, puis versez le vin en grattant les sucs.",
+                      "Ajoutez le bouillon, la sauce Worcestershire, le thym et le laurier, et remettez le bœuf. Couvrez et laissez braiser au four 2 h 30.",
+                      "Disposez les carottes autour du bœuf et poursuivez la cuisson une heure, jusqu’à ce que la viande se défasse sous la fourchette et que les carottes s’écrasent facilement.",
+                      "Retirez le bœuf et les carottes. Ôtez les herbes et dégraissez le liquide. Mixez le liquide avec les oignons, puis faites frémir 2 minutes avec la fécule délayée pour obtenir une sauce épaisse.",
+                      "Effilochez le bœuf avec deux fourchettes en retirant nerfs et gras, puis coupez en travers des fibres pour qu’aucun filament ne dépasse 1,5 cm. Remettez le bœuf et les carottes dans la sauce.",
+                      "Faites le test de la fourchette : bœuf et carotte doivent s’écraser sous la fourchette, et la sauce doit les enrober sans former de flaque."
+              ],
+              "servingTips": [
+                      "Le pot roast convient bien au niveau 6, car le paleron ne devient vraiment tendre qu’après un long braisage lent. Le sortir trop tôt, quand il faut encore le tirer au lieu qu’il se défasse tout seul, le rend difficile à mâcher.",
+                      "Les longs filaments de bœuf sont le danger, car les fibres courent sur toute la longueur de la viande. Couper en travers des filaments après les avoir effilochés est l’étape la plus importante.",
+                      "Le jus sortant de la cocotte est fluide. Il est mixé avec les oignons et épaissi pour enrober la viande au lieu de couler, ce qui évite une consistance mixte.",
+                      "Servez-le sur une purée lisse. Sur la photo, le bœuf est en gros morceaux dans une sauce fluide, avec de la ciboule et des champignons. Au niveau 6, le bœuf est effiloché et coupé à 1,5 cm, la sauce est épaissie, et les champignons et la ciboule sont supprimés."
+              ],
+              "dietaryNotes": "Sans produits laitiers. Naturellement sans gluten si la sauce Worcestershire l’est. L’alcool du vin s’évapore pendant le long braisage.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 6 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "potato-gnocchi": {
+              "title": "Gnocchis de pommes de terre, sauce tomate",
+              "description": "De légers gnocchis maison, coupés petits et cuits jusqu’à être tendres, puis enrobés d’une sauce lisse à la tomate et au beurre.",
+              "ingredients": [
+                      {
+                              "amount": "900 g",
+                              "item": "Pommes de terre farineuses",
+                              "note": "Bintje ou russet, entières avec la peau"
+                      },
+                      {
+                              "amount": "1",
+                              "item": "Jaune d’œuf"
+                      },
+                      {
+                              "amount": "150 g",
+                              "item": "Farine",
+                              "note": "Et un peu plus pour fariner ; le moins possible"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "400 g",
+                              "item": "Passata",
+                              "note": "Pour la sauce"
+                      },
+                      {
+                              "amount": "50 g",
+                              "item": "Beurre",
+                              "note": "Pour la sauce"
+                      },
+                      {
+                              "amount": "1/2",
+                              "item": "Oignon, pelé et laissé entier",
+                              "note": "Pour la sauce ; retiré avant de servir"
+                      },
+                      {
+                              "amount": "1/2 c. à café",
+                              "item": "Sel",
+                              "note": "Pour la sauce"
+                      },
+                      {
+                              "amount": "Pour servir",
+                              "item": "Parmesan finement râpé"
+                      }
+              ],
+              "instructions": [
+                      "Pour la sauce, mettez la passata, le beurre, le demi-oignon et le sel dans une casserole. Laissez frémir doucement 45 minutes en remuant de temps en temps, jusqu’à épaississement. Retirez l’oignon.",
+                      "Faites bouillir les pommes de terre entières avec leur peau 30 à 40 minutes, jusqu’à ce qu’un couteau s’enfonce au centre sans résistance.",
+                      "Pelez-les encore chaudes et passez-les au presse-purée ou au tamis sur un plan fariné. Laissez la vapeur s’échapper 5 minutes.",
+                      "Ajoutez le jaune d’œuf, le sel et la plus grande partie de la farine, et rassemblez légèrement à la main, en n’ajoutant de farine que jusqu’à ce que la pâte ne colle plus. Ne la pétrissez pas.",
+                      "Roulez en boudins de 1,5 cm d’épaisseur et coupez en morceaux de 1,5 cm. Laissez-les lisses plutôt que de les rayer à la fourchette.",
+                      "Faites-les cuire par fournées dans une grande casserole d’eau salée. Quand ils remontent, comptez 1 minute de plus, puis retirez-les à l’écumoire.",
+                      "Mettez-les dans la sauce et réchauffez doucement une minute, pour que chaque morceau soit enrobé.",
+                      "Faites le test de la fourchette sur l’un d’eux : pressé à la fourchette, il doit s’écraser à plat sans reprendre sa forme."
+              ],
+              "servingTips": [
+                      "Des gnocchis trop farinés deviennent lourds et collants. Une boulette collante colle en bouche et ne s’écrase pas sous la fourchette. N’ajoutez de farine que jusqu’à ce que la pâte se tienne.",
+                      "Les gnocchis du commerce sont généralement plus fermes et plus gros, souvent 2,5 cm ou plus. Si vous les utilisez, coupez-les en deux et prolongez la cuisson d’une ou deux minutes.",
+                      "La passata est déjà lisse et l’oignon est retiré entier : la sauce ne contient donc aucun morceau. C’est pourquoi on utilise cette sauce ici plutôt qu’une sauce à la tomate fraîche en morceaux.",
+                      "Un parmesan très finement râpé fond dans la sauce. Les copeaux et le râpé épais, non : évitez-les. Supprimez les billes de mozzarella et les feuilles de basilic de la photo : la mozzarella fondue devient filante."
+              ],
+              "dietaryNotes": "Végétarien. Contient du gluten, de l’œuf et des produits laitiers. La sauce tomate est la célèbre sauce au beurre et à l’oignon de Marcella Hazan.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "pumpkin-soup": {
@@ -2060,6 +2854,77 @@ window.AR_I18N = {
               "dietaryNotes": "Contient des produits laitiers. Naturellement sans gluten si le bouillon l’est. Utilisez une crème végétale et un bouillon de légumes pour une version sans produits laitiers.",
               "nutrition": {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 2 portions, avec de la purée de potiron non sucrée et un bouillon pauvre en sel. Le document source ne fournissait aucune valeur nutritionnelle : il s’agit donc d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "ratatouille": {
+              "title": "Ratatouille",
+              "description": "Le ragoût de légumes provençal, avec aubergine, courgette et poivrons pelés, coupés en petits dés et mijotés jusqu’à s’écraser à la fourchette.",
+              "ingredients": [
+                      {
+                              "amount": "4 c. à soupe",
+                              "item": "Huile d’olive"
+                      },
+                      {
+                              "amount": "1 gros",
+                              "item": "Oignon, finement haché"
+                      },
+                      {
+                              "amount": "2 gousses",
+                              "item": "Ail, râpé"
+                      },
+                      {
+                              "amount": "1 moyenne",
+                              "item": "Aubergine, pelée et coupée en dés de 1 cm"
+                      },
+                      {
+                              "amount": "2 moyennes",
+                              "item": "Courgettes, pelées et coupées en dés de 1 cm"
+                      },
+                      {
+                              "amount": "2",
+                              "item": "Poivrons rouges",
+                              "note": "Grillés et pelés ; voir l’étape 1"
+                      },
+                      {
+                              "amount": "400 g",
+                              "item": "Tomates pelées en conserve",
+                              "note": "Passées au tamis"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Thym séché"
+                      },
+                      {
+                              "amount": "1",
+                              "item": "Feuille de laurier"
+                      },
+                      {
+                              "amount": "3/4 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "Quelques",
+                              "item": "Feuilles de basilic",
+                              "note": "Déchirées, cuites puis retirées"
+                      }
+              ],
+              "instructions": [
+                      "Grillez les poivrons sous le gril très chaud ou sur une flamme de gaz jusqu’à ce que la peau soit noircie de tous côtés. Mettez-les 10 minutes dans un saladier couvert, puis pelez-les, épépinez-les et coupez la chair en dés de 1 cm.",
+                      "Faites chauffer la moitié de l’huile dans une sauteuse. Faites cuire l’aubergine 10 minutes en remuant, jusqu’à ce qu’elle soit tendre. Réservez-la.",
+                      "Ajoutez le reste de l’huile et l’oignon et faites cuire doucement 10 minutes jusqu’à ce qu’il soit très tendre, puis ajoutez l’ail et la courgette et poursuivez 5 minutes.",
+                      "Ajoutez les tomates tamisées, les poivrons, l’aubergine, le thym, le laurier, le basilic et le sel.",
+                      "Couvrez et laissez mijoter doucement 30 minutes en remuant de temps en temps, jusqu’à ce que chaque morceau de légume s’écrase facilement à la fourchette.",
+                      "Retirez le laurier et le basilic. Laissez frémir quelques minutes à découvert s’il reste du liquide fluide dans la sauteuse : la sauce doit enrober les légumes, pas former une flaque autour."
+              ],
+              "servingTips": [
+                      "La ratatouille est déjà tendre, mais la peau de l’aubergine, de la courgette, du poivron et de la tomate ne l’est pas. Elle reste dure quelle que soit la cuisson et se détache en fines pellicules. Tout peler est le changement principal, et la raison pour laquelle ce plat atteint le niveau 6.",
+                      "Coupez les légumes en dés de 1 cm avant cuisson. Ils ramollissent et s’étalent un peu, et finissent près de la limite de 1,5 cm du niveau 6.",
+                      "Un jus fluide se forme autour de la ratatouille si on ne la fait pas réduire. C’est une consistance mixte : faites-la cuire jusqu’à ce que la sauce enrobe les morceaux.",
+                      "La photo montre la version en tranches superposées, avec toutes les peaux. Cette recette est le ragoût en dés, et supprime les olives, pignons et feuilles d’herbes entières souvent ajoutés. Le basilic cuit avec les légumes pour le parfum, puis il est retiré."
+              ],
+              "dietaryNotes": "Végétalienne, sans produits laitiers et sans gluten. Excellente servie à température ambiante, ce qui permet aussi de vérifier plus facilement la texture avant de servir.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "red-braised-pork-belly": {
@@ -2199,6 +3064,84 @@ window.AR_I18N = {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 6 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
+      "shepherds-pie": {
+              "title": "Shepherd’s pie",
+              "description": "De l’agneau haché braisé dans une sauce épaisse avec carotte et oignon, sous une couche tendre de purée au beurre. Haché fin et moelleux de bout en bout.",
+              "ingredients": [
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Huile"
+                      },
+                      {
+                              "amount": "500 g",
+                              "item": "Agneau haché"
+                      },
+                      {
+                              "amount": "1 moyen",
+                              "item": "Oignon, très finement haché"
+                      },
+                      {
+                              "amount": "2 moyennes",
+                              "item": "Carottes, pelées et finement râpées"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Farine"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Concentré de tomate"
+                      },
+                      {
+                              "amount": "1 c. à soupe",
+                              "item": "Sauce Worcestershire"
+                      },
+                      {
+                              "amount": "500 ml",
+                              "item": "Bouillon d’agneau ou de bœuf pauvre en sel"
+                      },
+                      {
+                              "amount": "1/2 c. à café",
+                              "item": "Thym séché"
+                      },
+                      {
+                              "amount": "900 g",
+                              "item": "Pommes de terre farineuses, pelées et coupées en morceaux"
+                      },
+                      {
+                              "amount": "50 g",
+                              "item": "Beurre"
+                      },
+                      {
+                              "amount": "100 ml",
+                              "item": "Lait chaud",
+                              "note": "Et un peu plus pour la purée"
+                      },
+                      {
+                              "amount": "Selon le goût",
+                              "item": "Sel et poivre"
+                      }
+              ],
+              "instructions": [
+                      "Faites chauffer l’huile dans une sauteuse et saisissez l’agneau à feu vif en l’émiettant. Retirez l’excès de gras à la cuillère.",
+                      "Ajoutez l’oignon et la carotte, baissez le feu et faites cuire 10 minutes, jusqu’à ce qu’ils soient tendres.",
+                      "Incorporez la farine, le concentré de tomate et la sauce Worcestershire, puis le bouillon et le thym. Couvrez et laissez mijoter doucement 40 minutes, jusqu’à ce que la sauce soit épaisse.",
+                      "Laissez tiédir 5 minutes, puis passez au robot par quelques brèves impulsions, jusqu’à ce qu’aucun morceau de viande ne dépasse 4 mm. La sauce doit tout enrober, sans flaque au fond.",
+                      "Pendant ce temps, faites bouillir les pommes de terre 20 minutes, jusqu’à ce qu’elles se défassent. Égouttez, puis écrasez avec le beurre et le lait en une purée parfaitement lisse et souple, sans grumeaux.",
+                      "Étalez la farce dans un plat allant au four, couvrez de purée et enfournez à 180 °C 20 minutes sous papier aluminium, pour que le dessus chauffe sans former de croûte.",
+                      "Avant de servir, vérifiez que la farce est moelleuse et la purée souple. Une cuillerée doit se tenir sur une fourchette sans que rien ne s’en écoule."
+              ],
+              "servingTips": [
+                      "Deux changements amènent ce plat au niveau 5. La viande cuite est hachée au robot jusqu’à des morceaux de 4 mm au plus, car la viande hachée sortie de la poêle forme des amas plus gros. Et le plat cuit couvert, car les pointes dorées et croustillantes de la photo sont dures et sèches.",
+                      "On ajoute souvent des petits pois au shepherd’s pie. Leur peau ne ramollit pas : ils sont donc supprimés ici.",
+                      "Râper la carotte plutôt que la couper en dés lui permet de fondre dans la sauce au lieu de rester en morceaux fermes.",
+                      "Vérifiez à la fourchette : la viande doit se tenir dans la sauce et s’écraser facilement, et rien de fluide ne doit s’égoutter. Ajoutez un peu de bouillon et réchauffez si elle s’est desséchée au réchauffage."
+              ],
+              "dietaryNotes": "Contient des produits laitiers et du gluten (farine, sauce Worcestershire). Utilisez de la fécule de maïs et une sauce Worcestershire sans gluten pour une version sans gluten.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
       "spicy-creamy-ditalini": {
               "title": "Ditalini crémeux et relevés",
               "description": "De petits tubes de ditalini dans une sauce tomate adoucie à la crème et relevée au piment — une sauce qui retient chaque morceau au lieu d’en glisser.",
@@ -2279,6 +3222,77 @@ window.AR_I18N = {
               "dietaryNotes": "Végétarien. Contient du gluten et des produits laitiers — de petites pâtes sans gluten conviennent, et une crème végétale fera l’affaire, même si elle épaissit moins. Supprimez le piment pour qui trouve le piquant irritant.",
               "nutrition": {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "split-pea-soup": {
+              "title": "Soupe de pois cassés",
+              "description": "Des pois cassés verts mijotés avec carotte, céleri et un jarret de porc fumé jusqu’à s’effondrer, puis mixés et passés au tamis pour une soupe épaisse et lisse.",
+              "ingredients": [
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Beurre ou huile d’olive"
+                      },
+                      {
+                              "amount": "1 gros",
+                              "item": "Oignon, haché"
+                      },
+                      {
+                              "amount": "2 moyennes",
+                              "item": "Carottes, hachées"
+                      },
+                      {
+                              "amount": "2 branches",
+                              "item": "Céleri, haché"
+                      },
+                      {
+                              "amount": "2 gousses",
+                              "item": "Ail, haché"
+                      },
+                      {
+                              "amount": "450 g",
+                              "item": "Pois cassés verts secs, rincés"
+                      },
+                      {
+                              "amount": "1",
+                              "item": "Jarret de porc fumé",
+                              "note": "Ou supprimez-le pour une version végétarienne"
+                      },
+                      {
+                              "amount": "2 litres",
+                              "item": "Bouillon de volaille ou de légumes pauvre en sel",
+                              "note": "Et un peu plus pour allonger"
+                      },
+                      {
+                              "amount": "1",
+                              "item": "Feuille de laurier"
+                      },
+                      {
+                              "amount": "1/2 c. à café",
+                              "item": "Thym séché"
+                      },
+                      {
+                              "amount": "Selon le goût",
+                              "item": "Poivre noir et sel",
+                              "note": "Ne salez qu’à la fin"
+                      }
+              ],
+              "instructions": [
+                      "Faites fondre le beurre dans une grande marmite à feu moyen. Ajoutez l’oignon, les carottes et le céleri et faites cuire 10 minutes, jusqu’à ce qu’ils soient tendres.",
+                      "Ajoutez l’ail et faites cuire 1 minute.",
+                      "Ajoutez les pois cassés, le jarret, le bouillon, le laurier et le thym. Portez à ébullition, écumez, puis couvrez et laissez frémir 1 h 15 en remuant de temps en temps, jusqu’à ce que les pois soient complètement défaits.",
+                      "Retirez le jarret et la feuille de laurier. La viande ne va pas dans la soupe de niveau 3 ; voir les conseils de service.",
+                      "Mixez la soupe jusqu’à ce qu’elle soit parfaitement lisse, puis passez-la au tamis fin pour retirer les dernières peaux de pois et fibres de céleri.",
+                      "Allongez avec du bouillon chaud jusqu’à ce qu’elle s’écoule lentement d’une cuillère inclinée. Goûtez, et seulement alors salez. Le jarret suffit généralement à l’assaisonner."
+              ],
+              "servingTips": [
+                      "La version habituelle garde des morceaux de jambon et de carotte. Ici, ils sont retirés ou mixés, car des morceaux dans une soupe lisse forment une consistance mixte. Le jarret parfume la soupe sans finir dans le bol.",
+                      "Si vous voulez les protéines du jambon dans la soupe, mixez un peu de viande effilochée à l’étape 5 et tamisez-la avec le reste.",
+                      "La soupe de pois cassés devient presque solide au réfrigérateur. Au réchauffage, il faut bien plus de liquide qu’on ne l’imagine pour revenir au niveau 3. Retestez-la toujours.",
+                      "Les fils de céleri résistent à presque tout. Ne sautez pas le tamis. Supprimez aussi les herbes et l’huile d’olive de la photo : toutes deux se séparent d’une soupe lisse."
+              ],
+              "dietaryNotes": "Sans produits laitiers avec de l’huile d’olive ; naturellement sans gluten. Supprimez le jarret et prenez un bouillon de légumes pour une soupe végétalienne, avec une pincée de paprika fumé pour la note fumée.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 6 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "stovetop-mac-and-cheese": {
@@ -2378,6 +3392,94 @@ window.AR_I18N = {
               "dietaryNotes": "Contient des produits laitiers. Naturellement sans gluten. Les épaississants varient — vérifiez les allergènes du vôtre.",
               "nutrition": {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 2 portions, sucre facultatif compris. L’épaississant apporte une énergie négligeable. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "swedish-meatballs": {
+              "title": "Boulettes suédoises",
+              "description": "De petites köttbullar tendres, moelleuses grâce à de la mie trempée dans le lait, dorées puis mijotées dans une sauce épaisse à la crème. Chacune n’est pas plus grosse qu’un bout de doigt.",
+              "ingredients": [
+                      {
+                              "amount": "40 g",
+                              "item": "Mie de pain blanc fraîche",
+                              "note": "Sans croûte"
+                      },
+                      {
+                              "amount": "100 ml",
+                              "item": "Lait",
+                              "note": "Pour tremper la mie"
+                      },
+                      {
+                              "amount": "250 g",
+                              "item": "Bœuf haché"
+                      },
+                      {
+                              "amount": "250 g",
+                              "item": "Porc haché"
+                      },
+                      {
+                              "amount": "1 petit",
+                              "item": "Oignon, râpé",
+                              "note": "Râpé, pas haché"
+                      },
+                      {
+                              "amount": "1",
+                              "item": "Œuf"
+                      },
+                      {
+                              "amount": "1/4 c. à café",
+                              "item": "Piment de la Jamaïque moulu"
+                      },
+                      {
+                              "amount": "1 pincée",
+                              "item": "Noix de muscade moulue"
+                      },
+                      {
+                              "amount": "3/4 c. à café",
+                              "item": "Sel"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Beurre, pour la cuisson"
+                      },
+                      {
+                              "amount": "2 c. à soupe",
+                              "item": "Farine"
+                      },
+                      {
+                              "amount": "400 ml",
+                              "item": "Bouillon de bœuf pauvre en sel"
+                      },
+                      {
+                              "amount": "150 ml",
+                              "item": "Crème épaisse"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Moutarde de Dijon"
+                      },
+                      {
+                              "amount": "1 c. à café",
+                              "item": "Sauce Worcestershire"
+                      }
+              ],
+              "instructions": [
+                      "Faites tremper la mie dans le lait 5 minutes, jusqu’à ce qu’elle soit complètement ramollie.",
+                      "Ajoutez le bœuf, le porc, l’oignon râpé, l’œuf, le piment de la Jamaïque, la muscade et le sel, et mélangez à la main jusqu’à obtenir une farce lisse.",
+                      "Façonnez de petites boulettes d’environ 1,5 cm, soit une petite cuillerée à café bombée chacune. Vous en obtiendrez une cinquantaine.",
+                      "Faites fondre le beurre dans une grande poêle. Dorez les boulettes par fournées à feu moyen 3 à 4 minutes en les retournant, jusqu’à ce qu’elles soient colorées de tous côtés. Elles finiront de cuire dans la sauce.",
+                      "Ajoutez la farine au gras resté dans la poêle et faites cuire 1 minute. Versez le bouillon en fouettant, puis la crème, la moutarde et la sauce Worcestershire. Laissez frémir 3 minutes jusqu’à épaississement.",
+                      "Remettez les boulettes dans la sauce, couvrez et laissez mijoter doucement 10 minutes, jusqu’à ce qu’elles soient cuites à cœur et tendres.",
+                      "Faites le test de la fourchette sur l’une d’elles : pressée avec le dos d’une fourchette, elle doit s’écraser et se défaire, et la sauce doit l’enrober au lieu de couler."
+              ],
+              "servingTips": [
+                      "Les boulettes sont façonnées à 1,5 cm, la taille du niveau 6 pour un adulte : il n’y a donc rien à couper à table. Une boulette suédoise classique fait deux à trois fois cette taille.",
+                      "C’est la mie trempée qui les garde tendres. Ne la supprimez pas, et ne les dorez pas trop : une croûte croustillante est la seule partie qui échouerait au test de la fourchette.",
+                      "L’oignon râpé disparaît dans la farce. L’oignon haché laisse des morceaux fermes.",
+                      "Servez avec une purée lisse, comme sur la photo. Les airelles et le concombre à côté ne conviennent pas tels quels au niveau 6 ; la confiture d’airelles ne convient que parfaitement lisse et sans pépins."
+              ],
+              "dietaryNotes": "Contient du gluten, des produits laitiers et de l’œuf. Une chapelure sans gluten et de la fécule de maïs conviennent.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 4 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "tomato-egg-stir-fry": {
@@ -2512,6 +3614,57 @@ window.AR_I18N = {
               "dietaryNotes": "Sans gluten. Peut être allégée avec du lait demi-écrémé ou un mélange de lait et de crème.",
               "nutrition": {
                       "basis": "Estimé à partir des ingrédients indiqués, pour 6 ramequins. Il s’agit d’une estimation, non d’une analyse en laboratoire."
+              }
+      },
+      "vichyssoise": {
+              "title": "Vichyssoise",
+              "description": "La classique soupe froide de poireaux et pommes de terre, mixée et passée au tamis jusqu’à être parfaitement lisse. Tout aussi bonne servie chaude.",
+              "ingredients": [
+                      {
+                              "amount": "30 g",
+                              "item": "Beurre"
+                      },
+                      {
+                              "amount": "450 g",
+                              "item": "Poireaux, partie blanche et vert pâle uniquement",
+                              "note": "Environ 3 poireaux moyens, émincés et bien lavés"
+                      },
+                      {
+                              "amount": "450 g",
+                              "item": "Pommes de terre farineuses, pelées et émincées",
+                              "note": "Bintje ou russet"
+                      },
+                      {
+                              "amount": "1,25 litre",
+                              "item": "Bouillon de volaille ou de légumes pauvre en sel"
+                      },
+                      {
+                              "amount": "150 ml",
+                              "item": "Crème épaisse",
+                              "note": "Ou crème fleurette"
+                      },
+                      {
+                              "amount": "Selon le goût",
+                              "item": "Sel et poivre blanc"
+                      }
+              ],
+              "instructions": [
+                      "Faites fondre le beurre dans une grande casserole à feu moyen-doux. Ajoutez les poireaux avec une pincée de sel et faites-les cuire doucement 10 minutes en remuant de temps en temps, jusqu’à ce qu’ils soient tendres sans colorer.",
+                      "Ajoutez les pommes de terre et le bouillon. Portez à frémissement et laissez cuire, à moitié couvert, 25 à 30 minutes, jusqu’à ce que la pomme de terre se défasse sous la pression et que le poireau n’offre plus aucune résistance.",
+                      "Mixez jusqu’à obtenir une texture lisse. Arrêtez dès qu’elle l’est : une pomme de terre trop mixée devient collante.",
+                      "Passez la soupe au tamis fin en pressant avec une louche. Le poireau est fibreux, et c’est pour les filaments qu’il laisse que cette étape existe.",
+                      "Incorporez la crème et assaisonnez, puis réfrigérez au moins 4 heures, ou servez chaud si vous préférez.",
+                      "Avant de servir, remuez et vérifiez la consistance à la température de dégustation. Elle épaissit beaucoup au froid ; allongez avec du bouillon froid ou du lait jusqu’à ce qu’elle s’écoule d’une cuillère en un filet lent et lisse."
+              ],
+              "servingTips": [
+                      "Dans la version française classique, cette soupe est déjà mixée ; les changements sont donc minimes : les poireaux cuisent plus longtemps, la soupe est toujours tamisée, et les croûtons et herbes de la photo sont supprimés.",
+                      "Le vert du poireau est plus dur et plus filandreux que le blanc. N’utilisez que le blanc et le vert pâle.",
+                      "Une soupe froide paraît plus épaisse en bouche que la même soupe chaude. Testez-la à la température de service, pas directement à la sortie de la casserole.",
+                      "Une pomme de terre collante n’est pas seulement désagréable, elle colle aussi davantage à la déglutition. Mixez par brèves impulsions et arrêtez dès que c’est lisse."
+              ],
+              "dietaryNotes": "Végétarienne avec un bouillon de légumes. Naturellement sans gluten ; vérifiez le bouillon. Contient des produits laitiers.",
+              "nutrition": {
+                      "basis": "Estimé à partir des ingrédients indiqués, pour 6 portions. Il s’agit d’une estimation, non d’une analyse en laboratoire."
               }
       },
       "watermelon-sorbet": {
@@ -2710,6 +3863,8 @@ window.AR_I18N = {
       'guide.official': '以上是本站自行撰写的通俗说明。官方的等级描述与测试方法由 IDDSI 发布：',
       'foot.independent': '本站为独立网站，与 IDDSI 无隶属关系，亦未获其认可。',
       'photo.differs': '照片与本站评级的做法不完全相同。下厨前请先阅读“食用提示”。',
+      'src.adapted': '食谱改编自 {source}。',
+      'src.photo': '照片：{author}，来自 {site}。',
       'print': '打印食谱',
       'print.short': '打印',
       'review.stars.one': '{n} 星',
@@ -2750,7 +3905,10 @@ window.AR_I18N = {
       'lamb-stew-tomatoes': '请收汁或增稠，直到酱汁挂附在肉与蔬菜上，而不是在周围积成一滩。',
       'ground-beef-curry': '请将酱汁增稠至能裹住肉末与马铃薯，而不是分离出来。',
       'kimchi-ramen': '面条浸在稀薄的汤中。第 7 级以下，请将汤搅打细滑，或不要食用这一道。',
-      'watermelon-sorbet': '雪葩在口中会融化成稀薄液体。凡需饮用增稠液体者，无论冷冻状态被评为哪一级，都不应食用。'
+      'watermelon-sorbet': '雪葩在口中会融化成稀薄液体。凡需饮用增稠液体者，无论冷冻状态被评为哪一级，都不应食用。',
+      'ratatouille': '普罗旺斯炖菜周围会积起稀薄的菜汁。请收汁，直到酱汁裹住蔬菜而不是流走。',
+      'pot-roast': '焖煮的汤汁很稀。上桌前请打匀并增稠成能裹住牛肉的肉汁。',
+      'poached-salmon': '鱼浸煮后请充分沥干。只搭配浓稠的酱汁食用，切勿连同煮鱼的汤汁一起上桌。'
     },
     /* RECIPES:zh */
     recipes: {
@@ -2792,6 +3950,56 @@ window.AR_I18N = {
               "dietaryNotes": "天然无麸质、无乳制品，适合纯素。上方营养数据为依据食材估算，因原方未提供。",
               "nutrition": {
                       "basis": "依所列食材按 2 份（共一个中等苹果）估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "avgolemono": {
+              "title": "希腊柠檬蛋黄鸡汤",
+              "description": "以鸡蛋和柠檬勾芡的希腊鸡肉米汤，全部打匀，让米粒和鸡肉成为汤的一部分，而不是浮在汤里。",
+              "ingredients": [
+                      {
+                              "amount": "1.5 升",
+                              "item": "低钠鸡高汤"
+                      },
+                      {
+                              "amount": "300 克",
+                              "item": "去骨去皮鸡胸或鸡腿肉"
+                      },
+                      {
+                              "amount": "70 克",
+                              "item": "中粒或长粒白米"
+                      },
+                      {
+                              "amount": "2 个大",
+                              "item": "鸡蛋，回至室温"
+                      },
+                      {
+                              "amount": "60 毫升",
+                              "item": "鲜柠檬汁",
+                              "note": "约 2 个柠檬"
+                      },
+                      {
+                              "amount": "适量",
+                              "item": "盐和白胡椒"
+                      }
+              ],
+              "instructions": [
+                      "高汤煮至微滚，放入鸡肉，小火浸煮 15 分钟至熟透，捞出。",
+                      "把米放入高汤，小火煮 20 分钟，至米粒非常软烂、开始散开。",
+                      "同时把鸡肉撕成细丝。",
+                      "锅离火。碗中把鸡蛋和柠檬汁打至起泡。一边不停搅打，一边非常缓慢地加入一勺热汤，再加第二勺。这样能让蛋液升温而不结块。",
+                      "把蛋液倒回锅中，边倒边搅，再放回鸡丝。",
+                      "把整锅汤打至完全细滑。回到小火上，搅拌 2 至 3 分钟，至稍微变稠。不要煮沸，否则蛋会结块。",
+                      "调味并检查稠度：应能从倾斜的勺上缓慢、顺滑地流下。若还有米粒或鸡肉丝，请过筛。"
+              ],
+              "servingTips": [
+                      "传统做法中，米粒和鸡肉块浸在稀薄的柠檬汤里。这是混合稠度，属于最难安全吞咽的食物之一。把所有东西一起打匀，就是让它达到 3 级的关键改动。",
+                      "打碎的鸡肉可能留下不易察觉的细纤维。只要舌头感觉不是完全丝滑，就过筛。",
+                      "让汤变稠的是鸡蛋。若打完后太稀，先再小火慢慢加热一会儿，不要急着用增稠剂。",
+                      "照片中的面包和迷迭香只适合 7 级的汤。请不要放。"
+              ],
+              "dietaryNotes": "天然不含麸质和乳制品。含鸡蛋。柠檬很酸；若有人一遇酸就咳嗽，可少放些柠檬汁。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "baked-cinnamon-apples": {
@@ -2925,6 +4133,76 @@ window.AR_I18N = {
                       "basis": "每份计；本食谱可做 2 份。"
               }
       },
+      "beef-stroganoff": {
+              "title": "俄式酸奶油牛肉",
+              "description": "用牛肉末和切细的蘑菇做成的酸奶油酱，配切短的鸡蛋面，让每一口都软嫩且大小合适。",
+              "ingredients": [
+                      {
+                              "amount": "1 汤匙",
+                              "item": "油"
+                      },
+                      {
+                              "amount": "500 克",
+                              "item": "牛肉末"
+                      },
+                      {
+                              "amount": "250 克",
+                              "item": "蘑菇，切得极细",
+                              "note": "褐蘑菇或白蘑菇"
+                      },
+                      {
+                              "amount": "1 个小",
+                              "item": "洋葱，切得极细"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "中筋面粉"
+                      },
+                      {
+                              "amount": "400 毫升",
+                              "item": "低钠牛肉高汤"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "伍斯特酱"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "第戎芥末"
+                      },
+                      {
+                              "amount": "150 克",
+                              "item": "酸奶油",
+                              "note": "回至室温"
+                      },
+                      {
+                              "amount": "250 克",
+                              "item": "宽鸡蛋面"
+                      },
+                      {
+                              "amount": "适量",
+                              "item": "盐和胡椒"
+                      }
+              ],
+              "instructions": [
+                      "大平底锅中热油，把牛肉末炒至上色，压散成小粒。用漏勺盛出。",
+                      "把蘑菇和洋葱放入锅中炒 10 分钟，直到蘑菇出水、水分收干，两者都非常软。",
+                      "拌入面粉炒 1 分钟，再加入高汤、伍斯特酱和芥末。放回牛肉，小火煮 10 分钟至浓稠。",
+                      "同时把面条比包装说明多煮 2 分钟，至非常软。沥干后，直接在漏盆中用厨房剪刀剪成 1.5 厘米长的小段。",
+                      "酸奶油放入碗中，先拌入一勺热酱汁，再离火全部倒回锅中。之后不要再煮沸。",
+                      "拌入面条。用叉子检查：所有东西都应一压就烂，酱汁应裹住面条而不是流走。"
+              ],
+              "servingTips": [
+                      "经典做法用快速煎过的牛排条。即使是嫩的部位，对 6 级来说仍太硬、纤维太多，所以这一版与美国试验厨房的家常快手版一样，改用炖煮后会变软的牛肉末。",
+                      "蘑菇天生有嚼劲。切细并炒到水分全部收干后会完全变软；切片的蘑菇则依然有弹性。",
+                      "长面条无法咬成短段，只会整条吞下。煮好后再剪短，让每一段都在 1.5 厘米以内。",
+                      "先给酸奶油回温，可以防止它分离。分离的酱汁会变成稀液加颗粒。"
+              ],
+              "dietaryNotes": "含麸质、鸡蛋和乳制品。改用无麸质面条和玉米淀粉即可做无麸质版本。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
       "black-sesame-tong-sui": {
               "title": "黑芝麻糊",
               "description": "一碗广式糖水：炒香的黑芝麻与米一同打碎、滤净，煮成的与其说是糊，不如说是温热的丝绸。",
@@ -3023,6 +4301,98 @@ window.AR_I18N = {
                       "basis": "依所列食材按 2 份估算，含可选的糖。此为估算值，并非实验室检测的营养标签。"
               }
       },
+      "butter-chicken": {
+              "title": "黄油鸡",
+              "description": "鸡肉用酸奶和香料腌过，在细滑的番茄、黄油奶油酱中炖软，再打碎，让每一勺的质地都一样。",
+              "ingredients": [
+                      {
+                              "amount": "600 克",
+                              "item": "去骨鸡腿肉",
+                              "note": "去皮及可见脂肪"
+                      },
+                      {
+                              "amount": "150 克",
+                              "item": "原味酸奶",
+                              "note": "腌料用"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "柠檬汁",
+                              "note": "腌料用"
+                      },
+                      {
+                              "amount": "2 茶匙",
+                              "item": "印度综合香料（garam masala）",
+                              "note": "腌料 1 茶匙，酱汁 1 茶匙"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "温和辣椒粉",
+                              "note": "克什米尔辣椒粉，主要为上色而非辣味"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "孜然粉"
+                      },
+                      {
+                              "amount": "40 克",
+                              "item": "黄油"
+                      },
+                      {
+                              "amount": "1 个中等",
+                              "item": "洋葱，切碎"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "蒜蓉和姜蓉"
+                      },
+                      {
+                              "amount": "400 克",
+                              "item": "番茄泥（passata）"
+                      },
+                      {
+                              "amount": "40 克",
+                              "item": "腰果",
+                              "note": "用热水泡 15 分钟"
+                      },
+                      {
+                              "amount": "120 毫升",
+                              "item": "重奶油"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "干葫芦巴叶（kasuri methi）",
+                              "note": "磨成粉"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "糖"
+                      },
+                      {
+                              "amount": "3/4 茶匙",
+                              "item": "盐"
+                      }
+              ],
+              "instructions": [
+                      "把酸奶、柠檬汁、1 茶匙综合香料、辣椒粉和孜然粉拌匀。裹匀鸡肉，至少腌 1 小时，或冷藏过夜。",
+                      "锅中融化黄油，放入洋葱炒 8 分钟至软，再加姜蒜蓉炒 1 分钟。",
+                      "加入番茄泥、沥干的腰果和少许水，小火煮 10 分钟。打至完全细滑，再过筛倒回锅中。",
+                      "连同腌料放入鸡肉，盖上锅盖小火炖 20 分钟，至鸡肉熟透并非常软嫩。",
+                      "捞出鸡肉，用料理机点动打碎，直到没有一块超过 4 毫米。",
+                      "放回酱汁中，加入奶油、剩余的综合香料、葫芦巴叶粉、糖和盐。小火煮 5 分钟，至酱汁厚厚地裹住鸡肉。",
+                      "用叉子检查：鸡肉应在酱汁中聚在一起，没有稀酱从叉齿间流下。"
+              ],
+              "servingTips": [
+                      "餐厅的黄油鸡是一块块烤鸡浸在酱里。鸡肉纤维多，即使煮得好也可能有嚼劲，所以在 5 级，要先在酱汁中炖软，再打碎。",
+                      "让酱汁浓稠细滑的是腰果，而且已打匀过筛，不会留下硬物。若对坚果过敏可不放，改为多加一勺奶油。",
+                      "干葫芦巴叶又干又薄如纸，加入前请先磨成粉。",
+                      "白米饭不是 5 级：它会散成一粒粒。请搭配细滑的马铃薯泥或 5 级的粥，而不是照片中的馕，并去掉薄荷叶。"
+              ],
+              "dietaryNotes": "含乳制品和腰果。天然不含麸质。克什米尔辣椒粉很温和，但若有人稍遇辣味就咳嗽，请不要放。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
       "butternut-squash-bisque": {
               "title": "奶油南瓜浓汤",
               "description": "细滑如丝、自带甘甜的胡桃南瓜汤，加入淡奶油与温润香料提味——一碗纯粹的慰藉。",
@@ -3090,6 +4460,69 @@ window.AR_I18N = {
               "dietaryNotes": "无麸质，并可做成无乳制品版本。使用自制高汤时钠含量较低。质地极为细滑，适合吞咽困难者的饮食。",
               "nutrition": {
                       "basis": "依所列食材按 6 份估算，含可选的枫糖浆。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "carrot-ginger-soup": {
+              "title": "胡萝卜姜汤",
+              "description": "胡萝卜和鲜姜在高汤中炖软，再打匀过筛，成为一碗色泽明亮、细滑、能从勺上流下的浓汤。",
+              "ingredients": [
+                      {
+                              "amount": "2 汤匙",
+                              "item": "橄榄油或黄油"
+                      },
+                      {
+                              "amount": "1 个中等",
+                              "item": "洋葱，切碎"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "鲜姜，去皮磨蓉",
+                              "note": "不要用姜粉：见食用提示"
+                      },
+                      {
+                              "amount": "2 瓣",
+                              "item": "大蒜，切碎"
+                      },
+                      {
+                              "amount": "700 克",
+                              "item": "胡萝卜，去皮切薄片"
+                      },
+                      {
+                              "amount": "1 升",
+                              "item": "低钠蔬菜或鸡高汤"
+                      },
+                      {
+                              "amount": "120 毫升",
+                              "item": "椰奶或淡奶油"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "苹果醋",
+                              "note": "最后拌入"
+                      },
+                      {
+                              "amount": "适量",
+                              "item": "盐和白胡椒"
+                      }
+              ],
+              "instructions": [
+                      "大锅中火热油，放入洋葱炒 8 分钟，至软而透明。",
+                      "加入姜蓉和蒜，炒 1 分钟至出香。",
+                      "加入胡萝卜和高汤，煮沸后盖上锅盖，小火炖 25 至 30 分钟，直到用叉子一压，胡萝卜片就毫无阻力地扁掉。",
+                      "打至完全细滑；若用台式搅拌机，请分批进行。搅打时间要比看起来需要的更久：胡萝卜和姜都会留下纤维。",
+                      "用汤勺背把汤压过细筛，丢弃留在筛中的渣。",
+                      "倒回锅中，拌入椰奶和醋，调味。加热至温热，不要煮沸。",
+                      "检查稠度：3 级应能从倾斜的勺上缓慢、顺滑地流下，并留下一层挂附。若立住不动，加高汤稀释；若像水一样流走，再多煮几分钟。"
+              ],
+              "servingTips": [
+                      "原食谱本来就是打匀的汤。让它真正达到 3 级、而不是差不多 3 级的，是第 5 步：姜蓉中的丝状纤维，搅拌机只能打短，不能去除，而这正是 3 级必须排除的东西。",
+                      "胡萝卜要切薄，才能熟得均匀。中间仍硬的厚片，打完后会留下沙沙的口感。",
+                      "去掉照片里的装饰。香草、辣椒碎、籽和面包丁都会让细滑的汤变成混合稠度。",
+                      "汤放久了会变稠，冷藏后更稠。每次重新加热都要再检查一次。"
+              ],
+              "dietaryNotes": "使用橄榄油、蔬菜高汤和椰奶时为纯素，不含乳制品和麸质。请查看高汤标签是否含麸质。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "cherry-tomato-pasta": {
@@ -3730,6 +5163,56 @@ window.AR_I18N = {
                       "basis": "依所列食材按 3 份估算，含可选的白葡萄酒。此为估算值，并非实验室检测的营养标签。"
               }
       },
+      "creamy-polenta": {
+              "title": "奶香玉米糊（Polenta）",
+              "description": "玉米粉在牛奶和水中慢慢煮到每一粒都软，拌入黄油和帕玛森奶酪，并保持在能从勺上滑落的软度。",
+              "ingredients": [
+                      {
+                              "amount": "150 克",
+                              "item": "细玉米粉或意式玉米粉",
+                              "note": "不用速食款；见食用提示"
+                      },
+                      {
+                              "amount": "750 毫升",
+                              "item": "水"
+                      },
+                      {
+                              "amount": "500 毫升",
+                              "item": "牛奶",
+                              "note": "另备一些用于调稀"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "30 克",
+                              "item": "黄油"
+                      },
+                      {
+                              "amount": "40 克",
+                              "item": "帕玛森奶酪，磨得极细"
+                      }
+              ],
+              "instructions": [
+                      "厚底锅中把水、牛奶和盐煮至微滚。",
+                      "一边不停搅拌，一边把玉米粉细细倒入，避免结块。",
+                      "转至最小火，煮 35 至 40 分钟，每隔几分钟用木勺搅拌并刮锅底，直到取一点在指间搓开，完全细滑、没有颗粒感。",
+                      "拌入黄油和帕玛森奶酪至融化。",
+                      "用手持搅拌棒打 30 秒，去掉最后一点颗粒感。",
+                      "加热牛奶调稀，直到能在勺上保持形状、一斜就轻松滑落。立即食用。"
+              ],
+              "servingTips": [
+                      "软玉米糊本来就接近 4 级。阻碍它的有两点：颗粒感和凝固变硬。长时间熬煮加上短暂搅打解决前者；趁热、保持松软食用解决后者。",
+                      "玉米糊放凉会凝固，十分钟内就可能从能舀变成一整块。硬的玉米糊不是 4 级。请保温，一变紧就拌入更多热牛奶。",
+                      "速食玉米粉熟得快，但颗粒感更重。传统的细玉米粉口感更细滑。",
+                      "照片中的软玉米糊上放着焖小牛腱和香草碎。4 级时，搭配的任何酱汁都必须打成与玉米糊相同的质地，绝不能整块浇在上面。"
+              ],
+              "dietaryNotes": "若帕玛森奶酪使用非动物凝乳酶制作，则为素食。天然不含麸质。含乳制品。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
       "creamy-scrambled-eggs": {
               "title": "奶香炒蛋",
               "description": "小火慢炒、不停搅动而成的细嫩炒蛋，蛋花细小柔软——是最容易准备、也最温和的蛋白质之一。",
@@ -3995,6 +5478,68 @@ window.AR_I18N = {
                       "basis": "每份计。"
               }
       },
+      "hummus": {
+              "title": "细滑鹰嘴豆泥",
+              "description": "鹰嘴豆煮软并去皮，再与芝麻酱、柠檬和冰水一起打发，成为能在勺上立住形状的泥。",
+              "ingredients": [
+                      {
+                              "amount": "2 罐（每罐 400 克）",
+                              "item": "鹰嘴豆，沥干冲净"
+                      },
+                      {
+                              "amount": "1/2 茶匙",
+                              "item": "小苏打"
+                      },
+                      {
+                              "amount": "120 克",
+                              "item": "浅色芝麻酱（中东芝麻酱）",
+                              "note": "先在罐中充分搅匀"
+                      },
+                      {
+                              "amount": "60 毫升",
+                              "item": "鲜柠檬汁"
+                      },
+                      {
+                              "amount": "1 小瓣",
+                              "item": "大蒜"
+                      },
+                      {
+                              "amount": "80–120 毫升",
+                              "item": "冰水",
+                              "note": "见食用提示"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "橄榄油"
+                      },
+                      {
+                              "amount": "3/4 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "1/4 茶匙",
+                              "item": "孜然粉"
+                      }
+              ],
+              "instructions": [
+                      "把鹰嘴豆和小苏打放入锅中，加水没过 5 厘米，小火煮 20 分钟，至非常软烂、豆皮浮起。",
+                      "倒入一大碗冷水中，用双手搓揉鹰嘴豆。豆皮浮上来就捞走，一直搓到几乎全部去掉。",
+                      "在料理机中把柠檬汁、大蒜和盐打 30 秒，再加入芝麻酱，打至浓稠发白。",
+                      "加入鹰嘴豆和孜然粉，打 3 至 4 分钟，中途刮下内壁。",
+                      "机器运转时，分次少量加入冰水，再加橄榄油，直到豆泥轻盈、非常细滑。",
+                      "用勺子检查：4 级能在勺上保持形状，勺子一斜就轻松滑落，几乎不留残余。若黏勺或呈糊状，一勺一勺再加冰水。"
+              ],
+              "servingTips": [
+                      "大多数鹰嘴豆泥都比 4 级允许的更稠、更黏。芝麻酱是磨碎的种子酱，偏硬的豆泥会糊在口中，不易清干净。这里多加的冰水是最主要的改动，而不只是口味问题。",
+                      "让豆泥发沙的是鹰嘴豆的皮。用小苏打煮、再搓掉豆皮，这一步才让它细滑到 4 级。",
+                      "请直接原味食用。照片中的一汪橄榄油、整粒鹰嘴豆、红椒粉和欧芹，在 7 级以下都要去掉。尤其是油，流动速度与豆泥不同。",
+                      "若要蘸食，请搭配同样是 4 级的东西，比如烤蔬菜泥。皮塔饼、饼干和生蔬菜都不适合。"
+              ],
+              "dietaryNotes": "纯素，不含乳制品和麸质。含芝麻，在许多国家属于须标示的过敏原。",
+              "nutrition": {
+                      "basis": "依所列食材按 6 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
       "joel-robuchon-mashed-potatoes": {
               "title": "侯布雄土豆泥",
               "description": "传奇般极致丝滑的土豆泥，过细筛至如天鹅绒一般——比普通土豆泥更浓郁、更细腻。",
@@ -4255,6 +5800,48 @@ window.AR_I18N = {
                       "flag": "香料糊中的 3 汤匙盐，折合每份约 5300 毫克钠——超过成人全日上限的两倍。请将盐减至总共约 1 茶匙，改为最后按口味调味；食谱依然成立，而这是在提供给需限钠者之前，最重要的一项调整。"
               }
       },
+      "lemon-posset": {
+              "title": "柠檬奶冻（Posset）",
+              "description": "奶油和糖短暂煮沸，再用柠檬汁凝结成细滑、可用勺舀的甜点。只有三种食材，不用鸡蛋，也不用明胶。",
+              "ingredients": [
+                      {
+                              "amount": "450 毫升",
+                              "item": "重奶油"
+                      },
+                      {
+                              "amount": "110 克",
+                              "item": "细砂糖"
+                      },
+                      {
+                              "amount": "75 毫升",
+                              "item": "鲜柠檬汁",
+                              "note": "约 2 个柠檬，过滤"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "细磨柠檬皮屑",
+                              "note": "可选；之后会筛掉"
+                      }
+              ],
+              "instructions": [
+                      "把奶油、糖和柠檬皮屑放入锅中，慢慢煮沸，边煮边搅至糖溶化。",
+                      "保持稳定沸腾 3 分钟。要看着锅，奶油可能突然涨起来。",
+                      "离火，拌入柠檬汁。混合物会立刻稍稍变稠。",
+                      "倒过细筛，滤入量杯中，确保柠檬皮屑不进入甜点。",
+                      "倒入小杯或小烤碗，冷藏至少 3 小时，至凝固。",
+                      "用勺子检查：应能保持形状，勺子一斜就轻松滑落，几乎不留残余。若凝得太硬，可拌入一勺奶油使其变软。"
+              ],
+              "servingTips": [
+                      "Posset 之所以凝固，是柠檬的酸让奶油变稠，而不是靠明胶。明胶甜点在口中会融化成稀薄液体，对饮用增稠液体的人有风险；posset 不会。",
+                      "筛掉柠檬皮屑是与经典做法唯一真正的不同。柠檬皮丝是细滑甜点中硬而有纤维的小块。",
+                      "请像照片中那样原味食用。posset 常搭配的酥饼、莓果和烤坚果都不适合 4 级。",
+                      "它非常浓郁。用浓缩咖啡杯盛的小份量，对很多人来说更合适。"
+              ],
+              "dietaryNotes": "素食，不含麸质。含乳制品。脂肪含量高，适合需要以少量食物摄取更多热量的人。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
       "lobster-bisque": {
               "title": "龙虾浓汤",
               "description": "经典的奶油贝类浓汤，以自制龙虾高汤为底，搅打至完全无需咀嚼。",
@@ -4463,6 +6050,57 @@ window.AR_I18N = {
                       "basis": "仅为芒果酱本身的每份计（不含搭配的酸奶）。"
               }
       },
+      "mango-lassi": {
+              "title": "芒果拉西",
+              "description": "熟透的芒果与酸奶、少许小豆蔻一起打匀，再过滤，只留下饮品本身。稠得足以放慢流速，又稀得可以小口啜饮。",
+              "ingredients": [
+                      {
+                              "amount": "250 克",
+                              "item": "熟芒果果肉",
+                              "note": "约 1 个大芒果，或罐装阿方索芒果浆"
+                      },
+                      {
+                              "amount": "250 克",
+                              "item": "全脂原味酸奶",
+                              "note": "不要用希腊酸奶；见食用提示"
+                      },
+                      {
+                              "amount": "80 毫升",
+                              "item": "冰牛奶",
+                              "note": "另备少许用于调整"
+                      },
+                      {
+                              "amount": "1–2 茶匙",
+                              "item": "糖或蜂蜜",
+                              "note": "依口味；熟芒果可能无需加糖"
+                      },
+                      {
+                              "amount": "1 小撮",
+                              "item": "小豆蔻粉"
+                      },
+                      {
+                              "amount": "1 小撮",
+                              "item": "盐"
+                      }
+              ],
+              "instructions": [
+                      "将芒果、酸奶、牛奶、糖、小豆蔻粉和盐放入搅拌机，高速搅打整整一分钟，直到看不见任何纤维或芒果碎屑。",
+                      "倒入细筛，用勺子按压过滤。芒果纤维会缠在刀片上而不是被切断，要靠细筛把它们拦下。",
+                      "冷藏 20 分钟。拉西变凉后会稍微变稠。",
+                      "搅匀后，在实际饮用的温度下做 IDDSI 流动测试：10 秒后，10 毫升注射器中应剩下 4 至 8 毫升。太稠就一勺一勺加牛奶；太稀则按所开增稠剂的说明调整。",
+                      "倒入杯中饮用，不加冰块、坚果或藏红花装饰。"
+              ],
+              "servingTips": [
+                      "这样做的拉西，往往自己就接近 2 级，因为酸奶和熟芒果本身就稠。接近不等于测过：每次都要做流动测试，芒果和酸奶的差别很大。",
+                      "希腊酸奶和沥干的凝乳会让饮品稠得多，口感也略带颗粒，可能使它超出 2 级、接近 3 级。只有医嘱为 3 级时才合适。",
+                      "照片中插着吸管。除非已建议饮用者使用吸管，否则请用杯子喝：吸管会改变每一口的流速和份量。也请去掉所有装饰。",
+                      "冰块融化会稀释饮品，让杯中的拉西比测试时更稀。请改为冷藏。"
+              ],
+              "dietaryNotes": "素食，天然不含麸质。含乳制品；可改用浓稠的植物酸奶和燕麦奶，但要测试成品，因为植物酸奶的流动性不同。",
+              "nutrition": {
+                      "basis": "依所列食材按 2 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
       "mapo-tofu": {
               "title": "麻婆豆腐",
               "description": "嫩滑的软豆腐块在咸香浓郁的肉末酱汁中慢煨——一道快手家常菜，本身对口腔就很温和。",
@@ -4506,6 +6144,88 @@ window.AR_I18N = {
               "nutrition": {
                       "basis": "按 4 份估算，假设使用 300 克装嫩豆腐与一包约 60 克的麻婆豆腐酱。不含搭配的米饭。酱料包是最大的不确定因素——各品牌差异很大，请查看标签。",
                       "flag": "每份约 600 毫克，几乎全部来自市售酱料包。各品牌差异很大——请查看标签，若需控制钠摄入，可不用整包。"
+              }
+      },
+      "pasta-bolognese": {
+              "title": "博洛尼亚肉酱配星星小面",
+              "description": "按博洛尼亚做法慢炖的肉酱，加入牛奶、葡萄酒和番茄，配极小的星星意面而不是宽面，让整道菜细碎湿润。",
+              "ingredients": [
+                      {
+                              "amount": "1 汤匙",
+                              "item": "橄榄油"
+                      },
+                      {
+                              "amount": "30 克",
+                              "item": "黄油"
+                      },
+                      {
+                              "amount": "1 个小",
+                              "item": "洋葱，切得极细"
+                      },
+                      {
+                              "amount": "1 根",
+                              "item": "西芹，去筋后切得极细"
+                      },
+                      {
+                              "amount": "1 根小",
+                              "item": "胡萝卜，磨细"
+                      },
+                      {
+                              "amount": "500 克",
+                              "item": "牛肉末",
+                              "note": "不要太瘦"
+                      },
+                      {
+                              "amount": "250 毫升",
+                              "item": "全脂牛奶"
+                      },
+                      {
+                              "amount": "1 小撮",
+                              "item": "现磨肉豆蔻"
+                      },
+                      {
+                              "amount": "250 毫升",
+                              "item": "干白葡萄酒",
+                              "note": "或改用更多高汤"
+                      },
+                      {
+                              "amount": "400 克",
+                              "item": "番茄泥（passata）",
+                              "note": "过筛的细滑番茄"
+                      },
+                      {
+                              "amount": "3/4 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "300 克",
+                              "item": "小颗粒意面或星星面",
+                              "note": "不超过 4 毫米的面"
+                      },
+                      {
+                              "amount": "上桌时",
+                              "item": "磨细的帕玛森奶酪"
+                      }
+              ],
+              "instructions": [
+                      "厚底锅中加热橄榄油和黄油，放入洋葱、西芹和胡萝卜，小火炒 10 分钟至完全软烂。",
+                      "加入牛肉末和一小撮盐，用勺子压散翻炒，至不见生色。",
+                      "加入牛奶和肉豆蔻，小火煮并不时搅拌，直到牛奶完全收干。",
+                      "加入葡萄酒，煮至收干，再拌入番茄泥。",
+                      "开盖用最小火炖 2 个半至 3 小时，不时搅拌，快粘锅时加少许水。最终应浓稠，没有分离出来的汁水。",
+                      "用料理机点动打酱，直到没有任何肉粒超过 4 毫米。",
+                      "小面在盐水中比包装说明多煮 2 分钟，至非常软。沥干，留一杯煮面水。",
+                      "把面拌入肉酱，加足够的煮面水使其湿润。最后拌入少许磨得极细的帕玛森奶酪。"
+              ],
+              "servingTips": [
+                      "照片中的肉酱配的是意大利面。意大利面或经典的宽面都属于长面，评为 7 级。小颗粒意面本身就不到 4 毫米，不必切就符合 5 级。",
+                      "马塞拉·哈赞的原版里也放牛奶。它在番茄下锅前让肉变嫩，而长时间的文火慢炖，才让肉软到可以打碎。",
+                      "刚出锅的肉酱仍有超过 4 毫米的结块。第 6 步就是处理它们的。",
+                      "面放着会吸走酱汁。上桌前再拌入一些煮面水，保持湿润。"
+              ],
+              "dietaryNotes": "含麸质和乳制品。无麸质小颗粒意面很容易买到。葡萄酒中的酒精会在长时间炖煮中挥发。",
+              "nutrition": {
+                      "basis": "依所列食材按 6 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "peach-smoothie": {
@@ -4552,6 +6272,233 @@ window.AR_I18N = {
               "dietaryNotes": "含乳制品。天然无麸质。若使用糖浆浸渍的桃罐头，糖分会显著上升。",
               "nutrition": {
                       "basis": "依所列食材按 2 份估算，使用水浸而非糖浆浸的桃罐头。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "poached-salmon": {
+              "title": "水波三文鱼配莳萝酱",
+              "description": "三文鱼在调味汤汁中轻轻浸煮，保持湿润、一碰即散，配上浓稠细滑的酸奶莳萝酱。",
+              "ingredients": [
+                      {
+                              "amount": "4 块（每块 150 克）",
+                              "item": "去皮三文鱼柳",
+                              "note": "取中段，去净细刺"
+                      },
+                      {
+                              "amount": "500 毫升",
+                              "item": "水"
+                      },
+                      {
+                              "amount": "125 毫升",
+                              "item": "干白葡萄酒",
+                              "note": "或改用更多水加少许柠檬"
+                      },
+                      {
+                              "amount": "1/2 个",
+                              "item": "柠檬，切片"
+                      },
+                      {
+                              "amount": "1 个小",
+                              "item": "红葱头，切片"
+                      },
+                      {
+                              "amount": "几枝",
+                              "item": "莳萝",
+                              "note": "煮鱼汤汁用"
+                      },
+                      {
+                              "amount": "1/2 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "200 克",
+                              "item": "希腊酸奶",
+                              "note": "酱汁用"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "蛋黄酱",
+                              "note": "酱汁用"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "切得极细的莳萝",
+                              "note": "酱汁用"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "柠檬汁",
+                              "note": "酱汁用"
+                      }
+              ],
+              "instructions": [
+                      "把水、葡萄酒、柠檬片、红葱头、莳萝枝和盐放入宽而浅的锅中，小火煮 5 分钟。",
+                      "调小火力，让汤汁几乎不动。放入三文鱼；若没有完全浸没，加少许热水。",
+                      "浸煮 8 至 10 分钟，不要让它冒泡，直到三文鱼不再透明、用叉子一压就散开。",
+                      "同时把酸奶、蛋黄酱、莳萝碎和柠檬汁拌匀。",
+                      "捞出三文鱼，充分沥干。用手指摸过每一块，检查有无鱼刺。",
+                      "把鱼拆成不超过 1.5 厘米的小块，淋上酱汁，让每一块都裹上。"
+              ],
+              "servingTips": [
+                      "浸煮是最温和的烹鱼方式，而温和正是关键：大火煮的三文鱼会又干又硬，过不了叉压测试。汤汁一冒泡，就是太烫了。",
+                      "三文鱼皮有嚼劲，不要用。更大的危险是细刺：即使标明无刺的鱼柳，也常有一两根。",
+                      "酱汁有两个作用：增加湿润度，并让鱼肉聚在一起，不会在口中散开。保持浓稠：稀的酱汁会形成混合稠度。",
+                      "照片中的芦笋纤维多，不适合 6 级，而且那里的酱汁比本食谱稀。请搭配薯泥，或切成合适大小、煮得很软的胡萝卜。"
+              ],
+              "dietaryNotes": "含鱼、乳制品和鸡蛋（蛋黄酱）。天然不含麸质。三文鱼是 omega-3 脂肪酸和维生素 D 的良好来源。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "pot-roast": {
+              "title": "美式焖牛肉",
+              "description": "牛肩肉与胡萝卜、洋葱一起慢慢焖到一碰就散，再撕碎切小，裹在本身浓稠的肉汁里食用。",
+              "ingredients": [
+                      {
+                              "amount": "1.5 公斤",
+                              "item": "去骨牛肩肉"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "1/2 茶匙",
+                              "item": "黑胡椒"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "油"
+                      },
+                      {
+                              "amount": "2 个中等",
+                              "item": "洋葱，切丝"
+                      },
+                      {
+                              "amount": "3 瓣",
+                              "item": "大蒜，拍碎"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "番茄膏"
+                      },
+                      {
+                              "amount": "250 毫升",
+                              "item": "红葡萄酒",
+                              "note": "或改用更多高汤"
+                      },
+                      {
+                              "amount": "500 毫升",
+                              "item": "低钠牛肉高汤"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "伍斯特酱"
+                      },
+                      {
+                              "amount": "2 枝",
+                              "item": "百里香"
+                      },
+                      {
+                              "amount": "2 片",
+                              "item": "月桂叶"
+                      },
+                      {
+                              "amount": "4 根中等",
+                              "item": "胡萝卜，去皮切 1.5 厘米厚圆片"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "玉米淀粉",
+                              "note": "与 3 汤匙冷水调匀"
+                      }
+              ],
+              "instructions": [
+                      "烤箱预热至 150°C。牛肉各面用盐和胡椒调味。",
+                      "铸铁锅中热油，把牛肉各面煎至充分上色，约 10 分钟。取出。",
+                      "同一锅中炒洋葱 8 分钟至软。加入蒜和番茄膏炒 1 分钟，再倒入红酒，刮起锅底的焦香。",
+                      "加入高汤、伍斯特酱、百里香和月桂叶，放回牛肉。盖上锅盖，放入烤箱焖 2 个半小时。",
+                      "在牛肉周围放入胡萝卜，再焖一小时，直到用叉子一推牛肉就散开、胡萝卜一压就烂。",
+                      "取出牛肉和胡萝卜，捞出香草，撇去汤汁上的油。把汤汁和洋葱打至细滑，加入玉米淀粉水小火煮 2 分钟，成为浓稠的肉汁。",
+                      "用两把叉子把牛肉撕散，去掉筋和肥油，再横着肉丝切断，使每一条都不超过 1.5 厘米。把牛肉和胡萝卜拌回肉汁中。",
+                      "做叉压测试：牛肉和胡萝卜都应能用叉子压烂，肉汁应裹住它们而不积在盘中。"
+              ],
+              "servingTips": [
+                      "焖牛肉很适合 6 级，因为牛肩肉只有经过长时间文火焖煮才会真正变软。太早取出，牛肉还需要用力撕开而不是自己散开，就会难嚼。",
+                      "长条的牛肉丝才是危险所在，因为肌肉纤维顺着整块肉的长度延伸。撕散后再横向切断，是最重要的一步。",
+                      "刚出锅的汤汁很稀。把它和洋葱一起打匀并增稠，让它裹住牛肉而不是流走，这样就能避免混合稠度。",
+                      "请搭配细滑的马铃薯泥。照片中的牛肉是大块的，浸在稀薄的肉汁中，还有葱花和蘑菇。6 级时，牛肉要撕散并切到 1.5 厘米以内，肉汁要增稠，蘑菇和葱花都不放。"
+              ],
+              "dietaryNotes": "不含乳制品。若伍斯特酱不含麸质，则天然不含麸质。红酒中的酒精会在长时间焖煮中挥发。",
+              "nutrition": {
+                      "basis": "依所列食材按 6 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "potato-gnocchi": {
+              "title": "番茄酱马铃薯团子（Gnocchi）",
+              "description": "轻盈的自制马铃薯团子，切小煮软，再拌入细滑的黄油番茄酱。",
+              "ingredients": [
+                      {
+                              "amount": "900 克",
+                              "item": "粉质马铃薯",
+                              "note": "如褐皮马铃薯，整个带皮"
+                      },
+                      {
+                              "amount": "1 个",
+                              "item": "蛋黄"
+                      },
+                      {
+                              "amount": "150 克",
+                              "item": "中筋面粉",
+                              "note": "另备少许作手粉；越少越好"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "400 克",
+                              "item": "番茄泥（passata）",
+                              "note": "酱汁用"
+                      },
+                      {
+                              "amount": "50 克",
+                              "item": "黄油",
+                              "note": "酱汁用"
+                      },
+                      {
+                              "amount": "1/2 个",
+                              "item": "洋葱，去皮保持整块",
+                              "note": "酱汁用；上桌前取出"
+                      },
+                      {
+                              "amount": "1/2 茶匙",
+                              "item": "盐",
+                              "note": "酱汁用"
+                      },
+                      {
+                              "amount": "上桌时",
+                              "item": "磨细的帕玛森奶酪"
+                      }
+              ],
+              "instructions": [
+                      "做酱汁：把番茄泥、黄油、半个洋葱和盐放入锅中，小火煮 45 分钟，不时搅拌，至浓稠。取出洋葱。",
+                      "马铃薯整个带皮煮 30 至 40 分钟，至刀能毫无阻力地插到中心。",
+                      "趁热去皮，用压泥器或细筛压到撒了面粉的案板上，让蒸汽散 5 分钟。",
+                      "加入蛋黄、盐和大部分面粉，用手轻轻拢成团，面粉只加到面团不粘手为止。不要揉。",
+                      "搓成 1.5 厘米粗的长条，再切成 1.5 厘米的小段。保持光滑，不要用叉子压出纹路。",
+                      "在一大锅盐水中分批煮。浮起后再煮 1 分钟，用漏勺捞出。",
+                      "放入酱汁中，小火加热一分钟，让每一块都裹上酱汁。",
+                      "取一颗做叉压测试：用叉子一压，应压扁且不回弹。"
+              ],
+              "servingTips": [
+                      "面粉放太多，团子会变得沉重黏糊。黏糊的团子会黏在口中，叉子也压不扁。面粉只加到面团能成形即可。",
+                      "市售团子通常更硬更大，常有 2.5 厘米以上。若要使用，请每颗切半，并多煮一两分钟。",
+                      "番茄泥本身就细滑，洋葱又是整块取出，所以酱汁中没有任何块状物。这就是这里选用这款酱、而不用块状新鲜番茄酱的原因。",
+                      "磨得极细的帕玛森奶酪会融入酱汁，刨片和粗屑则不会，请避免。照片中的马苏里拉小球和罗勒叶也请不要放：融化的马苏里拉会拉丝。"
+              ],
+              "dietaryNotes": "素食。含麸质、鸡蛋和乳制品。番茄酱是马塞拉·哈赞著名的黄油洋葱番茄酱。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "pumpkin-soup": {
@@ -4603,6 +6550,77 @@ window.AR_I18N = {
               "dietaryNotes": "含乳制品。若高汤无麸质，则本品天然无麸质。使用植物奶油与蔬菜高汤即为无乳制品版本。",
               "nutrition": {
                       "basis": "依所列食材按 2 份估算，使用无糖南瓜泥与低钠高汤。原始资料未提供营养数据，故此为估算值而非实验室检测标签。"
+              }
+      },
+      "ratatouille": {
+              "title": "普罗旺斯炖菜",
+              "description": "普罗旺斯的蔬菜炖菜，茄子、西葫芦和甜椒都去皮切小丁，炖到用叉子就能压烂。",
+              "ingredients": [
+                      {
+                              "amount": "4 汤匙",
+                              "item": "橄榄油"
+                      },
+                      {
+                              "amount": "1 个大",
+                              "item": "洋葱，切细碎"
+                      },
+                      {
+                              "amount": "2 瓣",
+                              "item": "大蒜，磨蓉"
+                      },
+                      {
+                              "amount": "1 个中等",
+                              "item": "茄子，去皮切 1 厘米丁"
+                      },
+                      {
+                              "amount": "2 根中等",
+                              "item": "西葫芦，去皮切 1 厘米丁"
+                      },
+                      {
+                              "amount": "2 个",
+                              "item": "红甜椒",
+                              "note": "烤过去皮；见第 1 步"
+                      },
+                      {
+                              "amount": "400 克",
+                              "item": "罐装去皮番茄",
+                              "note": "压过筛"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "干百里香"
+                      },
+                      {
+                              "amount": "1 片",
+                              "item": "月桂叶"
+                      },
+                      {
+                              "amount": "3/4 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "几片",
+                              "item": "罗勒叶",
+                              "note": "撕开，炖煮后取出"
+                      }
+              ],
+              "instructions": [
+                      "把甜椒放在高温烤架下或燃气炉火上烤，至外皮全部焦黑。放入加盖的碗中闷 10 分钟，然后剥皮去籽，把果肉切成 1 厘米丁。",
+                      "宽口锅中加热一半的油，放入茄子炒 10 分钟，至变软。盛出。",
+                      "加入其余的油和洋葱，小火炒 10 分钟至非常软，再加入蒜和西葫芦炒 5 分钟。",
+                      "加入过筛的番茄、甜椒、茄子、百里香、月桂叶、罗勒和盐。",
+                      "盖上锅盖小火炖 30 分钟，不时搅拌，直到每一块蔬菜都能用叉子轻松压烂。",
+                      "取出月桂叶和罗勒。若锅中有稀汁，开盖再煮几分钟：酱汁应裹住蔬菜，而不是积在周围。"
+              ],
+              "servingTips": [
+                      "普罗旺斯炖菜本身很软，但茄子、西葫芦、甜椒和番茄的皮不软。无论炖多久都依然坚韧，还会分离成薄片。全部去皮是主要的改动，也是它能达到 6 级的原因。",
+                      "下锅前把蔬菜切成 1 厘米丁。炖软后会稍微摊开，最后接近 6 级 1.5 厘米的上限。",
+                      "如果不收汁，炖菜周围会积起稀汁，形成混合稠度。所以要煮到酱汁裹住每一块。",
+                      "照片展示的是切片层叠的做法，所有的皮都保留着。本食谱是切丁炖煮的版本，也不放常加入的橄榄、松子和整片香草。罗勒只是炖煮时增香，之后取出。"
+              ],
+              "dietaryNotes": "纯素，不含乳制品和麸质。室温食用也非常好，这样上桌前也更容易检查质地。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "red-braised-pork-belly": {
@@ -4742,6 +6760,84 @@ window.AR_I18N = {
                       "basis": "依所列食材按 6 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
+      "shepherds-pie": {
+              "title": "牧羊人派",
+              "description": "羊肉末与胡萝卜、洋葱在浓稠肉汁中焖煮，上面铺一层柔软的黄油马铃薯泥。肉末切得细，从上到下都湿润。",
+              "ingredients": [
+                      {
+                              "amount": "1 汤匙",
+                              "item": "油"
+                      },
+                      {
+                              "amount": "500 克",
+                              "item": "羊肉末"
+                      },
+                      {
+                              "amount": "1 个中等",
+                              "item": "洋葱，切得极细"
+                      },
+                      {
+                              "amount": "2 根中等",
+                              "item": "胡萝卜，去皮磨细"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "中筋面粉"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "番茄膏"
+                      },
+                      {
+                              "amount": "1 汤匙",
+                              "item": "伍斯特酱"
+                      },
+                      {
+                              "amount": "500 毫升",
+                              "item": "低钠羊肉或牛肉高汤"
+                      },
+                      {
+                              "amount": "1/2 茶匙",
+                              "item": "干百里香"
+                      },
+                      {
+                              "amount": "900 克",
+                              "item": "粉质马铃薯，去皮切块"
+                      },
+                      {
+                              "amount": "50 克",
+                              "item": "黄油"
+                      },
+                      {
+                              "amount": "100 毫升",
+                              "item": "温牛奶",
+                              "note": "另备一些做薯泥用"
+                      },
+                      {
+                              "amount": "适量",
+                              "item": "盐和胡椒"
+                      }
+              ],
+              "instructions": [
+                      "宽口锅中热油，大火把羊肉末炒至上色，边炒边压散。舀掉多余的油。",
+                      "加入洋葱和胡萝卜，转小火炒 10 分钟至软。",
+                      "拌入面粉、番茄膏和伍斯特酱，再加高汤和百里香。盖上锅盖小火焖 40 分钟，至肉汁浓稠。",
+                      "放凉 5 分钟，再用料理机分几次短促点动，直到没有任何肉粒超过 4 毫米。肉汁应裹住所有食材，锅底不积汁。",
+                      "同时把马铃薯煮 20 分钟至一碰就散。沥干，加入黄油和牛奶，压成完全细滑柔软、毫无颗粒的薯泥。",
+                      "把肉馅铺在烤盘中，盖上薯泥，盖锡纸以 180°C 烤 20 分钟，让表面热透但不结出硬皮。",
+                      "食用前检查肉馅是否湿润、薯泥是否柔软。舀一勺放在叉子上，应能聚成一团，没有东西流下来。"
+              ],
+              "servingTips": [
+                      "两处改动让它达到 5 级。炒好的肉末要打到每粒不超过 4 毫米，因为刚出锅的肉末会有较大的结块。派要盖着烤，因为照片中派顶烤得焦脆的尖角又硬又干。",
+                      "牧羊人派常会拌入青豆。青豆皮不会变软，所以这里不放。",
+                      "胡萝卜磨细而不是切丁，就能在肉汁中化开，而不会留成一粒粒硬块。",
+                      "用叉子检查：肉末应在肉汁中聚在一起，轻轻一压就散，没有稀汁流下。若重新加热后变干，加一点高汤再热透。"
+              ],
+              "dietaryNotes": "含乳制品和麸质（面粉、伍斯特酱）。改用玉米淀粉和无麸质伍斯特酱即可做无麸质版本。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
       "spicy-creamy-ditalini": {
               "title": "奶油辣味通心粉粒",
               "description": "短管状的通心粉粒裹在加了奶油的番茄酱汁里，带一点辣意——这是一锅会牢牢抱住每一粒面的酱汁，而不是从上面滑下去。",
@@ -4822,6 +6918,77 @@ window.AR_I18N = {
               "dietaryNotes": "素食。含麸质与乳制品——可改用无麸质小颗粒意面，植物奶油也可以替代，只是稠度会稍差。对辣味敏感者请略去辣椒。",
               "nutrition": {
                       "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "split-pea-soup": {
+              "title": "青豆瓣浓汤",
+              "description": "干青豆瓣与胡萝卜、西芹和烟熏猪肘一起炖到完全化开，再打匀过筛，成为浓稠细滑的汤。",
+              "ingredients": [
+                      {
+                              "amount": "2 汤匙",
+                              "item": "黄油或橄榄油"
+                      },
+                      {
+                              "amount": "1 个大",
+                              "item": "洋葱，切碎"
+                      },
+                      {
+                              "amount": "2 根中等",
+                              "item": "胡萝卜，切碎"
+                      },
+                      {
+                              "amount": "2 根",
+                              "item": "西芹，切碎"
+                      },
+                      {
+                              "amount": "2 瓣",
+                              "item": "大蒜，切碎"
+                      },
+                      {
+                              "amount": "450 克",
+                              "item": "干青豆瓣，洗净"
+                      },
+                      {
+                              "amount": "1 个",
+                              "item": "烟熏猪肘",
+                              "note": "做素食版可省略"
+                      },
+                      {
+                              "amount": "2 升",
+                              "item": "低钠鸡高汤或蔬菜高汤",
+                              "note": "另备一些用于调稀"
+                      },
+                      {
+                              "amount": "1 片",
+                              "item": "月桂叶"
+                      },
+                      {
+                              "amount": "1/2 茶匙",
+                              "item": "干百里香"
+                      },
+                      {
+                              "amount": "适量",
+                              "item": "黑胡椒和盐",
+                              "note": "盐最后再加"
+                      }
+              ],
+              "instructions": [
+                      "大锅中火融化黄油，放入洋葱、胡萝卜和西芹炒 10 分钟，至变软。",
+                      "加入蒜，炒 1 分钟。",
+                      "加入青豆瓣、猪肘、高汤、月桂叶和百里香。煮沸后撇去浮沫，盖上锅盖小火炖 1 小时 15 分钟，不时搅拌，直到豆瓣完全化开。",
+                      "捞出猪肘和月桂叶。肉不放进 3 级的汤里；见食用提示。",
+                      "把汤打至完全细滑，再用细筛过滤，去掉残留的豆皮和西芹丝。",
+                      "加热高汤调稀，直到汤能从倾斜的勺上缓慢流下。尝过味道后再决定是否加盐，猪肘通常已经够咸。"
+              ],
+              "servingTips": [
+                      "常见做法会留下火腿块和胡萝卜块。这里要么去掉、要么打进汤里，因为细滑汤中的块状物属于混合稠度。猪肘只负责给汤调味，不进碗里。",
+                      "若想让汤里也有火腿的蛋白质，可在第 5 步把少许撕碎的肉一起打匀，再一同过筛。",
+                      "青豆瓣汤冷藏后几乎会凝固。重新加热时，需要的液体比想象中多得多，才能回到 3 级。每次都要重新测试。",
+                      "西芹丝几乎什么都能熬过去。不要省略过筛。照片中的香草和橄榄油也请不要放：两者都会与细滑的汤分离。"
+              ],
+              "dietaryNotes": "用橄榄油时不含乳制品；天然不含麸质。去掉猪肘、改用蔬菜高汤即为纯素，可加一小撮烟熏红椒粉补回烟熏味。",
+              "nutrition": {
+                      "basis": "依所列食材按 6 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "stovetop-mac-and-cheese": {
@@ -4921,6 +7088,94 @@ window.AR_I18N = {
               "dietaryNotes": "含乳制品。天然无麸质。增稠剂产品各不相同——请查看所用产品的过敏原说明。",
               "nutrition": {
                       "basis": "依所列食材按 2 份估算，含可选的糖。增稠剂所含热量可忽略不计。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "swedish-meatballs": {
+              "title": "瑞典肉丸",
+              "description": "小巧软嫩的瑞典肉丸，靠泡过牛奶的面包屑保持松软，煎上色后在浓稠的奶油肉汁中炖煮。每颗都不比指尖大。",
+              "ingredients": [
+                      {
+                              "amount": "40 克",
+                              "item": "新鲜白面包屑",
+                              "note": "去掉面包边"
+                      },
+                      {
+                              "amount": "100 毫升",
+                              "item": "牛奶",
+                              "note": "泡面包屑用"
+                      },
+                      {
+                              "amount": "250 克",
+                              "item": "牛肉末"
+                      },
+                      {
+                              "amount": "250 克",
+                              "item": "猪肉末"
+                      },
+                      {
+                              "amount": "1 个小",
+                              "item": "洋葱，磨蓉",
+                              "note": "要磨蓉，不要切碎"
+                      },
+                      {
+                              "amount": "1 个",
+                              "item": "鸡蛋"
+                      },
+                      {
+                              "amount": "1/4 茶匙",
+                              "item": "多香果粉"
+                      },
+                      {
+                              "amount": "1 小撮",
+                              "item": "肉豆蔻粉"
+                      },
+                      {
+                              "amount": "3/4 茶匙",
+                              "item": "盐"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "黄油，煎肉丸用"
+                      },
+                      {
+                              "amount": "2 汤匙",
+                              "item": "中筋面粉"
+                      },
+                      {
+                              "amount": "400 毫升",
+                              "item": "低钠牛肉高汤"
+                      },
+                      {
+                              "amount": "150 毫升",
+                              "item": "重奶油"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "第戎芥末"
+                      },
+                      {
+                              "amount": "1 茶匙",
+                              "item": "伍斯特酱"
+                      }
+              ],
+              "instructions": [
+                      "面包屑用牛奶泡 5 分钟，至完全泡软。",
+                      "加入牛肉末、猪肉末、洋葱蓉、鸡蛋、多香果粉、肉豆蔻粉和盐，用手拌至细腻均匀。",
+                      "搓成直径约 1.5 厘米的小丸子，大约每颗一满茶匙，共约 50 颗。",
+                      "大平底锅中融化黄油，分批用中火煎肉丸 3 至 4 分钟，翻面至各面上色。它们会在肉汁中继续煮熟。",
+                      "在锅中剩余的油里拌入面粉，炒 1 分钟。搅入高汤，再加奶油、芥末和伍斯特酱，小火煮 3 分钟至浓稠。",
+                      "把肉丸放回肉汁中，盖上锅盖小火炖 10 分钟，至熟透软嫩。",
+                      "取一颗做叉压测试：用叉背一压，应压扁散开，肉汁应裹住肉丸而不是流走。"
+              ],
+              "servingTips": [
+                      "肉丸做成 1.5 厘米，正是成人 6 级的尺寸，所以上桌后无需再切。标准的瑞典肉丸是这个大小的两三倍。",
+                      "让肉丸保持松软的是泡过的面包屑。不要省略，也不要煎得太焦：脆皮是唯一过不了叉压测试的部分。",
+                      "磨成蓉的洋葱会融进肉馅，切碎的洋葱则会留下硬粒。",
+                      "请像照片中那样搭配细滑的马铃薯泥。旁边的越橘和黄瓜原样都不适合 6 级；越橘果酱只有在完全细滑无籽时才可以。"
+              ],
+              "dietaryNotes": "含麸质、乳制品和鸡蛋。可改用无麸质面包屑和玉米淀粉。",
+              "nutrition": {
+                      "basis": "依所列食材按 4 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "tomato-egg-stir-fry": {
@@ -5055,6 +7310,57 @@ window.AR_I18N = {
               "dietaryNotes": "无麸质。可用 2% 低脂牛奶，或牛奶与奶油混合，做成更清爽的版本。",
               "nutrition": {
                       "basis": "依所列食材按 6 盅估算。此为估算值，并非实验室检测的营养标签。"
+              }
+      },
+      "vichyssoise": {
+              "title": "维希冷汤",
+              "description": "经典的韭葱马铃薯冷汤，打匀过筛至完全细滑。热着喝同样美味。",
+              "ingredients": [
+                      {
+                              "amount": "30 克",
+                              "item": "黄油"
+                      },
+                      {
+                              "amount": "450 克",
+                              "item": "韭葱，只用葱白和浅绿部分",
+                              "note": "约 3 根中等韭葱，切片后彻底洗净"
+                      },
+                      {
+                              "amount": "450 克",
+                              "item": "粉质马铃薯，去皮切片",
+                              "note": "如褐皮马铃薯"
+                      },
+                      {
+                              "amount": "1.25 升",
+                              "item": "低钠鸡高汤或蔬菜高汤"
+                      },
+                      {
+                              "amount": "150 毫升",
+                              "item": "重奶油",
+                              "note": "或打发用淡奶油"
+                      },
+                      {
+                              "amount": "适量",
+                              "item": "盐和白胡椒"
+                      }
+              ],
+              "instructions": [
+                      "大锅中小火融化黄油，放入韭葱和一小撮盐，慢慢炒 10 分钟，不时翻动，至软而不上色。",
+                      "加入马铃薯和高汤，煮至微滚，半盖锅盖煮 25 至 30 分钟，直到马铃薯一压就散、韭葱完全没有嚼劲。",
+                      "打至细滑。一细滑就停：马铃薯打过头会变黏。",
+                      "用汤勺把汤压过细筛。韭葱纤维多，这一步就是为它留下的细丝而设。",
+                      "拌入奶油并调味，冷藏至少 4 小时；也可以趁热食用。",
+                      "食用前搅匀，并在实际食用的温度下检查稠度。冷藏后会明显变稠；加入冷高汤或牛奶调稀，直到能从勺上缓慢、顺滑地流下。"
+              ],
+              "servingTips": [
+                      "经典法式做法里，这道汤本来就是打匀的，所以改动很小：韭葱煮得更久、汤一定过筛、不放照片中的面包丁和香草。",
+                      "韭葱的深绿部分比葱白更硬、纤维更多。只用葱白和浅绿部分。",
+                      "冷汤在口中会比同样的热汤显得更稠。请在食用的温度下测试，而不是刚出锅时。",
+                      "发黏的马铃薯不只是口感差，吞咽时也更黏。请短促点动搅打，一细滑就停。"
+              ],
+              "dietaryNotes": "使用蔬菜高汤时为素食。天然不含麸质；请检查高汤。含乳制品。",
+              "nutrition": {
+                      "basis": "依所列食材按 6 份估算。此为估算值，并非实验室检测的营养标签。"
               }
       },
       "watermelon-sorbet": {

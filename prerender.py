@@ -450,6 +450,16 @@ def recipe_body(recipe, levels, mixed):
         out.append('<section class="recipe-section"><h2>Dietary Notes</h2><p>%s</p></section>'
                    % e(recipe['dietaryNotes']))
 
+    credits = []
+    if recipe.get('adaptedFrom'):
+        a = recipe['adaptedFrom']
+        credits.append('Recipe adapted from <a href="%s" rel="noopener">%s</a>.' % (e(a['url']), e(a['name'])))
+    if recipe.get('photoCredit'):
+        c = recipe['photoCredit']
+        credits.append('Photo: <a href="%s" rel="noopener">%s</a> on %s.' % (e(c['source']), e(c['author']), e(c['site'])))
+    if credits:
+        out.append('<section class="recipe-section recipe-credits"><p>%s</p></section>' % ' '.join(credits))
+
     out.append('</div>')
     return '\n      '.join(out)
 

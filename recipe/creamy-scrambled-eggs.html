@@ -1761,6 +1761,16 @@
       font-size: 0.95rem;
     }
 
+    /* Where the recipe and the photo came from: the source it was adapted
+       from, and the photographer, who is credited by name. */
+    .recipe-credits p {
+      margin: 0;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .recipe-credits a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+
     /* Nutrition */
     .nutrition-grid {
       display: grid;
@@ -2732,6 +2742,981 @@
        and commit what it writes: it bakes a real HTML file per recipe so
        Google sees the right title and content on its first crawl. */
     const recipes = [
+      {
+        id: 62,
+        slug: "pot-roast",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "American",
+        datePublished: "2026-12-02",
+        title: "Pot Roast",
+        description: "Beef chuck braised slowly with carrots and onion until it falls apart, then shredded and cut small and served in its own thickened gravy.",
+        prepTime: "20 minutes",
+        cookTime: "3 hours 30 minutes",
+        servings: 6,
+        difficulty: "Intermediate",
+        icon: "beef",
+        dysphagia: 6,
+        image: "/assets/pot-roast",
+        imageAlt: "A bowl of braised beef with carrots and spring onion in a dark gravy, beside a glass of red wine.",
+        imageBg: "#A09B94",
+        color: "#7A4A2E",
+        ingredients: [
+          { amount: "1.5 kg", item: "Boneless beef chuck roast" },
+          { amount: "1 tsp", item: "Salt" },
+          { amount: "1/2 tsp", item: "Black pepper" },
+          { amount: "2 tbsp", item: "Oil" },
+          { amount: "2 medium", item: "Onions, sliced" },
+          { amount: "3 cloves", item: "Garlic, smashed" },
+          { amount: "2 tbsp", item: "Tomato pur\u00e9e" },
+          { amount: "250 ml", item: "Red wine", note: "Or more stock" },
+          { amount: "500 ml", item: "Low-sodium beef stock" },
+          { amount: "1 tbsp", item: "Worcestershire sauce" },
+          { amount: "2 sprigs", item: "Thyme" },
+          { amount: "2", item: "Bay leaves" },
+          { amount: "4 medium", item: "Carrots, peeled and cut into 1.5 cm rounds" },
+          { amount: "2 tbsp", item: "Cornflour", note: "Mixed with 3 tbsp cold water" }
+        ],
+        instructions: [
+          { step: 1, text: "Heat the oven to 150\u00b0C (300\u00b0F). Season the beef all over with the salt and pepper.", forkTender: false },
+          { step: 2, text: "Heat the oil in a casserole dish and brown the beef well on every side, about 10 minutes. Lift it out.", forkTender: false },
+          { step: 3, text: "Cook the onions in the same pot for 8 minutes until soft. Stir in the garlic and tomato pur\u00e9e for 1 minute, then add the wine and scrape up the browned bits.", forkTender: false },
+          { step: 4, text: "Add the stock, Worcestershire sauce, thyme and bay, and return the beef. Cover and braise in the oven for 2\u00bd hours.", forkTender: false },
+          { step: 5, text: "Add the carrots around the beef and cook for another hour, until the beef falls apart when pushed with a fork and the carrots squash easily.", forkTender: true },
+          { step: 6, text: "Lift out the beef and carrots. Remove the herbs and skim the fat from the liquid. Blend the liquid and onions smooth, then simmer with the cornflour mixture for 2 minutes until it is a thick gravy.", forkTender: false },
+          { step: 7, text: "Shred the beef with two forks, removing any gristle or fat, and cut across the shreds so no strand is longer than 1.5 cm. Stir the beef and carrots into the gravy.", forkTender: false },
+          { step: 8, text: "Check with the fork test: the beef and carrot should squash under a fork, and the gravy should coat them without pooling.", forkTender: false }
+        ],
+        servingTips: [
+          "Pot roast is a good fit for Level 6 because chuck becomes truly soft only after long, slow braising. Taking it out early, while it still has to be pulled apart rather than falling apart, is what makes it chewy.",
+          "Long shreds of beef are the hazard, because the fibres run the length of the meat. Cutting across the shreds after pulling them apart is the most important step.",
+          "Gravy straight from the pot is thin. It is blended with the onions and thickened so it coats the meat rather than running off it, which avoids a mixed consistency.",
+          "Serve it over smooth mashed potato. The beef in the photograph is in large chunks in a thin gravy, with spring onion and mushrooms through it. At Level 6 the beef is shredded and cut to 1.5 cm, the gravy is thickened, and the mushrooms and onion greens are left out."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 6 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~520 kcal",
+          protein: "~48 g",
+          fat: "~28 g",
+          carbs: "~12 g",
+          sodium: "~680 mg",
+          cholesterol: "~150 mg"
+        },
+        dietaryNotes: "Dairy-free. Naturally gluten-free if the Worcestershire sauce is a gluten-free one. The alcohol in the wine cooks off over the long braise.",
+        adaptedFrom: { name: "The Forked Spoon", url: "https://theforkedspoon.com/dutch-oven-pot-roast/" },
+        photoCredit: { author: "Nathan Dumlao", site: "Unsplash", source: "https://unsplash.com/photos/white-ceramic-bowl-with-food-JXYdIWqA5IM" }
+      },
+      {
+        id: 61,
+        slug: "beef-stroganoff",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Russian",
+        datePublished: "2026-12-02",
+        title: "Beef Stroganoff",
+        description: "A ground-beef stroganoff with finely chopped mushrooms in a sour cream sauce, over egg noodles cut short so every forkful is soft and bite-sized.",
+        prepTime: "15 minutes",
+        cookTime: "30 minutes",
+        servings: 4,
+        difficulty: "Easy",
+        icon: "pasta",
+        dysphagia: 6,
+        image: "/assets/beef-stroganoff",
+        imageAlt: "A plate of egg noodles under a creamy beef and mushroom stroganoff sauce, topped with herbs.",
+        imageBg: "#64473A",
+        color: "#A77B45",
+        ingredients: [
+          { amount: "1 tbsp", item: "Oil" },
+          { amount: "500 g", item: "Beef mince" },
+          { amount: "250 g", item: "Mushrooms, very finely chopped", note: "Chestnut or button" },
+          { amount: "1 small", item: "Onion, very finely chopped" },
+          { amount: "2 tbsp", item: "Plain flour" },
+          { amount: "400 ml", item: "Low-sodium beef stock" },
+          { amount: "1 tbsp", item: "Worcestershire sauce" },
+          { amount: "1 tsp", item: "Dijon mustard" },
+          { amount: "150 g", item: "Sour cream", note: "At room temperature" },
+          { amount: "250 g", item: "Wide egg noodles" },
+          { amount: "To taste", item: "Salt and pepper" }
+        ],
+        instructions: [
+          { step: 1, text: "Heat the oil in a large frying pan and brown the beef, breaking it into small pieces. Lift it out with a slotted spoon.", forkTender: false },
+          { step: 2, text: "Add the mushrooms and onion to the pan and cook for 10 minutes, until the mushrooms have released their water, it has evaporated, and both are very soft.", forkTender: true },
+          { step: 3, text: "Stir in the flour and cook for 1 minute, then add the stock, Worcestershire sauce and mustard. Return the beef and simmer for 10 minutes, until thick.", forkTender: false },
+          { step: 4, text: "Meanwhile cook the noodles for 2 minutes longer than the packet says, until very soft. Drain, then cut them in the colander with kitchen scissors into 1.5 cm lengths.", forkTender: true },
+          { step: 5, text: "Put the sour cream in a bowl and stir in a ladle of the hot sauce, then stir it all back into the pan off the heat. Do not boil it again.", forkTender: false },
+          { step: 6, text: "Fold in the noodles. Check it with a fork: everything should squash easily, and the sauce should coat the noodles rather than run off them.", forkTender: false }
+        ],
+        servingTips: [
+          "Classic stroganoff uses strips of quickly seared steak. Even tender cuts stay too firm and fibrous for Level 6, so this version, like America's Test Kitchen's weeknight one, uses mince, which cooks soft.",
+          "Mushrooms are naturally chewy. Chopped fine and cooked until all their water has gone, they soften completely. Sliced mushrooms stay rubbery.",
+          "Long noodles cannot be bitten into short lengths. They go down whole. Cut them after cooking so every piece meets the 1.5 cm limit.",
+          "Tempering the sour cream stops it splitting. A curdled sauce separates into thin liquid and grainy bits."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~620 kcal",
+          protein: "~35 g",
+          fat: "~29 g",
+          carbs: "~52 g",
+          sodium: "~560 mg",
+          cholesterol: "~150 mg"
+        },
+        dietaryNotes: "Contains gluten, egg and dairy. Use gluten-free pasta and cornflour for a gluten-free version.",
+        adaptedFrom: { name: "America's Test Kitchen", url: "https://www.americastestkitchen.com/recipes/10274-ground-beef-stroganoff" },
+        photoCredit: { author: "Correen", site: "Unsplash", source: "https://unsplash.com/photos/a-white-plate-topped-with-pasta-covered-in-sauce-OBxF5lHY3zo" }
+      },
+      {
+        id: 60,
+        slug: "ratatouille",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "French",
+        datePublished: "2026-12-02",
+        title: "Ratatouille",
+        description: "The Proven\u00e7al vegetable stew, with the aubergine, courgette and peppers peeled, diced small and stewed until they are soft enough to squash with a fork.",
+        prepTime: "30 minutes",
+        cookTime: "1 hour",
+        servings: 4,
+        difficulty: "Intermediate",
+        icon: "stew",
+        dysphagia: 6,
+        image: "/assets/ratatouille",
+        imageAlt: "A pan of ratatouille in the layered style, with overlapping slices of aubergine, courgette and tomato.",
+        imageBg: "#6A574F",
+        color: "#B23A3A",
+        ingredients: [
+          { amount: "4 tbsp", item: "Olive oil" },
+          { amount: "1 large", item: "Onion, finely chopped" },
+          { amount: "2 cloves", item: "Garlic, grated" },
+          { amount: "1 medium", item: "Aubergine, peeled and cut into 1 cm dice" },
+          { amount: "2 medium", item: "Courgettes, peeled and cut into 1 cm dice" },
+          { amount: "2", item: "Red peppers", note: "Roasted and peeled; see step 1" },
+          { amount: "400 g", item: "Tinned peeled tomatoes", note: "Pressed through a sieve" },
+          { amount: "1 tsp", item: "Dried thyme" },
+          { amount: "1", item: "Bay leaf" },
+          { amount: "3/4 tsp", item: "Salt" },
+          { amount: "A few", item: "Basil leaves", note: "Torn, to cook in and lift out" }
+        ],
+        instructions: [
+          { step: 1, text: "Roast the peppers under a hot grill or over a gas flame until the skin is blackened all over. Put them in a covered bowl for 10 minutes, then peel off the skin, remove the seeds and cut the flesh into 1 cm dice.", forkTender: false },
+          { step: 2, text: "Heat half the oil in a wide pan. Cook the aubergine for 10 minutes, stirring, until soft. Tip it out.", forkTender: true },
+          { step: 3, text: "Add the rest of the oil and the onion and cook gently for 10 minutes until very soft, then add the garlic and courgette and cook for 5 minutes more.", forkTender: true },
+          { step: 4, text: "Add the sieved tomatoes, peppers, aubergine, thyme, bay leaf, basil and salt.", forkTender: false },
+          { step: 5, text: "Cover and simmer gently for 30 minutes, stirring now and then, until every piece of vegetable squashes easily with a fork.", forkTender: true },
+          { step: 6, text: "Remove the bay leaf and the basil. Simmer uncovered for a few minutes if there is thin liquid in the pan: the sauce should cling to the vegetables, not pool around them.", forkTender: false }
+        ],
+        servingTips: [
+          "Ratatouille is soft already, but the skins on aubergine, courgette, pepper and tomato are not. They stay tough after any amount of stewing and separate into thin sheets. Peeling everything is the main change, and the reason this reaches Level 6.",
+          "Dice the vegetables to 1 cm before cooking. They soften and spread a little, and finish near the 1.5 cm Level 6 limit.",
+          "Thin juices pool around ratatouille if it is not reduced. That is a mixed consistency, so cook it until the sauce coats the pieces.",
+          "The photograph shows the layered, sliced style, with every skin left on. This recipe is the diced stew instead, and leaves out the olives, pine nuts and whole herb leaves often added. The basil is cooked in for flavour, then removed."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~210 kcal",
+          protein: "~4 g",
+          fat: "~14 g",
+          carbs: "~19 g",
+          sodium: "~470 mg",
+          cholesterol: "~0 mg"
+        },
+        dietaryNotes: "Vegan, dairy-free and gluten-free. Excellent served at room temperature, which also makes it easier to check the texture before serving.",
+        adaptedFrom: { name: "Love and Lemons", url: "https://www.loveandlemons.com/ratatouille-recipe/" },
+        photoCredit: { author: "Marjan Sadeghi", site: "Unsplash", source: "https://unsplash.com/photos/a-pan-filled-with-sliced-up-vegetables-on-top-of-a-wooden-table-3vDJ--i7w88" }
+      },
+      {
+        id: 59,
+        slug: "potato-gnocchi",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Italian",
+        datePublished: "2026-12-02",
+        title: "Potato Gnocchi in Tomato Sauce",
+        description: "Light homemade potato gnocchi, cut small and boiled soft, then tossed in a smooth butter and tomato sauce.",
+        prepTime: "40 minutes",
+        cookTime: "1 hour",
+        servings: 4,
+        difficulty: "Intermediate",
+        icon: "pasta",
+        dysphagia: 6,
+        image: "/assets/potato-gnocchi",
+        imageAlt: "A bowl of potato gnocchi in tomato sauce with small mozzarella balls and basil leaves.",
+        imageBg: "#8D604D",
+        color: "#D2563A",
+        ingredients: [
+          { amount: "900 g", item: "Floury potatoes", note: "Russet or Maris Piper, left whole in their skins" },
+          { amount: "1", item: "Egg yolk" },
+          { amount: "150 g", item: "Plain flour", note: "Plus more for dusting; use as little as possible" },
+          { amount: "1 tsp", item: "Salt" },
+          { amount: "400 g", item: "Passata", note: "For the sauce" },
+          { amount: "50 g", item: "Butter", note: "For the sauce" },
+          { amount: "1/2", item: "Onion, peeled and left in one piece", note: "For the sauce; removed before serving" },
+          { amount: "1/2 tsp", item: "Salt", note: "For the sauce" },
+          { amount: "To serve", item: "Finely grated parmesan" }
+        ],
+        instructions: [
+          { step: 1, text: "For the sauce, put the passata, butter, onion half and salt into a pan. Simmer gently for 45 minutes, stirring now and then, until thick. Lift out the onion.", forkTender: false },
+          { step: 2, text: "Boil the potatoes whole in their skins for 30 to 40 minutes, until a knife slides into the centre with no resistance.", forkTender: true },
+          { step: 3, text: "Peel them while hot and push them through a ricer or sieve onto a floured board. Let them steam for 5 minutes.", forkTender: false },
+          { step: 4, text: "Add the egg yolk, salt and most of the flour and work it together lightly with your hands, adding flour only until the dough stops sticking. Do not knead.", forkTender: false },
+          { step: 5, text: "Roll into ropes 1.5 cm thick and cut into 1.5 cm pieces. Leave them plain rather than ridging them on a fork.", forkTender: false },
+          { step: 6, text: "Cook in batches in a large pan of salted water. When they float, cook for 1 minute more, then lift them out with a slotted spoon.", forkTender: true },
+          { step: 7, text: "Toss into the sauce and warm through gently for a minute, so the sauce coats every piece.", forkTender: false },
+          { step: 8, text: "Check one with the fork test: pressed with a fork, it should squash flat and not spring back.", forkTender: false }
+        ],
+        servingTips: [
+          "Gnocchi made with too much flour turn heavy and gummy. A gummy dumpling is sticky in the mouth and will not squash under a fork. Add flour only until the dough holds together.",
+          "Shop-bought gnocchi are usually firmer and larger, often 2.5 cm or more. If using them, cut each one in half and cook them a minute or two longer.",
+          "Passata is already smooth, and the onion is lifted out whole, so the sauce has no pieces in it. That is why this sauce is used here rather than a chunky fresh tomato one.",
+          "Very finely grated parmesan melts into the sauce. Shavings and thick gratings do not, so avoid them. Leave off the mozzarella balls and basil leaves in the photograph: melted mozzarella turns stringy."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~450 kcal",
+          protein: "~10 g",
+          fat: "~13 g",
+          carbs: "~74 g",
+          sodium: "~800 mg",
+          cholesterol: "~75 mg"
+        },
+        dietaryNotes: "Vegetarian. Contains gluten, egg and dairy. The tomato sauce is Marcella Hazan's well-known butter and onion sauce.",
+        adaptedFrom: { name: "Kitchen Swagger", url: "https://kitchenswagger.com/potato-gnocchi/" },
+        photoCredit: { author: "Max Griss", site: "Unsplash", source: "https://unsplash.com/photos/a-bowl-of-food-bqs2XoayCt8" }
+      },
+      {
+        id: 58,
+        slug: "poached-salmon",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        datePublished: "2026-12-02",
+        title: "Poached Salmon with Dill Sauce",
+        description: "Salmon poached gently in a flavoured broth so it stays moist and flakes at a touch, with a thick, smooth yogurt and dill sauce.",
+        prepTime: "10 minutes",
+        cookTime: "15 minutes",
+        servings: 4,
+        difficulty: "Easy",
+        icon: "stew",
+        dysphagia: 6,
+        image: "/assets/poached-salmon",
+        imageAlt: "A fillet of salmon in a pale dill sauce with a spear of asparagus, in a wide white bowl.",
+        imageBg: "#775C55",
+        color: "#E98B6B",
+        ingredients: [
+          { amount: "4 x 150 g", item: "Skinless salmon fillets", note: "Centre-cut, pin bones removed" },
+          { amount: "500 ml", item: "Water" },
+          { amount: "125 ml", item: "Dry white wine", note: "Or more water and a little lemon" },
+          { amount: "1/2", item: "Lemon, sliced" },
+          { amount: "1 small", item: "Shallot, sliced" },
+          { amount: "A few sprigs", item: "Dill", note: "For the poaching liquid" },
+          { amount: "1/2 tsp", item: "Salt" },
+          { amount: "200 g", item: "Greek yogurt", note: "For the sauce" },
+          { amount: "2 tbsp", item: "Mayonnaise", note: "For the sauce" },
+          { amount: "1 tbsp", item: "Very finely chopped dill", note: "For the sauce" },
+          { amount: "1 tsp", item: "Lemon juice", note: "For the sauce" }
+        ],
+        instructions: [
+          { step: 1, text: "Put the water, wine, lemon slices, shallot, dill sprigs and salt into a wide, shallow pan. Simmer for 5 minutes.", forkTender: false },
+          { step: 2, text: "Turn the heat down until the liquid barely moves. Lower in the salmon; add a little hot water if it is not covered.", forkTender: false },
+          { step: 3, text: "Poach for 8 to 10 minutes, without letting it bubble, until the salmon is opaque and flakes when pressed with a fork.", forkTender: true },
+          { step: 4, text: "Meanwhile, stir together the yogurt, mayonnaise, chopped dill and lemon juice.", forkTender: false },
+          { step: 5, text: "Lift out the salmon and drain it well. Run your fingers over each piece to check for bones.", forkTender: false },
+          { step: 6, text: "Break the fish into flakes no bigger than 1.5 cm, and spoon the sauce over so every flake is coated.", forkTender: false }
+        ],
+        servingTips: [
+          "Poaching is the gentlest way to cook fish, and gentle is the point: salmon cooked hard goes dry and firm and fails the fork test. If the liquid bubbles, it is too hot.",
+          "Salmon skin is chewy and is left off. Pin bones are the bigger hazard. Even fillets sold as boneless often have one or two.",
+          "The sauce does two jobs. It adds moisture, and it holds the flakes together so they do not scatter in the mouth. Keep it thick: thin sauce is a mixed consistency.",
+          "The asparagus spear in the photograph is stringy and unsuitable at Level 6, and the sauce there is thinner than this one. Serve it with mashed potato or soft-cooked carrots cut to size."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~380 kcal",
+          protein: "~36 g",
+          fat: "~24 g",
+          carbs: "~4 g",
+          sodium: "~420 mg",
+          cholesterol: "~100 mg"
+        },
+        dietaryNotes: "Contains fish, dairy and egg (mayonnaise). Naturally gluten-free. Salmon is a good source of omega-3 fats and vitamin D.",
+        adaptedFrom: { name: "America's Test Kitchen", url: "https://www.americastestkitchen.com/recipes/3406-poached-salmon-with-dill-yogurt-sauce" },
+        photoCredit: { author: "Bundo Kim", site: "Unsplash", source: "https://unsplash.com/photos/salmon-fillet-with-asparagus-and-dill-sauce-WWFPlYf1gLY" }
+      },
+      {
+        id: 57,
+        slug: "swedish-meatballs",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Swedish",
+        datePublished: "2026-12-02",
+        title: "Swedish Meatballs",
+        description: "Small, tender k\u00f6ttbullar made soft with a milk-soaked breadcrumb, browned and then simmered in a thick cream gravy. Each one is shaped no bigger than a fingertip.",
+        prepTime: "25 minutes",
+        cookTime: "30 minutes",
+        servings: 4,
+        difficulty: "Intermediate",
+        icon: "beef",
+        dysphagia: 6,
+        image: "/assets/swedish-meatballs",
+        imageAlt: "Meatballs in a pale cream gravy with mashed potato, sliced cucumber and lingonberries.",
+        imageBg: "#B0AFC0",
+        color: "#9C5A2E",
+        ingredients: [
+          { amount: "40 g", item: "Fresh white breadcrumbs", note: "Crusts removed" },
+          { amount: "100 ml", item: "Milk", note: "For soaking the breadcrumbs" },
+          { amount: "250 g", item: "Beef mince" },
+          { amount: "250 g", item: "Pork mince" },
+          { amount: "1 small", item: "Onion, grated", note: "Grated, not chopped" },
+          { amount: "1", item: "Egg" },
+          { amount: "1/4 tsp", item: "Ground allspice" },
+          { amount: "1 pinch", item: "Ground nutmeg" },
+          { amount: "3/4 tsp", item: "Salt" },
+          { amount: "2 tbsp", item: "Butter, for frying" },
+          { amount: "2 tbsp", item: "Plain flour" },
+          { amount: "400 ml", item: "Low-sodium beef stock" },
+          { amount: "150 ml", item: "Double cream" },
+          { amount: "1 tsp", item: "Dijon mustard" },
+          { amount: "1 tsp", item: "Worcestershire sauce" }
+        ],
+        instructions: [
+          { step: 1, text: "Soak the breadcrumbs in the milk for 5 minutes, until completely soft.", forkTender: false },
+          { step: 2, text: "Add the beef, pork, grated onion, egg, allspice, nutmeg and salt, and mix with your hands until smooth.", forkTender: false },
+          { step: 3, text: "Roll into small balls about 1.5 cm across, roughly a heaped teaspoon each. You will have around 50.", forkTender: false },
+          { step: 4, text: "Melt the butter in a large frying pan. Brown the meatballs in batches over a medium heat for 3 to 4 minutes, turning, until coloured all over. They will finish cooking in the gravy.", forkTender: false },
+          { step: 5, text: "Stir the flour into the fat left in the pan and cook for 1 minute. Whisk in the stock, then the cream, mustard and Worcestershire sauce. Simmer for 3 minutes until thick.", forkTender: false },
+          { step: 6, text: "Return the meatballs to the gravy, cover and simmer gently for 10 minutes, until cooked through and soft.", forkTender: true },
+          { step: 7, text: "Check one with the fork test: press it with the back of a fork and it should squash and fall apart, and the gravy should coat it rather than run off.", forkTender: false }
+        ],
+        servingTips: [
+          "The meatballs are shaped at 1.5 cm, the Level 6 size for adults, so there is nothing to cut at the table. A standard Swedish meatball is two or three times that.",
+          "The soaked breadcrumb is what keeps them soft. Do not leave it out, and do not brown them hard: a crisp crust is the one part that would fail the fork test.",
+          "Grated onion disappears into the mixture. Chopped onion leaves firm pieces.",
+          "Serve with smooth mashed potato, as in the photo. The lingonberries and cucumber beside it are unsuitable at Level 6 as they are; lingonberry jam is fine only if it is completely smooth and seedless."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~560 kcal",
+          protein: "~29 g",
+          fat: "~43 g",
+          carbs: "~13 g",
+          sodium: "~760 mg",
+          cholesterol: "~170 mg"
+        },
+        dietaryNotes: "Contains gluten, dairy and egg. Gluten-free breadcrumbs and cornflour work.",
+        adaptedFrom: { name: "RecipeTin Eats", url: "https://www.recipetineats.com/swedish-meatballs/" },
+        photoCredit: { author: "Divya Kothari", site: "Unsplash", source: "https://unsplash.com/photos/a-white-plate-topped-with-meatballs-mashed-potatoes-and-cucumbers-2Pme_wbWkxU" }
+      },
+      {
+        id: 56,
+        slug: "butter-chicken",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Indian",
+        datePublished: "2026-12-02",
+        title: "Butter Chicken",
+        description: "Chicken marinated in yogurt and spice, simmered soft in a smooth tomato, butter and cream sauce, then minced so every spoonful is the same texture.",
+        prepTime: "20 minutes, plus marinating",
+        cookTime: "40 minutes",
+        servings: 4,
+        difficulty: "Intermediate",
+        icon: "stew",
+        dysphagia: 5,
+        image: "/assets/butter-chicken",
+        imageAlt: "A bowl of creamy orange chicken curry swirled with cream and scattered with mint leaves, beside naan bread.",
+        imageBg: "#907055",
+        color: "#D9622B",
+        ingredients: [
+          { amount: "600 g", item: "Boneless chicken thighs", note: "Skin and visible fat removed" },
+          { amount: "150 g", item: "Plain yogurt", note: "For the marinade" },
+          { amount: "1 tbsp", item: "Lemon juice", note: "For the marinade" },
+          { amount: "2 tsp", item: "Garam masala", note: "1 for the marinade, 1 for the sauce" },
+          { amount: "1 tsp", item: "Mild chilli powder", note: "Kashmiri, for colour more than heat" },
+          { amount: "1 tsp", item: "Ground cumin" },
+          { amount: "40 g", item: "Butter" },
+          { amount: "1 medium", item: "Onion, chopped" },
+          { amount: "1 tbsp", item: "Garlic and ginger, grated" },
+          { amount: "400 g", item: "Passata" },
+          { amount: "40 g", item: "Cashews", note: "Soaked in hot water for 15 minutes" },
+          { amount: "120 ml", item: "Double cream" },
+          { amount: "1 tsp", item: "Dried fenugreek leaves (kasuri methi)", note: "Ground to a powder" },
+          { amount: "1 tsp", item: "Sugar" },
+          { amount: "3/4 tsp", item: "Salt" }
+        ],
+        instructions: [
+          { step: 1, text: "Mix the yogurt, lemon juice, 1 tsp garam masala, chilli and cumin. Coat the chicken and marinate for at least 1 hour, or overnight in the fridge.", forkTender: false },
+          { step: 2, text: "Melt the butter in a pan. Cook the onion for 8 minutes until soft, then the garlic and ginger for 1 minute.", forkTender: false },
+          { step: 3, text: "Add the passata, drained cashews and a splash of water and simmer for 10 minutes. Blend until completely smooth, then sieve back into the pan.", forkTender: false },
+          { step: 4, text: "Add the chicken with its marinade. Cover and simmer gently for 20 minutes, until the chicken is cooked through and very tender.", forkTender: true },
+          { step: 5, text: "Lift out the chicken and pulse it in a food processor until no piece is bigger than 4 mm.", forkTender: false },
+          { step: 6, text: "Return it to the sauce with the cream, the remaining garam masala, the ground fenugreek, sugar and salt. Simmer for 5 minutes, until the sauce coats the chicken heavily.", forkTender: false },
+          { step: 7, text: "Check it with a fork: the chicken should hold together in the sauce, and no thin sauce should drain through the tines.", forkTender: false }
+        ],
+        servingTips: [
+          "Restaurant butter chicken is chunks of grilled chicken in sauce. Chicken is fibrous and can be chewy even when cooked well, so at Level 5 it is simmered soft in the sauce and then minced.",
+          "Cashews are what make the sauce thick and smooth, and they are blended and sieved, so nothing hard is left. Leave them out for a nut allergy and add a spoonful more cream instead.",
+          "Fenugreek leaves are dry and papery. Grind them to a powder before adding.",
+          "Plain rice is not Level 5: it separates into loose grains. Serve it with smooth mashed potato or a Level 5 congee rather than the naan in the photo, and leave off the mint leaves."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~500 kcal",
+          protein: "~33 g",
+          fat: "~34 g",
+          carbs: "~16 g",
+          sodium: "~640 mg",
+          cholesterol: "~200 mg"
+        },
+        dietaryNotes: "Contains dairy and cashew nuts. Naturally gluten-free. Kashmiri chilli is mild, but leave it out for anyone who finds any heat makes them cough.",
+        adaptedFrom: { name: "RecipeTin Eats", url: "https://www.recipetineats.com/butter-chicken/" },
+        photoCredit: { author: "Mohammad Fahim", site: "Unsplash", source: "https://unsplash.com/photos/chicken-tikka-masala-with-naan-bread-on-a-wooden-board-ChM5be5nhis" }
+      },
+      {
+        id: 55,
+        slug: "pasta-bolognese",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Italian",
+        datePublished: "2026-12-02",
+        title: "Bolognese with Pastina",
+        description: "A slow rag\u00f9 in the Bologna style, with milk, wine and tomato, served over tiny star pasta instead of tagliatelle so the whole dish is minced and moist.",
+        prepTime: "15 minutes",
+        cookTime: "3 hours",
+        servings: 6,
+        difficulty: "Intermediate",
+        icon: "pasta",
+        dysphagia: 5,
+        image: "/assets/pasta-bolognese",
+        imageAlt: "A white plate of spaghetti bolognese topped with grated parmesan and a basil leaf.",
+        imageBg: "#5B544E",
+        color: "#A9472C",
+        ingredients: [
+          { amount: "1 tbsp", item: "Olive oil" },
+          { amount: "30 g", item: "Butter" },
+          { amount: "1 small", item: "Onion, very finely chopped" },
+          { amount: "1 stalk", item: "Celery, peeled and very finely chopped" },
+          { amount: "1 small", item: "Carrot, finely grated" },
+          { amount: "500 g", item: "Beef mince", note: "Not too lean" },
+          { amount: "250 ml", item: "Whole milk" },
+          { amount: "1 pinch", item: "Freshly grated nutmeg" },
+          { amount: "250 ml", item: "Dry white wine", note: "Or more stock" },
+          { amount: "400 g", item: "Passata", note: "Smooth sieved tomatoes" },
+          { amount: "3/4 tsp", item: "Salt" },
+          { amount: "300 g", item: "Pastina or stelline", note: "Pasta no bigger than 4 mm" },
+          { amount: "To serve", item: "Finely grated parmesan" }
+        ],
+        instructions: [
+          { step: 1, text: "Warm the oil and butter in a heavy pan. Cook the onion, celery and carrot gently for 10 minutes until completely soft.", forkTender: true },
+          { step: 2, text: "Add the beef and a pinch of salt and cook, breaking it up with a spoon, until it has lost its raw colour.", forkTender: false },
+          { step: 3, text: "Add the milk and nutmeg and simmer, stirring now and then, until the milk has bubbled away completely.", forkTender: false },
+          { step: 4, text: "Add the wine and simmer until it has evaporated, then stir in the passata.", forkTender: false },
+          { step: 5, text: "Simmer on the lowest possible heat, uncovered, for 2\u00bd to 3 hours, stirring now and then and adding a splash of water if it starts to stick. It should end thick, with no liquid separating.", forkTender: false },
+          { step: 6, text: "Pulse the sauce in a food processor until no piece of meat is bigger than 4 mm.", forkTender: false },
+          { step: 7, text: "Cook the pastina in salted water for 2 minutes longer than the packet says, until very soft. Drain, keeping a cup of the water.", forkTender: true },
+          { step: 8, text: "Stir the pasta into the sauce with enough pasta water to make it moist. Finish with a little very finely grated parmesan stirred through.", forkTender: false }
+        ],
+        servingTips: [
+          "The photograph shows the sauce over spaghetti. Long pasta like spaghetti or the classic tagliatelle is graded Level 7. Pastina is already under 4 mm, so it meets Level 5 without any chopping.",
+          "The milk is in Marcella Hazan's original as well as here. It softens the meat before the tomato goes in, and that long gentle cooking is what makes it tender enough to mince.",
+          "Sauce straight from the pan still has clumps bigger than 4 mm. Step 6 takes care of them.",
+          "The pasta drinks up the sauce as it stands. Stir in more pasta water just before serving so the dish stays moist."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 6 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~520 kcal",
+          protein: "~25 g",
+          fat: "~20 g",
+          carbs: "~52 g",
+          sodium: "~520 mg",
+          cholesterol: "~75 mg"
+        },
+        dietaryNotes: "Contains gluten and dairy. Gluten-free pastina is widely available. The alcohol in the wine cooks off over the long simmer.",
+        adaptedFrom: { name: "A Beautiful Plate (Marcella Hazan's bolognese)", url: "https://www.abeautifulplate.com/marcella-hazan-bolognese/" },
+        photoCredit: { author: "Homescreenify", site: "Unsplash", source: "https://unsplash.com/photos/spaghetti-on-white-ceramic-plate-sA3wymYqyaI" }
+      },
+      {
+        id: 53,
+        slug: "shepherds-pie",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "British",
+        datePublished: "2026-12-02",
+        title: "Shepherd's Pie",
+        description: "Lamb mince braised in a thick gravy with carrot and onion, under a soft layer of buttery mash. Minced fine and kept moist all the way through.",
+        prepTime: "25 minutes",
+        cookTime: "1 hour 15 minutes",
+        servings: 4,
+        difficulty: "Intermediate",
+        icon: "potato",
+        dysphagia: 5,
+        image: "/assets/shepherds-pie",
+        imageAlt: "A baking dish of shepherd's pie with a golden mashed-potato top, a portion served beside it.",
+        imageBg: "#B9B0AC",
+        color: "#B9824A",
+        ingredients: [
+          { amount: "1 tbsp", item: "Oil" },
+          { amount: "500 g", item: "Lamb mince" },
+          { amount: "1 medium", item: "Onion, very finely chopped" },
+          { amount: "2 medium", item: "Carrots, peeled and finely grated" },
+          { amount: "1 tbsp", item: "Plain flour" },
+          { amount: "1 tbsp", item: "Tomato pur\u00e9e" },
+          { amount: "1 tbsp", item: "Worcestershire sauce" },
+          { amount: "500 ml", item: "Low-sodium lamb or beef stock" },
+          { amount: "1/2 tsp", item: "Dried thyme" },
+          { amount: "900 g", item: "Floury potatoes, peeled and cut into chunks" },
+          { amount: "50 g", item: "Butter" },
+          { amount: "100 ml", item: "Warm milk", note: "Plus more for the mash" },
+          { amount: "To taste", item: "Salt and pepper" }
+        ],
+        instructions: [
+          { step: 1, text: "Heat the oil in a wide pan and brown the lamb over a high heat, breaking it up as it cooks. Spoon off excess fat.", forkTender: false },
+          { step: 2, text: "Add the onion and carrot, lower the heat, and cook for 10 minutes until soft.", forkTender: true },
+          { step: 3, text: "Stir in the flour, tomato pur\u00e9e and Worcestershire sauce, then the stock and thyme. Cover and simmer gently for 40 minutes, until the gravy is thick.", forkTender: false },
+          { step: 4, text: "Let it cool for 5 minutes, then pulse in a food processor, a few short bursts at a time, until no piece of meat is bigger than 4 mm. The gravy should coat everything with none pooling in the pan.", forkTender: false },
+          { step: 5, text: "Meanwhile boil the potatoes for 20 minutes, until they fall apart. Drain, then mash with the butter and milk until completely smooth and soft, with no lumps.", forkTender: true },
+          { step: 6, text: "Spread the filling in an ovenproof dish, top with the mash, and bake at 180\u00b0C (350\u00b0F) for 20 minutes covered with foil, so the top heats through without forming a crust.", forkTender: false },
+          { step: 7, text: "Before serving, check that the filling is moist and the mash is soft. A spoonful should hold together on a fork without anything running off it.", forkTender: false }
+        ],
+        servingTips: [
+          "Two changes bring this to Level 5. The cooked mince is pulsed until the pieces are 4 mm or smaller, since mince straight from the pan has larger clumps. The pie is baked covered, because the crisp, browned peaks on top of the pie in the photo are hard and dry.",
+          "Peas are often stirred through shepherd's pie. Their skins do not soften, so they are left out here.",
+          "Grating the carrot, rather than dicing it, means it cooks down into the gravy instead of staying as separate firm pieces.",
+          "Check it with a fork: the mince should hold together in the gravy and squash easily, and nothing thin should drain off. Add a little stock and warm through if it has dried out on reheating."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~620 kcal",
+          protein: "~30 g",
+          fat: "~33 g",
+          carbs: "~50 g",
+          sodium: "~640 mg",
+          cholesterol: "~120 mg"
+        },
+        dietaryNotes: "Contains dairy and gluten (flour, Worcestershire sauce). Use cornflour and a gluten-free Worcestershire sauce for a gluten-free pie.",
+        adaptedFrom: { name: "delicious. magazine", url: "https://www.deliciousmagazine.co.uk/recipes/classic-shepherds-pie/" },
+        photoCredit: { author: "The Fry Family Food Co.", site: "Unsplash", source: "https://unsplash.com/photos/a-casserole-dish-on-a-plate-with-a-fork-next-to-it-LHr6EN-B8NQ" }
+      },
+      {
+        id: 52,
+        slug: "creamy-polenta",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Italian",
+        datePublished: "2026-12-02",
+        title: "Creamy Polenta",
+        description: "Cornmeal cooked slowly in milk and water until every grain is soft, finished with butter and parmesan and kept loose enough to slide off a spoon.",
+        prepTime: "5 minutes",
+        cookTime: "40 minutes",
+        servings: 4,
+        difficulty: "Easy",
+        icon: "custard",
+        dysphagia: 4,
+        image: "/assets/creamy-polenta",
+        imageAlt: "Soft yellow polenta under a braised veal shank in tomato sauce, topped with parsley, lemon zest and cheese.",
+        imageBg: "#AF9C86",
+        color: "#E9BC3E",
+        ingredients: [
+          { amount: "150 g", item: "Fine cornmeal or polenta", note: "Not instant; see the serving tips" },
+          { amount: "750 ml", item: "Water" },
+          { amount: "500 ml", item: "Milk", note: "Plus more to loosen" },
+          { amount: "1 tsp", item: "Salt" },
+          { amount: "30 g", item: "Butter" },
+          { amount: "40 g", item: "Parmesan, very finely grated" }
+        ],
+        instructions: [
+          { step: 1, text: "Bring the water, milk and salt to a simmer in a heavy pan.", forkTender: false },
+          { step: 2, text: "Pour in the cornmeal in a thin stream, whisking all the time so no lumps form.", forkTender: false },
+          { step: 3, text: "Turn the heat to its lowest. Cook for 35 to 40 minutes, stirring every few minutes with a wooden spoon and scraping the bottom, until a little rubbed between your fingers feels completely smooth, with no grit.", forkTender: true },
+          { step: 4, text: "Stir in the butter and parmesan until melted.", forkTender: false },
+          { step: 5, text: "Blend with a stick blender for 30 seconds to remove any last graininess.", forkTender: false },
+          { step: 6, text: "Loosen with hot milk until it holds its shape on a spoon but slides off easily when tilted. Serve straight away.", forkTender: false }
+        ],
+        servingTips: [
+          "Soft polenta is close to Level 4 already. The two things that stop it are graininess and setting firm. The long cook and the short blend deal with the first; serving it hot and loose deals with the second.",
+          "Polenta sets as it cools, and within ten minutes it can go from spoonable to a firm block. Firm polenta is not Level 4. Keep it warm and stir in more hot milk if it tightens.",
+          "Instant polenta cooks quickly but stays grainier. Fine, traditional cornmeal gives a smoother result.",
+          "The photo shows soft polenta under a braised veal shank with gremolata. At Level 4, any sauce served with it must be pur\u00e9ed to the same texture as the polenta, never spooned over in pieces."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~270 kcal",
+          protein: "~9 g",
+          fat: "~12 g",
+          carbs: "~31 g",
+          sodium: "~720 mg",
+          cholesterol: "~35 mg"
+        },
+        dietaryNotes: "Vegetarian if the parmesan is made without animal rennet. Naturally gluten-free. Contains dairy.",
+        adaptedFrom: { name: "101 Cookbooks", url: "https://www.101cookbooks.com/creamy-polenta/" },
+        photoCredit: { author: "Max Griss", site: "Unsplash", source: "https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-x_ObRUc51S0" }
+      },
+      {
+        id: 51,
+        slug: "lemon-posset",
+        cuisine: "British",
+        datePublished: "2026-12-02",
+        title: "Lemon Posset",
+        description: "Cream and sugar boiled briefly, then set with lemon juice into a smooth, spoonable dessert. Three ingredients, no eggs, no gelatine.",
+        prepTime: "5 minutes",
+        cookTime: "5 minutes",
+        servings: 4,
+        difficulty: "Easy",
+        icon: "custard",
+        dysphagia: 4,
+        image: "/assets/lemon-posset",
+        imageAlt: "A glass bowl of smooth, pale lemon posset.",
+        imageBg: "#CECABF",
+        color: "#F1DC74",
+        ingredients: [
+          { amount: "450 ml", item: "Double cream" },
+          { amount: "110 g", item: "Caster sugar" },
+          { amount: "75 ml", item: "Fresh lemon juice", note: "About 2 lemons, strained" },
+          { amount: "1 tsp", item: "Finely grated lemon zest", note: "Optional; strained out later" }
+        ],
+        instructions: [
+          { step: 1, text: "Put the cream, sugar and zest into a pan and bring slowly to the boil, stirring until the sugar dissolves.", forkTender: false },
+          { step: 2, text: "Let it bubble steadily for 3 minutes. Watch it, because it can rise quickly.", forkTender: false },
+          { step: 3, text: "Take it off the heat and stir in the lemon juice. It will thicken slightly straight away.", forkTender: false },
+          { step: 4, text: "Pour it through a fine sieve into a jug, so no zest goes into the dessert.", forkTender: false },
+          { step: 5, text: "Pour into small glasses or ramekins and chill for at least 3 hours, until set.", forkTender: false },
+          { step: 6, text: "Check it with a spoon: it should hold its shape, slide off easily when the spoon is tilted, and leave little behind. A posset that has set very firm can be softened by stirring in a spoonful of cream.", forkTender: false }
+        ],
+        servingTips: [
+          "A posset sets because the lemon acid thickens the cream, not because of gelatine. Gelatine desserts melt in the mouth into a thin liquid, which is risky for anyone on thickened drinks; posset does not.",
+          "Straining out the zest is the only real change from the classic. Strips of zest are firm, fibrous pieces in a smooth dessert.",
+          "Serve it plain, as in the photograph. The shortbread, berries and toasted nuts a posset is usually served with are all unsuitable at Level 4.",
+          "It is very rich. Small portions, such as an espresso cup, suit many people better."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~540 kcal",
+          protein: "~3 g",
+          fat: "~48 g",
+          carbs: "~30 g",
+          sodium: "~35 mg",
+          cholesterol: "~140 mg"
+        },
+        dietaryNotes: "Vegetarian and gluten-free. Contains dairy. High in fat, which is useful for anyone who needs more calories in small amounts.",
+        adaptedFrom: { name: "Natasha's Kitchen", url: "https://natashaskitchen.com/lemon-posset/" },
+        photoCredit: { author: "Jana Ohajdova", site: "Unsplash", source: "https://unsplash.com/photos/a-glass-bowl-filled-with-cream-on-top-of-a-table-UC2x8EktH3U" }
+      },
+      {
+        id: 48,
+        slug: "hummus",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Middle Eastern",
+        datePublished: "2026-12-02",
+        title: "Smooth Hummus",
+        description: "Chickpeas simmered soft and stripped of their skins, then whipped with tahini, lemon and iced water into a pur\u00e9e that holds its shape on a spoon.",
+        prepTime: "15 minutes",
+        cookTime: "20 minutes",
+        servings: 6,
+        difficulty: "Easy",
+        icon: "jar",
+        dysphagia: 4,
+        image: "/assets/hummus",
+        imageAlt: "A plate of hummus swirled with olive oil, whole chickpeas, paprika and parsley, on dark slate.",
+        imageBg: "#353641",
+        color: "#D9B77A",
+        ingredients: [
+          { amount: "2 x 400 g tins", item: "Chickpeas, drained and rinsed" },
+          { amount: "1/2 tsp", item: "Bicarbonate of soda (baking soda)" },
+          { amount: "120 g", item: "Light tahini", note: "Stirred well in the jar first" },
+          { amount: "60 ml", item: "Fresh lemon juice" },
+          { amount: "1 small clove", item: "Garlic" },
+          { amount: "80-120 ml", item: "Iced water", note: "See the serving tips" },
+          { amount: "1 tbsp", item: "Olive oil" },
+          { amount: "3/4 tsp", item: "Salt" },
+          { amount: "1/4 tsp", item: "Ground cumin" }
+        ],
+        instructions: [
+          { step: 1, text: "Put the chickpeas in a pan with the bicarbonate of soda and cover with water by 5 cm. Simmer for 20 minutes, until they are very soft and the skins float off.", forkTender: true },
+          { step: 2, text: "Drain into a large bowl of cold water and rub the chickpeas between your hands. Skim off the skins as they float up, and keep going until nearly all are gone.", forkTender: false },
+          { step: 3, text: "In a food processor, blend the lemon juice, garlic and salt for 30 seconds, then add the tahini and blend until thick and pale.", forkTender: false },
+          { step: 4, text: "Add the chickpeas and cumin and blend for 3 to 4 minutes, stopping to scrape down the sides.", forkTender: false },
+          { step: 5, text: "With the motor running, add the iced water a little at a time, then the olive oil, until the hummus is light and very smooth.", forkTender: false },
+          { step: 6, text: "Check it with a spoon: Level 4 holds its shape on the spoon, slides off easily when the spoon is tilted, and leaves very little behind. If it clings or is pasty, add more iced water a spoonful at a time.", forkTender: false }
+        ],
+        servingTips: [
+          "Most hummus is thicker and stickier than Level 4 allows. Tahini is a paste of ground seeds, and a stiff hummus coats the mouth and is hard to clear. The extra iced water is the main change here, not a matter of taste.",
+          "The chickpea skins are what make hummus grainy. Simmering with bicarbonate and rubbing them off is the step that makes it smooth enough for Level 4.",
+          "Serve it plain. The olive oil pool, whole chickpeas, paprika and parsley in the photo are all left off below Level 7. Thin olive oil in particular moves at a different speed from the pur\u00e9e.",
+          "For dipping, offer something else that is also Level 4, such as pur\u00e9ed roast vegetables. Pitta, crackers and raw vegetables are not suitable."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 6 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~260 kcal",
+          protein: "~10 g",
+          fat: "~16 g",
+          carbs: "~21 g",
+          sodium: "~400 mg",
+          cholesterol: "~0 mg"
+        },
+        dietaryNotes: "Vegan, dairy-free and gluten-free. Contains sesame, a declared allergen in many countries.",
+        adaptedFrom: { name: "America's Test Kitchen", url: "https://www.americastestkitchen.com/recipes/12228-ultracreamy-hummus" },
+        photoCredit: { author: "Ludovic Avice", site: "Unsplash", source: "https://unsplash.com/photos/a-bowl-of-hummus-with-a-garnish-on-top-yr-sW_x9aHk" }
+      },
+      {
+        id: 47,
+        slug: "split-pea-soup",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "American",
+        datePublished: "2026-12-02",
+        title: "Split Pea Soup",
+        description: "Green split peas simmered with carrot, celery and a smoked ham hock until they collapse, then blended and sieved into a thick, smooth soup.",
+        prepTime: "15 minutes",
+        cookTime: "1 hour 30 minutes",
+        servings: 6,
+        difficulty: "Easy",
+        icon: "soup",
+        dysphagia: 3,
+        image: "/assets/split-pea-soup",
+        imageAlt: "Two bowls of smooth green split pea soup topped with fresh herbs and a drizzle of olive oil.",
+        imageBg: "#ADA47D",
+        color: "#8FA33F",
+        ingredients: [
+          { amount: "2 tbsp", item: "Butter or olive oil" },
+          { amount: "1 large", item: "Onion, chopped" },
+          { amount: "2 medium", item: "Carrots, chopped" },
+          { amount: "2 stalks", item: "Celery, chopped" },
+          { amount: "2 cloves", item: "Garlic, chopped" },
+          { amount: "450 g", item: "Dried green split peas, rinsed" },
+          { amount: "1", item: "Smoked ham hock", note: "Or leave out for a vegetarian version" },
+          { amount: "2 litres", item: "Low-sodium chicken or vegetable stock", note: "Plus more to loosen" },
+          { amount: "1", item: "Bay leaf" },
+          { amount: "1/2 tsp", item: "Dried thyme" },
+          { amount: "To taste", item: "Black pepper and salt", note: "Add salt only at the end" }
+        ],
+        instructions: [
+          { step: 1, text: "Melt the butter in a large pot over medium heat. Add the onion, carrots and celery and cook for 10 minutes, until soft.", forkTender: false },
+          { step: 2, text: "Add the garlic and cook for 1 minute.", forkTender: false },
+          { step: 3, text: "Add the split peas, ham hock, stock, bay leaf and thyme. Bring to the boil, skim off any foam, then cover and simmer for 1 hour 15 minutes, stirring now and then, until the peas have completely broken down.", forkTender: true },
+          { step: 4, text: "Lift out the ham hock and the bay leaf. The meat stays out of the Level 3 soup; see the serving tips.", forkTender: false },
+          { step: 5, text: "Blend the soup until completely smooth, then pass it through a fine sieve to remove any remaining pea skins and celery threads.", forkTender: false },
+          { step: 6, text: "Loosen with hot stock until it pours slowly off a tilted spoon. Taste, and only then add salt. The ham hock usually seasons it enough.", forkTender: false }
+        ],
+        servingTips: [
+          "The usual version has chunks of ham and carrot left in. Both are left out here, or blended in, because pieces in a smooth soup are a mixed consistency. The ham hock flavours the soup without going into the bowl.",
+          "If you want the ham's protein in the soup, blend a little of the shredded meat in at step 5 and sieve it with everything else.",
+          "Split pea soup sets almost solid in the fridge. Reheated, it needs a lot more liquid than you would expect to get back to Level 3. Always re-test it.",
+          "Celery strings survive almost everything. Do not skip the sieve. Leave off the herbs and olive oil shown in the photograph as well: both separate from a smooth soup."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 6 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~320 kcal",
+          protein: "~21 g",
+          fat: "~6 g",
+          carbs: "~46 g",
+          sodium: "~650 mg",
+          cholesterol: "~20 mg"
+        },
+        dietaryNotes: "Dairy-free with olive oil; naturally gluten-free. Leave out the ham hock and use vegetable stock for a vegan soup, with a pinch of smoked paprika for the smoky note.",
+        adaptedFrom: { name: "Once Upon a Chef", url: "https://www.onceuponachef.com/recipes/split-pea-soup.html" },
+        photoCredit: { author: "Megan Bucknall", site: "Unsplash", source: "https://unsplash.com/photos/green-soup-on-white-ceramic-bowl-qav5LFLbSUk" }
+      },
+      {
+        id: 46,
+        slug: "avgolemono",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Greek",
+        datePublished: "2026-12-02",
+        title: "Avgolemono",
+        description: "Greek chicken and rice soup thickened with egg and lemon, blended smooth so the rice and chicken become part of the soup instead of sitting in it.",
+        prepTime: "10 minutes",
+        cookTime: "35 minutes",
+        servings: 4,
+        difficulty: "Intermediate",
+        icon: "soup",
+        dysphagia: 3,
+        image: "/assets/avgolemono",
+        imageAlt: "A bowl of creamy yellow egg-lemon soup with pieces of bread, a spoon and a sprig of rosemary.",
+        imageBg: "#A9796A",
+        color: "#E7D36B",
+        ingredients: [
+          { amount: "1.5 litres", item: "Low-sodium chicken stock" },
+          { amount: "300 g", item: "Boneless, skinless chicken breast or thighs" },
+          { amount: "70 g", item: "Medium-grain or long-grain white rice" },
+          { amount: "2 large", item: "Eggs, at room temperature" },
+          { amount: "60 ml", item: "Fresh lemon juice", note: "About 2 lemons" },
+          { amount: "To taste", item: "Salt and white pepper" }
+        ],
+        instructions: [
+          { step: 1, text: "Bring the stock to a simmer. Add the chicken and poach gently for 15 minutes, until cooked through. Lift it out.", forkTender: false },
+          { step: 2, text: "Add the rice to the stock and simmer for 20 minutes, until it is very soft and starting to break apart.", forkTender: true },
+          { step: 3, text: "Meanwhile, shred the chicken finely.", forkTender: false },
+          { step: 4, text: "Take the pan off the heat. Whisk the eggs and lemon juice in a bowl until frothy. Whisking all the time, add a ladle of the hot stock very slowly, then a second. This warms the eggs without scrambling them.", forkTender: false },
+          { step: 5, text: "Pour the egg mixture back into the pan, stirring. Return the shredded chicken.", forkTender: false },
+          { step: 6, text: "Blend the whole soup until completely smooth. Return it to a low heat and stir for 2 to 3 minutes until it thickens slightly. Do not let it boil, or the egg will curdle.", forkTender: false },
+          { step: 7, text: "Season, and check the consistency: it should pour off a tilted spoon in a slow, smooth stream. Pass it through a sieve if any grains of rice or threads of chicken remain.", forkTender: false }
+        ],
+        servingTips: [
+          "In the traditional version, grains of rice and pieces of chicken sit in a thin lemony broth. That is a mixed consistency, among the hardest things to swallow safely. Blending everything together is the change that makes it Level 3.",
+          "Blended chicken can leave fine fibres that are easy to miss. If the soup feels anything other than silky on the tongue, sieve it.",
+          "The egg is what thickens the soup. If it is too thin after blending, warm it gently for a little longer rather than reaching for thickener first.",
+          "The bread and rosemary in the photograph belong with Level 7 soup only. Leave them out."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~230 kcal",
+          protein: "~24 g",
+          fat: "~6 g",
+          carbs: "~18 g",
+          sodium: "~520 mg",
+          cholesterol: "~150 mg"
+        },
+        dietaryNotes: "Naturally gluten-free and dairy-free. Contains egg. Lemon is sharp; a little less juice suits anyone who finds acidity makes them cough.",
+        adaptedFrom: { name: "Once Upon a Chef", url: "https://www.onceuponachef.com/recipes/avgolemono-chicken-soup-with-rice.html" },
+        photoCredit: { author: "Eline Marrieth", site: "Unsplash", source: "https://unsplash.com/photos/a-bowl-of-soup-with-a-spoon-in-it-0pdH1QcpF_U" }
+      },
+      {
+        id: 45,
+        slug: "vichyssoise",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "French",
+        datePublished: "2026-12-02",
+        title: "Vichyssoise",
+        description: "The classic chilled leek and potato soup, blended and sieved until it is completely smooth. Just as good served warm.",
+        prepTime: "15 minutes",
+        cookTime: "40 minutes",
+        servings: 6,
+        difficulty: "Easy",
+        icon: "soup",
+        dysphagia: 3,
+        image: "/assets/vichyssoise",
+        imageAlt: "A white bowl of pale, smooth vichyssoise topped with croutons and dill, on marble.",
+        imageBg: "#B4B3B8",
+        color: "#C9C08A",
+        ingredients: [
+          { amount: "30 g", item: "Butter" },
+          { amount: "450 g", item: "Leeks, white and pale green parts only", note: "About 3 medium leeks, sliced and well washed" },
+          { amount: "450 g", item: "Floury potatoes, peeled and sliced", note: "Russet or Maris Piper" },
+          { amount: "1.25 litres", item: "Low-sodium chicken or vegetable stock" },
+          { amount: "150 ml", item: "Double cream", note: "Or whipping cream" },
+          { amount: "To taste", item: "Salt and white pepper" }
+        ],
+        instructions: [
+          { step: 1, text: "Melt the butter in a large pan over medium-low heat. Add the leeks with a pinch of salt and cook gently for 10 minutes, stirring now and then, until soft but not browned.", forkTender: false },
+          { step: 2, text: "Add the potatoes and stock. Bring to a simmer and cook, partly covered, for 25 to 30 minutes, until the potato falls apart when pressed and the leek has no bite left.", forkTender: true },
+          { step: 3, text: "Blend until smooth. Stop once it is smooth: over-blended potato turns gluey.", forkTender: false },
+          { step: 4, text: "Pass the soup through a fine sieve, pressing with a ladle. Leek is fibrous, and the threads it leaves behind are what this step is for.", forkTender: false },
+          { step: 5, text: "Stir in the cream and season, then chill for at least 4 hours, or serve warm if preferred.", forkTender: false },
+          { step: 6, text: "Before serving, stir and check the consistency at the temperature it will be eaten. It thickens a lot as it chills; loosen with cold stock or milk until it pours off a spoon in a smooth, slow stream.", forkTender: false }
+        ],
+        servingTips: [
+          "This soup is already blended in the classic French version, so the changes are small: the leeks are cooked longer, it is always sieved, and the croutons and herbs in the photograph are left off.",
+          "Leek greens are tougher and stringier than the whites. Use only the white and pale green parts.",
+          "Cold soup feels thicker in the mouth than the same soup warm. Test it at the temperature it will be served at, not straight from the pan.",
+          "Gluey potato is not only unpleasant, it is stickier to swallow. Blend in short bursts and stop as soon as it is smooth."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 6 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~215 kcal",
+          protein: "~4 g",
+          fat: "~14 g",
+          carbs: "~19 g",
+          sodium: "~380 mg",
+          cholesterol: "~45 mg"
+        },
+        dietaryNotes: "Vegetarian with vegetable stock. Naturally gluten-free; check the stock. Contains dairy.",
+        adaptedFrom: { name: "Taste of Home (Julia Child's vichyssoise)", url: "https://www.tasteofhome.com/article/vichyssoise-recipe-julia-childs-favorite-soup/" },
+        photoCredit: { author: "Julia Kicova", site: "Unsplash", source: "https://unsplash.com/photos/soup-with-green-leaf-on-white-ceramic-bowl-18YZ7zuQG4Q" }
+      },
+      {
+        id: 44,
+        slug: "carrot-ginger-soup",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        datePublished: "2026-12-02",
+        title: "Carrot Ginger Soup",
+        description: "Carrots and fresh ginger simmered soft in stock, then blended and sieved into a bright, smooth soup that pours from a spoon.",
+        prepTime: "15 minutes",
+        cookTime: "35 minutes",
+        servings: 4,
+        difficulty: "Easy",
+        icon: "soup",
+        dysphagia: 3,
+        image: "/assets/carrot-ginger-soup",
+        imageAlt: "A grey bowl of smooth orange carrot soup with a swirl of cream, chilli flakes and a sprig of parsley.",
+        imageBg: "#5F585D",
+        color: "#E8892C",
+        ingredients: [
+          { amount: "2 tbsp", item: "Olive oil or butter" },
+          { amount: "1 medium", item: "Onion, chopped" },
+          { amount: "2 tbsp", item: "Fresh ginger, peeled and grated", note: "Not dried: see the serving tips" },
+          { amount: "2 cloves", item: "Garlic, chopped" },
+          { amount: "700 g", item: "Carrots, peeled and sliced thin" },
+          { amount: "1 litre", item: "Low-sodium vegetable or chicken stock" },
+          { amount: "120 ml", item: "Coconut milk or single cream" },
+          { amount: "1 tsp", item: "Apple cider vinegar", note: "Stirred in at the end" },
+          { amount: "To taste", item: "Salt and white pepper" }
+        ],
+        instructions: [
+          { step: 1, text: "Warm the oil in a large pan over medium heat. Add the onion and cook for 8 minutes, until soft and translucent.", forkTender: false },
+          { step: 2, text: "Add the ginger and garlic and cook for 1 minute, until fragrant.", forkTender: false },
+          { step: 3, text: "Add the carrots and stock. Bring to the boil, then cover and simmer for 25 to 30 minutes, until a carrot slice squashes flat under a fork with no resistance at all.", forkTender: true },
+          { step: 4, text: "Blend until completely smooth, in batches if using a jug blender. Run it for longer than seems necessary: carrot and ginger both leave fibres.", forkTender: false },
+          { step: 5, text: "Pass the soup through a fine sieve, pressing it through with the back of a ladle. Discard whatever stays behind.", forkTender: false },
+          { step: 6, text: "Return to the pan, stir in the coconut milk and vinegar, and season. Warm through without boiling.", forkTender: false },
+          { step: 7, text: "Check the consistency: Level 3 should pour off a tilted spoon in a slow, smooth stream and leave a coating. Loosen with stock if it sits up; simmer a few minutes more if it runs off like water.", forkTender: false }
+        ],
+        servingTips: [
+          "The source recipe is already a blended soup. What makes it Level 3 rather than nearly Level 3 is step 5: grated ginger has stringy fibres that a blender chops shorter but does not remove, and they are exactly what Level 3 has to exclude.",
+          "Slice the carrots thin so they cook through evenly. A thick piece that is still firm in the middle leaves a gritty texture after blending.",
+          "Leave off the garnish in the photo. Herbs, chilli flakes, seeds and croutons all turn a smooth soup into a mixed consistency.",
+          "The soup thickens as it stands and again in the fridge. Re-check it every time it is reheated."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 4 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~170 kcal",
+          protein: "~3 g",
+          fat: "~11 g",
+          carbs: "~18 g",
+          sodium: "~420 mg",
+          cholesterol: "~0 mg"
+        },
+        dietaryNotes: "Vegan, dairy-free and gluten-free with olive oil, vegetable stock and coconut milk. Check the stock label for gluten.",
+        adaptedFrom: { name: "Love and Lemons", url: "https://www.loveandlemons.com/carrot-ginger-soup/" },
+        photoCredit: { author: "Max Griss", site: "Unsplash", source: "https://unsplash.com/photos/orange-soup-in-black-ceramic-bowl-xVgE_mCA8fk" }
+      },
+      {
+        id: 43,
+        slug: "mango-lassi",
+        photoDiffers: true,   // the photo is styled differently from what is graded; see servingTips
+        cuisine: "Indian",
+        datePublished: "2026-12-02",
+        title: "Mango Lassi",
+        description: "Ripe mango blended with yogurt and a little cardamom, then strained so nothing but the drink goes through. Thick enough to slow down, thin enough to sip.",
+        prepTime: "10 minutes",
+        cookTime: "0 minutes",
+        servings: 2,
+        difficulty: "Easy",
+        icon: "smoothie",
+        dysphagia: 2,
+        image: "/assets/mango-lassi",
+        imageAlt: "A tall glass of mango lassi with a metal straw, beside a whole mango and a cut one.",
+        imageBg: "#878A7C",
+        color: "#F2A33A",
+        ingredients: [
+          { amount: "250 g", item: "Ripe mango flesh", note: "About 1 large mango, or tinned Alphonso pulp" },
+          { amount: "250 g", item: "Plain whole-milk yogurt", note: "Not Greek; see the serving tips" },
+          { amount: "80 ml", item: "Cold milk", note: "Plus more to adjust" },
+          { amount: "1-2 tsp", item: "Sugar or honey", note: "To taste; ripe mango may need none" },
+          { amount: "1 pinch", item: "Ground cardamom" },
+          { amount: "1 pinch", item: "Salt" }
+        ],
+        instructions: [
+          { step: 1, text: "Put the mango, yogurt, milk, sugar, cardamom and salt into a blender. Blend on high for a full minute, until there is no visible fibre or speck of mango left.", forkTender: false },
+          { step: 2, text: "Pour it through a fine sieve, pressing with a spoon. Mango fibres wrap around the blade rather than being cut, and the sieve is what catches them.", forkTender: false },
+          { step: 3, text: "Chill for 20 minutes. Lassi thickens slightly as it cools.", forkTender: false },
+          { step: 4, text: "Stir, then check it with the IDDSI flow test at the temperature it will be served at: after 10 seconds, between 4 and 8 ml should be left in a 10 ml syringe. Add milk a spoon at a time if it is too thick; if it is too thin, follow the directions of the thickener that has been prescribed.", forkTender: false },
+          { step: 5, text: "Serve in a cup, without ice, nuts or a saffron garnish.", forkTender: false }
+        ],
+        servingTips: [
+          "A lassi made this way usually lands close to Level 2 by itself, because yogurt and ripe mango are naturally thick. Close is not the same as tested, so do the flow test every time; mangoes and yogurts vary a lot.",
+          "Greek yogurt and strained curd make the drink much thicker and slightly grainy. They can push it past Level 2 towards Level 3, which is fine only if Level 3 is what has been prescribed.",
+          "The photo shows it with a straw. Serve it in a cup unless a straw has been recommended for the person drinking it: a straw changes how fast and how much each sip delivers. Leave off any garnish too.",
+          "Ice dilutes the drink as it melts and makes it thinner in the glass than it was when tested. Chill it instead."
+        ],
+        nutrition: {
+          basis: "Estimated from the listed ingredients across 2 servings. This is an estimate, not a lab-tested nutrition label.",
+          calories: "~210 kcal",
+          protein: "~8 g",
+          fat: "~7 g",
+          carbs: "~32 g",
+          sodium: "~140 mg",
+          cholesterol: "~25 mg"
+        },
+        dietaryNotes: "Vegetarian and naturally gluten-free. Contains dairy; a thick plant yogurt and oat milk work, but test the result, since plant yogurts flow differently.",
+        adaptedFrom: { name: "Indian Healthy Recipes", url: "https://www.indianhealthyrecipes.com/mango-lassi-recipe/" },
+        photoCredit: { author: "Julia Zyablova", site: "Unsplash", source: "https://unsplash.com/photos/a-glass-filled-with-a-smoothie-next-to-a-mango-KlVIYmGVRQ8" }
+      },
       {
         id: 42,
         slug: "spicy-creamy-ditalini",
@@ -4962,6 +5947,8 @@
       'guide.official': 'The level summaries above are this site’s own plain-language wording. The official descriptors and testing methods are published by IDDSI:',
       'foot.independent': 'This site is independent. It is not affiliated with or endorsed by IDDSI.',
       'photo.differs': 'The photo is not exactly the version graded here. Read the serving tips before you cook.',
+      'src.adapted': 'Recipe adapted from {source}.',
+      'src.photo': 'Photo: {author} on {site}.',
       'print': 'Print recipe',
       'print.short': 'Print',
       'review.stars.one': '{n} star',
@@ -5235,7 +6222,10 @@
       'lamb-stew-tomatoes': 'Reduce or thicken the sauce until it clings to the meat and vegetables rather than pooling around them.',
       'ground-beef-curry': 'Thicken the sauce until it coats the mince and potato instead of separating out.',
       'kimchi-ramen': 'Noodles in thin broth. At anything below Level 7, blend the soup smooth or leave this one out.',
-      'watermelon-sorbet': 'Sorbet melts to a thin liquid in the mouth. Anyone on thickened drinks should not have this, whatever level the frozen solid is graded at.'
+      'watermelon-sorbet': 'Sorbet melts to a thin liquid in the mouth. Anyone on thickened drinks should not have this, whatever level the frozen solid is graded at.',
+      'ratatouille': 'Thin vegetable juices pool around ratatouille. Reduce it until the sauce coats the pieces rather than running off them.',
+      'pot-roast': 'Braising liquid is thin. Blend and thicken it into a gravy that coats the beef before serving.',
+      'poached-salmon': 'Drain the fish well after poaching. Serve it only with the thick sauce, never in its poaching liquid.'
     };
 
     function iddsiDot(level) {
@@ -5296,7 +6286,24 @@
       'banana-custard': 'dessert', 'mango-jam-with-yogurt': 'dessert', 'apple-sauce': 'dessert',
       'watermelon-sorbet': 'dessert', 'rice-pudding': 'dessert',
       'banana-smoothie': 'drink', 'strawberry-yogurt-drink': 'drink', 'peach-smoothie': 'drink',
-      'blueberry-smoothie': 'drink'
+      'blueberry-smoothie': 'drink',
+      'mango-lassi': 'drink',
+      'carrot-ginger-soup': 'soup',
+      'vichyssoise': 'soup',
+      'avgolemono': 'soup',
+      'split-pea-soup': 'soup',
+      'hummus': 'light',
+      'lemon-posset': 'dessert',
+      'creamy-polenta': 'light',
+      'shepherds-pie': 'main',
+      'pasta-bolognese': 'main',
+      'butter-chicken': 'main',
+      'swedish-meatballs': 'main',
+      'poached-salmon': 'main',
+      'potato-gnocchi': 'main',
+      'ratatouille': 'main',
+      'beef-stroganoff': 'main',
+      'pot-roast': 'main'
     };
 
     /* The filter is part of the address (/?level=4&q=egg), so a filtered list
@@ -5862,6 +6869,8 @@
             </section>
           ` : ''}
 
+          ${creditsHtml(recipe)}
+
           <section class="recipe-section" id="reviews-section" aria-labelledby="reviews-heading">
             <p class="review-empty">${t('review.loadingList')}</p>
           </section>
@@ -6117,6 +7126,20 @@
 
     // Review text is author-supplied and goes through innerHTML, so it must
     // be escaped on the way out.
+    /* The recipe's source and the photo's author and licence. Only the newer
+       recipes carry these fields; the line is left out where they are absent. */
+    function creditsHtml(recipe) {
+      const parts = [];
+      const a = recipe.adaptedFrom;
+      if (a) parts.push(t('src.adapted', { source: `<a href="${escapeHtml(a.url)}" rel="noopener">${escapeHtml(a.name)}</a>` }));
+      const p = recipe.photoCredit;
+      if (p) parts.push(t('src.photo', {
+        author: `<a href="${escapeHtml(p.source)}" rel="noopener">${escapeHtml(p.author)}</a>`,
+        site: escapeHtml(p.site)
+      }));
+      return parts.length ? `<section class="recipe-section recipe-credits"><p>${parts.join(lang === 'zh' ? '' : ' ')}</p></section>` : '';
+    }
+
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
