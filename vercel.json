@@ -22,6 +22,10 @@
       "destination": "/about.html"
     },
     {
+      "source": "/what-can-i-make",
+      "destination": "/what-can-i-make.html"
+    },
+    {
       "source": "/moderate",
       "destination": "/moderate.html"
     }

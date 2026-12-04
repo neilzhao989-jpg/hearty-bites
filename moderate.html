@@ -82,6 +82,10 @@
     .hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .empty { color: var(--muted); }
+    .recipe h4 { margin: 8px 0 4px; font-size: 0.95rem; }
+    .recipe ul, .recipe ol { margin: 0; padding-left: 1.3em; }
+    .recipe li { margin: 2px 0; }
+    .lvl { font-weight: 700; }
 
     @media (prefers-reduced-motion: reduce) {
       button { transition: none; }
@@ -93,6 +97,7 @@
 <main>
   <h1>Review queue</h1>
   <p class="lede">Nothing a visitor writes appears on the site until it is approved here.
+    Recipes suggested from the AI helper are listed at the bottom.
     Readers can also report a published review; three reports send it back to this queue.</p>
 
   <form class="login" id="login">
@@ -113,6 +118,15 @@
 
     <h2>Published</h2>
     <div id="published"></div>
+
+    <h2>Recipe suggestions <span id="suggest-count"></span></h2>
+    <p class="hint">Recipes the AI helper wrote for a visitor, who then asked for them to be added to the site.
+      Nobody has cooked any of these. <b>Keep</b> only puts one on the shortlist below; it never
+      appears on the site until it has been cooked, tested at its level and added to the recipes by hand.</p>
+    <ul class="items" id="suggested"></ul>
+
+    <h3>Shortlist</h3>
+    <ul class="items" id="kept"></ul>
   </section>
 </main>
 
@@ -244,9 +258,105 @@
     $('queue').hidden = false;
   }
 
+  async function helperApi(method, body) {
+    const res = await fetch('/api/helper' + (method === 'GET' ? '?queue=1' : ''), {
+      method,
+      headers: Object.assign({ Authorization: 'Bearer ' + token },
+        body ? { 'Content-Type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store'
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+    return data;
+  }
+
+  /* A suggested recipe, in full, so it can be read before anything is kept.
+     Every field is set as text: the AI wrote it. */
+  function recipeCard(item, actions) {
+    const r = item.recipe || {};
+    const li = el('li', 'item recipe');
+    const meta = el('div', 'meta');
+    meta.append(el('span', 'who', r.title || '(untitled)'));
+    meta.append(el('span', 'lvl', 'Level ' + item.level));
+    if (item.from) {
+      const link = el('a', null, 'adapted from ' + titleOf(item.from));
+      link.href = '/recipe/' + item.from; link.target = '_blank'; link.rel = 'noopener';
+      meta.append(link);
+    }
+    meta.append(el('span', 'when', when(item.date) + ' · ' + (item.lang || 'en')));
+    li.append(meta);
+    li.append(el('p', 'hint', 'Visitor had: ' + (item.ingredients || []).join(', ') + (item.note ? ' — "' + item.note + '"' : '')));
+    if (r.description) li.append(el('p', 'text', r.description));
+    if (r.mixedConsistencyRisk) {
+      const f = el('div', 'flags'); f.append(el('span', 'flag safety', 'May separate (mixed consistency)')); li.append(f);
+    }
+    const section = (title, rows, ordered) => {
+      if (!rows || !rows.length) return;
+      li.append(el('h4', null, title));
+      const list = el(ordered ? 'ol' : 'ul');
+      rows.forEach(x => list.append(el('li', null, x)));
+      li.append(list);
+    };
+    section('Ingredients', (r.ingredients || []).map(i => (i.amount ? i.amount + ' ' : '') + i.item));
+    section('Method', r.steps, true);
+    section('Texture', r.textureSteps);
+    const row = el('div', 'actions');
+    actions.forEach(a => row.append(a));
+    li.append(row);
+    return li;
+  }
+
+  async function helperAct(body, button, doneMsg) {
+    button.disabled = true;
+    try {
+      await helperApi('POST', body);
+      status(doneMsg);
+      await load();
+    } catch (err) {
+      button.disabled = false;
+      status(err.message, true);
+    }
+  }
+
+  function renderSuggestions(data) {
+    const list = $('suggested');
+    list.replaceChildren();
+    $('suggest-count').textContent = '(' + data.pending.length + ')';
+    if (!data.pending.length) list.append(el('li', 'empty', 'Nothing waiting.'));
+    data.pending.forEach(item => {
+      const keep = el('button', 'approve', 'Keep for testing');
+      keep.type = 'button';
+      keep.addEventListener('click', () => helperAct({ action: 'keep', id: item.id }, keep, 'Kept on the shortlist.'));
+      const discard = el('button', 'danger', 'Discard');
+      discard.type = 'button';
+      twoStep(discard, 'Discard', () => helperAct({ action: 'discard', id: item.id }, discard, 'Discarded.'));
+      list.append(recipeCard(item, [keep, discard]));
+    });
+    const kept = $('kept');
+    kept.replaceChildren();
+    if (!data.kept.length) kept.append(el('li', 'empty', 'Nothing on the shortlist.'));
+    data.kept.forEach(item => {
+      const drop = el('button', 'danger', 'Remove');
+      drop.type = 'button';
+      twoStep(drop, 'Remove', () => helperAct({ action: 'unkeep', id: item.id }, drop, 'Removed from the shortlist.'));
+      kept.append(recipeCard(item, [drop]));
+    });
+  }
+
+  async function loadSuggestions() {
+    try {
+      renderSuggestions(await helperApi('GET'));
+    } catch (err) {
+      $('suggested').replaceChildren(el('li', 'empty', 'Suggestions could not be loaded: ' + err.message));
+      $('kept').replaceChildren();
+    }
+  }
+
   async function load() {
     try {
       render(await api('GET'));
+      await loadSuggestions();
     } catch (err) {
       $('queue').hidden = true;
       status(err.message, true);

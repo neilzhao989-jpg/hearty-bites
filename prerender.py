@@ -271,6 +271,10 @@ def seo_for(path, recipes, levels):
         title = 'What Is Dysphagia? IDDSI Levels Explained — Amazing Recipes'
         desc = ('A plain-language introduction to dysphagia (difficulty swallowing) and the IDDSI '
                 'food and drink levels, with links to the official IDDSI sources.')
+    elif path == '/what-can-i-make':
+        title = 'What Can I Make? Texture-Graded Recipes From What You Have — Amazing Recipes'
+        desc = ('List the ingredients you have and see which dysphagia-friendly recipes use them, '
+                'each graded to an IDDSI texture level.')
     elif path == '/about':
         title = 'About — Amazing Recipes'
         desc = ('Why this site exists: a Grade 10 student in Ontario building recipes '
@@ -536,6 +540,16 @@ REVIEWS_BODY = ('<div class="page">\n      <h1>Reviews</h1>\n      '
                 'Open any recipe and scroll to the bottom to leave one.</p>\n      </div>')
 
 
+def kitchen_body(ui):
+    """The ingredient finder. It only works with JavaScript, so the static
+    page says what it is for and points at the full list."""
+    e = html.escape
+    return ('<div class="page" id="kitchen-page">\n      '
+            '<h1>%s</h1>\n      <p>%s</p>\n      '
+            '<p><a href="/">%s</a></p>\n      </div>' % (
+                e(ui['kitchen.h1']), e(ui['kitchen.lede']), e(ui['foot.all'])))
+
+
 def learn_body(ui, sources):
     """The dysphagia explainer, from the same English strings the app uses."""
     e = html.escape
@@ -674,6 +688,8 @@ def main():
     emit('/dysphagia', learn_body(read_literal(template, 'const EN_UI = '),
                                   read_literal(template, 'const LEARN_SOURCES = ')),
          os.path.join(ROOT, 'dysphagia.html'), 'monthly', '0.7')
+    emit('/what-can-i-make', kitchen_body(read_literal(template, 'const EN_UI = ')),
+         os.path.join(ROOT, 'what-can-i-make.html'), 'monthly', '0.7')
     emit('/reviews', REVIEWS_BODY, os.path.join(ROOT, 'reviews.html'), 'weekly', '0.5')
     emit('/about', ABOUT_BODY, os.path.join(ROOT, 'about.html'), 'monthly', '0.5')
 
@@ -690,6 +706,25 @@ def main():
     io.open(os.path.join(ROOT, 'api', '_slugs.js'), 'w', encoding='utf-8').write(
         '// Written by prerender.py. Do not hand-edit; regenerate.\n'
         'export default %s;\n' % json.dumps(slugs, indent=2))
+
+    # The recipe helper (api/helper.js) picks from and adapts these recipes.
+    # Like the slugs, it cannot read index.html at run time. English only:
+    # the helper writes its answer in the reader's language itself.
+    catalog = []
+    for r in sorted(recipes, key=lambda r: r['slug']):
+        catalog.append({
+            'slug': r['slug'], 'title': r['title'], 'level': r['dysphagia'],
+            'description': r['description'],
+            'mixed': mixed.get(r['slug'], ''),
+            'servings': r['servings'],
+            'ingredients': [dict((k, i[k]) for k in ('amount', 'item', 'note') if i.get(k))
+                            for i in r['ingredients']],
+            'instructions': [i['text'] if isinstance(i, dict) else i for i in r['instructions']],
+            'servingTips': r.get('servingTips', []),
+        })
+    io.open(os.path.join(ROOT, 'api', '_catalog.js'), 'w', encoding='utf-8').write(
+        '// Written by prerender.py. Do not hand-edit; regenerate.\n'
+        'export default %s;\n' % json.dumps(catalog, ensure_ascii=False, indent=1))
 
     print('Prerendered %d pages from %d recipes.' % (len(written), len(recipes)))
     return written
