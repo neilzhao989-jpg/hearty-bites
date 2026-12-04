@@ -218,8 +218,15 @@
       text-decoration-thickness: 1px;
     }
 
-    a:hover {
-      color: var(--accent-dark);
+    /* Hover is a mouse affordance. On a touch screen a tap leaves :hover
+       stuck on whatever was tapped — the print button stayed enlarged and a
+       level button kept its hover fill, so it looked selected when it was
+       not. Every hover rule is therefore gated to a real pointer; touch gets
+       its feedback from [data-pressed] on pointer-down instead. */
+    @media (hover: hover) and (pointer: fine) {
+      a:hover {
+        color: var(--accent-dark);
+      }
     }
 
     /* Header */
@@ -349,8 +356,10 @@
       transition: transform var(--resp) var(--spring), opacity var(--resp-press) var(--spring);
     }
 
-    .nav-toggle:hover { background: var(--bg-sage-light); }
-    .nav-toggle[data-pressed] { transform: scale(0.94); }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-toggle:hover { background: var(--bg-sage-light); }
+    }
+    .nav-toggle[data-pressed] { transform: scale(0.95); }
     .nav-toggle:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
 
     /* Turns into an X while the menu is open */
@@ -487,7 +496,9 @@
       cursor: pointer;
       transition: transform var(--resp-press) var(--spring);
     }
-    .review-report:hover { border-color: var(--border); }
+    @media (hover: hover) and (pointer: fine) {
+      .review-report:hover { border-color: var(--border); }
+    }
     .review-report[data-pressed] { transform: scale(0.95); }
     .review-report:disabled { cursor: default; border-color: transparent; }
 
@@ -585,16 +596,22 @@
       text-decoration: none;
       font-weight: 500;
       font-size: 0.92rem;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background-color var(--resp-press) var(--spring),
+                  color var(--resp-press) var(--spring);
     }
 
     nav a:not(.btn) {
       color: var(--text);
     }
 
-    nav a:not(.btn):hover,
     nav a:not(.btn)[aria-current="page"] {
       background: var(--bg-warm);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      nav a:not(.btn):hover {
+        background: var(--bg-warm);
+      }
     }
 
     .btn {
@@ -625,12 +642,14 @@
       color: var(--white);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      color: var(--white);
-      text-decoration: none;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px var(--shadow);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        color: var(--white);
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--shadow);
+      }
     }
 
     .btn-primary[data-pressed],
@@ -776,12 +795,16 @@
       transition: transform var(--resp-slow) var(--spring);
     }
 
-    .recipe-card:hover .card-gradient {
-      transform: scale(1.04);
+    @media (hover: hover) and (pointer: fine) {
+      .recipe-card:hover .card-gradient {
+        transform: scale(1.04);
+      }
     }
 
-    .recipe-card:hover h3 {
-      color: var(--primary-dark);
+    @media (hover: hover) and (pointer: fine) {
+      .recipe-card:hover h3 {
+        color: var(--primary-dark);
+      }
     }
 
     .recipe-card-image .card-gradient {
@@ -854,7 +877,7 @@
       margin-bottom: 7px;
       font-size: 1.2rem;
       font-weight: 600;
-      transition: color 0.2s ease;
+      transition: color var(--resp-press) var(--spring);
     }
 
     .recipe-card p {
@@ -957,8 +980,10 @@
 
     .back-link[data-pressed] { transform: scale(0.96); }
 
-    .back-link:hover {
-      color: var(--primary);
+    @media (hover: hover) and (pointer: fine) {
+      .back-link:hover {
+        color: var(--primary);
+      }
     }
 
     .back-link svg {
@@ -1097,11 +1122,13 @@
 
     /* Barely there on purpose: a tick box is a small commitment, and a big
        squash on a full-width row reads as the page lurching. */
-    .ingredient-item[data-pressed] { transform: scale(0.995); }
+    .ingredient-item[data-pressed] { transform: scale(0.98); }
 
-    .ingredient-item:hover {
-      background: var(--bg-warm);
-      border-color: var(--border);
+    @media (hover: hover) and (pointer: fine) {
+      .ingredient-item:hover {
+        background: var(--bg-warm);
+        border-color: var(--border);
+      }
     }
 
     .ingredient-item input[type="checkbox"] {
@@ -1177,11 +1204,13 @@
                   transform var(--resp-press) var(--spring);
     }
 
-    .batch-btn[data-pressed] { transform: scale(0.93); }
+    .batch-btn[data-pressed] { transform: scale(0.95); }
 
-    .batch-btn:hover {
-      background: var(--bg-sage);
-      color: var(--primary-dark);
+    @media (hover: hover) and (pointer: fine) {
+      .batch-btn:hover {
+        background: var(--bg-sage);
+        color: var(--primary-dark);
+      }
     }
 
     .batch-btn.is-active {
@@ -1223,9 +1252,11 @@
                   box-shadow var(--resp) var(--spring);
     }
 
-    .instruction-step:hover {
-      border-color: var(--border);
-      box-shadow: 0 4px 12px var(--shadow);
+    @media (hover: hover) and (pointer: fine) {
+      .instruction-step:hover {
+        border-color: var(--border);
+        box-shadow: 0 4px 12px var(--shadow);
+      }
     }
 
     .step-number {
@@ -1319,7 +1350,9 @@
       transition: background-color var(--resp-press) var(--spring),
                   transform var(--resp-press) var(--spring);
     }
-    .level-key button:hover { background: var(--butter); }
+    @media (hover: hover) and (pointer: fine) {
+      .level-key button:hover { background: var(--butter); }
+    }
     .level-key button[data-pressed] { transform: scale(0.95); }
     .level-key button[aria-pressed="true"] { background: var(--text); color: var(--white); }
     .level-key button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
@@ -1365,7 +1398,7 @@
       transition: transform var(--resp-press) var(--spring);
     }
     .slide-pause svg { width: 20px; height: 20px; }
-    .slide-pause[data-pressed] { transform: scale(0.92); }
+    .slide-pause[data-pressed] { transform: scale(0.95); }
     .slide-pause:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
     @media (min-width: 720px){ .bento-photo--wide { grid-column: span 2; } }
     .bento-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1405,7 +1438,9 @@
                   border-color var(--resp-press) var(--spring),
                   transform var(--resp-press) var(--spring);
     }
-    .pyr-row:hover { background: var(--bg-warm); }
+    @media (hover: hover) and (pointer: fine) {
+      .pyr-row:hover { background: var(--bg-warm); }
+    }
     .pyr-row[data-pressed] { transform: scale(0.985); }
     .pyr-row[aria-pressed="true"] { border-color: var(--text); background: var(--butter); }
     .pyr-row:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
@@ -1520,7 +1555,9 @@
                   color var(--resp-press) var(--spring),
                   transform var(--resp-press) var(--spring);
     }
-    .lvl-btn:hover { background: var(--bg-warm); }
+    @media (hover: hover) and (pointer: fine) {
+      .lvl-btn:hover { background: var(--bg-warm); }
+    }
     .lvl-btn[data-pressed] { transform: scale(0.95); }
     .lvl-btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
     .lvl-btn[aria-pressed="true"] { background: var(--text); color: var(--white); }
@@ -1602,8 +1639,10 @@
                   color var(--resp-press) var(--spring),
                   transform var(--resp-press) var(--spring);
     }
-    .lang-btn:hover { border-color: var(--coral); color: var(--coral); }
-    .lang-btn[data-pressed] { transform: scale(0.93); }
+    @media (hover: hover) and (pointer: fine) {
+      .lang-btn:hover { border-color: var(--coral); color: var(--coral); }
+    }
+    .lang-btn[data-pressed] { transform: scale(0.95); }
     .lang-btn.is-active { background: var(--coral); border-color: var(--coral); color: #fff; }
     .lang-btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
     @media (max-width: 1099px) {
@@ -1991,13 +2030,17 @@
       color: var(--text);
       padding: 5px 12px;
       border-radius: 50px;
-      transition: all 0.2s ease;
+      transition: background-color var(--resp-press) var(--spring),
+                  border-color var(--resp-press) var(--spring),
+                  color var(--resp-press) var(--spring);
     }
 
-    .level-recipes a:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--white);
+    @media (hover: hover) and (pointer: fine) {
+      .level-recipes a:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--white);
+      }
     }
 
     .level-recipes .level-empty {
@@ -2056,13 +2099,15 @@
       z-index: 50;
     }
 
-    .print-fab:hover {
-      background: var(--primary-dark);
-      transform: scale(1.08);
+    @media (hover: hover) and (pointer: fine) {
+      .print-fab:hover {
+        background: var(--primary-dark);
+        transform: scale(1.08);
+      }
     }
 
     .print-fab[data-pressed] {
-      transform: scale(0.92);
+      transform: scale(0.95);
       box-shadow: 0 2px 8px var(--shadow-lg);
     }
 
@@ -2128,8 +2173,10 @@
       padding: 12px 0;
     }
 
-    .footer-links a:hover {
-      color: var(--primary);
+    @media (hover: hover) and (pointer: fine) {
+      .footer-links a:hover {
+        color: var(--primary);
+      }
     }
 
     .footer-info {
